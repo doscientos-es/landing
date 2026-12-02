@@ -1,0 +1,120 @@
+---
+import { ArrowRight, CalendarDays, ClipboardList, Users, Warehouse } from "@lucide/astro";
+import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
+import MainLayout from "~/layouts/MainLayout.astro";
+import logo from "~/assets/menos-lios-mcp-icon.png";
+
+const description =
+  "Conecta Menos Líos con ChatGPT para consultar clientes, agenda, trabajos, presupuestos y catálogo, y preparar borradores temporales de propuestas.";
+
+const features = [
+  {
+    icon: Users,
+    title: "Clientes",
+    text: "Busca clientes por nombre. La integración no devuelve datos de contacto.",
+  },
+  {
+    icon: CalendarDays,
+    title: "Agenda y trabajos",
+    text: "Consulta trabajos de un día de la agenda y busca trabajos recientes por título, estado o cliente.",
+  },
+  {
+    icon: ClipboardList,
+    title: "Presupuestos y catálogo",
+    text: "Busca presupuestos y productos o servicios del catálogo. Los precios se muestran solo cuando constan y se pueden calcular con fiabilidad.",
+  },
+  {
+    icon: Warehouse,
+    title: "Borradores y existencias",
+    text: "Prepara un borrador temporal para revisarlo en Menos Líos. Las existencias están disponibles para cuentas con acceso al módulo de Compras.",
+  },
+];
+---
+
+<MainLayout title="Menos Líos MCP | doscientos" description={description}>
+  <main class="product-page">
+    <div class="product-shell">
+      <Breadcrumbs
+        items={[
+          { name: "Productos", url: "/#productos" },
+          { name: "Menos Líos MCP", url: "/menos-lios-mcp" },
+        ]}
+      />
+
+      <header class="product-hero">
+        <img src={logo.src} width={logo.width} height={logo.height} alt="" />
+        <h1>Menos Líos, desde ChatGPT.</h1>
+        <p>
+          Consulta la información de tu empresa en Menos Líos y prepara propuestas
+          para revisar con tu equipo. Tú decides qué preguntar; la integración
+          respeta los permisos de tu cuenta.
+        </p>
+        <a class="primary-link" href="https://doscientos.es/contact">
+          Contactar con Doscientos <ArrowRight aria-hidden="true" />
+        </a>
+      </header>
+
+      <section aria-labelledby="features-title" class="product-section">
+        <h2 id="features-title">Qué puedes hacer</h2>
+        <div class="feature-grid">
+          {features.map(({ icon: Icon, title, text }) => (
+            <article class="feature-card">
+              <Icon aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="setup-title" class="product-section setup-panel">
+        <h2 id="setup-title">Acceso y privacidad</h2>
+        <ul>
+          <li>Necesitas una cuenta de propietario o administrador en Menos Líos, con acceso a Lía y permiso para la empresa seleccionada.</li>
+          <li>La conexión se autoriza mediante OAuth; puedes desconectarla desde los controles de tu cuenta o de la integración.</li>
+          <li>Las consultas no muestran datos de contacto. Los presupuestos existentes son de solo lectura.</li>
+          <li>Preparar una propuesta crea un borrador temporal para revisar en Menos Líos; no guarda ni envía el presupuesto desde ChatGPT.</li>
+          <li>La información disponible depende de los módulos y permisos habilitados para tu empresa.</li>
+        </ul>
+        <p class="legal-links">
+          Consulta la <a href="/privacy">política de privacidad de Doscientos</a>,
+          los <a href="/terminos">términos y condiciones</a> y el <a href="/legal">aviso legal</a>.
+          Si necesitas ayuda, <a href="/contact">contacta con nuestro equipo</a>.
+        </p>
+      </section>
+
+      <p class="publisher-note">
+        Menos Líos MCP está desarrollado y operado por DOSCIENTOS DESARROLLO
+        TECNOLOGICO, S.L. La disponibilidad requiere una cuenta activa y los
+        permisos correspondientes.
+      </p>
+    </div>
+  </main>
+</MainLayout>
+
+<style>
+  .product-page { padding: 2rem 1.25rem 6rem; }
+  .product-shell { width: min(100%, 68rem); margin-inline: auto; }
+  .product-hero { display: grid; justify-items: center; gap: 1.25rem; padding: clamp(3rem, 8vw, 6rem) 0; text-align: center; }
+  .product-hero img { border-radius: 1.5rem; }
+  .product-hero h1 { max-width: 16ch; margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); letter-spacing: -0.055em; line-height: 1.02; text-wrap: balance; }
+  .product-hero > p { max-width: 42rem; margin: 0; color: var(--muted-foreground); font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.7; }
+  .primary-link { display: inline-flex; min-height: 3rem; align-items: center; gap: .6rem; margin-top: .5rem; padding: .8rem 1.2rem; border-radius: 999px; background: var(--foreground); color: var(--background); font-weight: 700; text-decoration: none; }
+  .primary-link svg { width: 1.1rem; height: 1.1rem; }
+  .primary-link:focus-visible, .legal-links a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+  .product-section { margin-top: 2rem; }
+  .product-section h2 { margin: 0 0 1.5rem; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.035em; }
+  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .feature-card { min-width: 0; padding: 1.5rem; border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent); border-radius: 1.25rem; background: color-mix(in srgb, var(--foreground) 3%, var(--background)); }
+  .feature-card > svg { width: 1.5rem; height: 1.5rem; color: var(--primary); }
+  .feature-card h3 { margin: 1rem 0 .45rem; font-size: 1.2rem; }
+  .feature-card p, .setup-panel li, .legal-links, .publisher-note { color: var(--muted-foreground); line-height: 1.7; }
+  .feature-card p { margin: 0; }
+  .setup-panel { margin-top: 3rem; padding: clamp(1.4rem, 4vw, 2.5rem); border-radius: 1.5rem; background: color-mix(in srgb, var(--primary) 8%, var(--background)); }
+  .setup-panel ul { display: grid; gap: .8rem; padding-left: 1.25rem; }
+  .setup-panel li { padding-left: .25rem; }
+  .legal-links { margin: 1.5rem 0 0; }
+  .legal-links a { color: var(--foreground); text-underline-offset: .2em; }
+  .publisher-note { max-width: 52rem; margin: 2rem auto 0; font-size: .9rem; text-align: center; }
+  @media (max-width: 640px) { .product-page { padding-inline: 1rem; } .feature-grid { grid-template-columns: 1fr; } }
+</style>

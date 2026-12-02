@@ -139,6 +139,12 @@ export const GET: APIRoute = async ({ site }) => {
       changefreq: 'monthly',
     },
     {
+      url: 'menos-lios-mcp',
+      source: 'src/pages/menos-lios-mcp.astro',
+      priority: '0.7',
+      changefreq: 'monthly',
+    },
+    {
       url: 'diagnostico',
       source: 'src/pages/diagnostico.astro',
       priority: '0.95',
