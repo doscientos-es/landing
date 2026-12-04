@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { standaloneClientLogos } from "~/data/client-logos";
 import ClientLogo from "./ClientLogo.astro";
 
 interface Props {
@@ -15,19 +16,23 @@ const {
   height = 60,
   width = 120,
 } = Astro.props;
+const logos = [
+  ...standaloneClientLogos,
+  ...projects.flatMap(({ data }) =>
+    data.logo ? [{ id: "", name: data.client, logo: data.logo }] : [],
+  ),
+];
 ---
 
 {
-  projects.map(
-    (project) =>
-      project.data.logo && (
-        <ClientLogo
-          logo={project.data.logo}
-          alt={`Logo de ${project.data.client}`}
-          color={color}
-          height={height}
-          width={width}
-        />
-      ),
-  )
+  logos.map(({ id, name, logo }) => (
+    <ClientLogo
+      logo={logo}
+      alt={`Logo de ${name}`}
+      color={color}
+      height={height}
+      width={width}
+      class={id}
+    />
+  ))
 }
