@@ -1,4 +1,5 @@
 ---
+import { standaloneClientLogos } from "~/data/client-logos";
 import { getProjects } from "~/shared/lib/collections";
 import ClientLogo from "../ui/clients/ClientLogo.astro";
 
@@ -20,6 +21,12 @@ const featuredProjects = featuredIds
   .filter((project): project is (typeof projectsWithLogo)[number] =>
     Boolean(project),
   );
+const logos = [
+  ...standaloneClientLogos,
+  ...featuredProjects.flatMap(({ id, data }) =>
+    data.logo ? [{ id, name: data.client, logo: data.logo }] : [],
+  ),
+];
 const LOGO_FRAME = { width: 96, height: 34 };
 ---
 
@@ -43,15 +50,15 @@ const LOGO_FRAME = { width: 96, height: 34 };
       data-easing="smooth"
     >
       {
-        featuredProjects.map((project) => {
+        logos.map(({ id, name, logo }) => {
           return (
             <li class="flex items-center justify-center">
               <ClientLogo
-                logo={project.data.logo!}
-                alt={`Logo de ${project.data.client}`}
+                logo={logo}
+                alt={`Logo de ${name}`}
                 height={LOGO_FRAME.height}
                 width={LOGO_FRAME.width}
-                class={project.id}
+                class={id}
               />
             </li>
           );
