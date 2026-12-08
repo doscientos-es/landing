@@ -1,6 +1,7 @@
 ---
 import ProjectCard from "~/components/ui/ProjectCard.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
+import "~/features/projects/ui/project-transitions.css";
 import { getProjects } from "~/shared/lib/collections";
 
 const projects = await getProjects();
@@ -11,6 +12,7 @@ const featuredProjects = featuredIds
 ---
 
 <MainLayout
+  nativeNavigation
   title="Proyectos y casos de trabajo | doscientos"
   description="Conoce proyectos reales de producto digital, automatización y sistemas a medida: qué problema había, qué construimos y qué cambió."
 >

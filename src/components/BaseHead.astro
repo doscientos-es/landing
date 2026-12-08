@@ -13,6 +13,7 @@ import "@polgubau/astro-reveal/styles";
 interface Props {
   title?: string;
   description?: string;
+  nativeNavigation?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -20,8 +21,11 @@ const lang = getLangFromUrl(Astro.url);
 
 const metadata = getMetadata();
 
-const { title = metadata.title, description = metadata.description } =
-  Astro.props;
+const {
+  title = metadata.title,
+  description = metadata.description,
+  nativeNavigation = false,
+} = Astro.props;
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 // Generate alternate language URL (single-locale site)
@@ -87,4 +91,4 @@ const alternateUrl = new URL(
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="language" content={lang} />
-<ClientRouter />
+{!nativeNavigation && <ClientRouter />}
