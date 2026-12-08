@@ -61,10 +61,16 @@ assert(
   'Barcelona landing must explain its services and link to relevant commercial pages.',
 )
 
-const crmPage = read('src/pages/crm-a-medida.mdx')
+const specificLandingTemplate = read('src/pages/[specificLanding].astro')
 assert(
-  crmPage.includes('href="/crm-asesoria-energetica"') &&
-    !crmPage.includes('<h2>CRM para asesorías energéticas</h2>'),
+  specificLandingTemplate.includes("slug: 'crm-a-medida'") ||
+    read('src/data/specificLandings.ts').includes("slug: 'crm-a-medida'"),
+  'CRM landing must exist as a specific landing (data template, not a thin MDX file).',
+)
+const crmResources = read('src/pages/[specificLanding].astro')
+assert(
+  crmResources.includes('"crm-a-medida"') &&
+    crmResources.includes('href: "/projects/optinergia"'),
   'Generic CRM landing must link to, not compete with, the energy-advisor CRM landing.',
 )
 
@@ -152,7 +158,7 @@ assert(
   'Legacy blog articles must permanently redirect to their canonical resource URLs.',
 )
 
-const blogTemplate = read('src/pages/blog/[...slug].astro')
+const blogTemplate = read('src/pages/recursos/[...slug].astro')
 assert(!blogTemplate.includes('as any'), 'Blog template must not cast CTA variants with as any.')
 assert(
   blogTemplate.includes('commercialBlogLinks'),

@@ -5,9 +5,6 @@ import SectionHeader from "~/components/ui/SectionHeader.astro";
 import SectionTag from "~/components/ui/SectionTag.astro";
 import StatCard from "~/components/ui/StatCard.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
-import { getProjects } from "~/shared/lib/collections";
-
-const projects = await getProjects(3);
 
 const stats = [
   {
@@ -40,45 +37,45 @@ const cities = [
 
 const benefits = [
   {
-    title: "Reuniones presenciales sin coste extra",
+    title: "Software para empresas de servicios con técnicos en calle",
     description:
-      "Estamos en Premià de Mar. Nos desplazamos por toda la comarca del Maresme.",
+      "Presupuestos, partes de trabajo, agenda de técnicos, documentos y cobros en una sola herramienta. Es el problema que mejor conocemos: nuestro producto Menos Líos nace exactamente de ahí, y es el tipo de proyecto que más hemos repetido en la comarca.",
   },
   {
-    title: "Conocemos el tejido empresarial local",
+    title: "Webs y MVPs para validar sin esperar meses",
     description:
-      "PYMEs industriales, comercios, hostelería, servicios. Entendemos el negocio antes de escribir código.",
+      "Una primera versión útil en unas 6 semanas, con alcance y precio cerrados antes de empezar. Sirve tanto para lanzar un producto nuevo como para modernizar una web que ya no representa a la empresa.",
   },
   {
-    title: "Soporte directo, sin intermediarios",
+    title: "Migración de Excel y Access sin parar la empresa",
     description:
-      "Trabajas directamente con los fundadores. No hay cuenta manager ni junior entre tú y el equipo.",
+      "Cuando una hoja o una base antigua sostiene la operación, la migramos por fases: primero el proceso crítico, con el sistema antiguo funcionando en paralelo hasta que la nueva pieza está validada.",
   },
 ];
 
 const faqs = [
   {
-    question: "¿Podéis reuniros en persona en Mataró o Vilassar?",
+    question: "¿Os desplazáis por todo el Maresme o solo trabajáis en Mataró y Premià?",
     answer:
-      "Sí. Tenemos la base en Premià de Mar y nos movemos por toda la comarca sin coste adicional: Mataró, El Masnou, Vilassar de Mar, Arenys, Calella y alrededores.",
+      "Por toda la comarca. La base está en Premià de Mar y nos reunimos en persona en Mataró, El Masnou, Vilassar de Mar, Arenys, Calella y el resto de municipios, sin coste adicional por el desplazamiento.",
   },
   {
-    question: "¿Qué tipo de empresas del Maresme trabajáis?",
+    question: "¿Qué es Menos Líos y qué tiene que ver con el Maresme?",
     answer:
-      "PYMEs industriales, comercios con procesos manuales, empresas de servicios que quieren automatizar y negocios que necesitan una web profesional rápida. También startups locales que quieren validar su idea.",
+      "Menos Líos es nuestro software para empresas de servicios: presupuestos, trabajos, mantenimiento y cobros en un solo lugar. Nace de los problemas que vemos cada semana en empresas de servicios de la comarca, con técnicos en calle y oficinas que gestionan todo entre Excel y WhatsApp. Si tu empresa encaja en ese perfil, es el primer camino que valoramos antes de construir algo a medida.",
   },
   {
     question:
-      "¿Cuánto cuesta una web profesional para una empresa del Maresme?",
+      "¿Cuánto cuesta una web o un software a medida para una empresa del Maresme?",
     answer:
-      "Nuestros packs de webs corporativas parten desde 1.500€. Para proyectos más complejos como ERPs, automatizaciones o MVPs, el precio se fija según el alcance antes de empezar.",
+      "Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda según el alcance antes de empezar. Si tu flujo es estándar, Menos Líos es el primer camino que valoramos antes de construir algo a medida.",
   },
 ];
 ---
 
 <MainLayout
-  title="Agencia Digital Maresme - Desarrollo Web local | doscientos"
-  description="Agencia de desarrollo web y digitalización en el Maresme. Sede en Premià de Mar. Reuniones presenciales en Mataró, Vilassar, El Masnou y comarca. Precio fijo."
+  title="Agencia digital en el Maresme | Desarrollo web y software a medida | doscientos"
+  description="Agencia digital con sede en Premià de Mar. Desarrollo web, software a medida y automatización para empresas del Maresme: Mataró, Vilassar, El Masnou y toda la comarca."
   service={{
     name: "Desarrollo Web y Digitalización en el Maresme",
     description:
@@ -114,13 +111,16 @@ const faqs = [
         data-easing="soft"
       >
         Somos una agencia de desarrollo web con sede en Premià de Mar.
-        Digitalizamos empresas del Maresme: webs, MVPs, automatizaciones y
-        software a medida. Reuniones presenciales en toda la comarca, sin coste
-        extra.
+        Trabajamos para empresas de todo el Maresme, con Mataró como centro
+        de la comarca. Nuestro terreno natural son las empresas de servicios:
+        las que tienen técnicos en la calle, presupuestos que van y vienen por
+        WhatsApp y una oficina que intenta mantener el orden entre Excel,
+        correo y papel. Para esas empresas construimos software que ordena el
+        trabajo en lugar de añadir más herramientas.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-        <a href="/contact"
-          ><Button size="lg" withArrow>Agendar reunión presencial</Button></a
+        <a href="/diagnostico-procesos?ref=maresme"
+          ><Button size="lg" withArrow>Diagnóstico gratuito</Button></a
         >
         <a href="/packs"><Button size="lg">Ver packs de webs</Button></a>
       </div>
@@ -156,9 +156,9 @@ const faqs = [
 
     <section class="space-y-12">
       <SectionHeader
-        title="Ventajas de trabajar"
-        subtitle="con una agencia local"
-        description="Cercanía real, no solo en el papel."
+        title="Qué hacemos"
+        subtitle="en el Maresme"
+        description="Software que ordena el trabajo, no más herramientas."
         align="center"
       />
       <div class="grid md:grid-cols-3 gap-8" data-stagger="100">
@@ -180,28 +180,32 @@ const faqs = [
       </div>
     </section>
 
-    <section class="space-y-12">
-      <SectionHeader
-        title="Proyectos reales"
-        subtitle="resultados medibles"
-        description="Empresas que confiaron en nosotros."
-        align="center"
-      />
-      <div class="grid md:grid-cols-3 gap-6">
-        {
-          projects.map((project) => (
-            <a
-              href={`/projects/${project.id}`}
-              class="group block p-6 rounded-2xl bg-accent hover:bg-muted transition-colors"
-            >
-              <h3 class="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
-                {project.data.title}
-              </h3>
-              <p class="text-muted-foreground mt-2">{project.data.summary}</p>
-            </a>
-          ))
-        }
-      </div>
+    <section class="rounded-3xl bg-accent p-8 md:p-12 space-y-6">
+      <SectionTag>Caso de la zona</SectionTag>
+      <h2
+        class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance max-w-3xl"
+      >
+        Les Santes, Mataró: la app del festival más grande de la ciudad
+      </h2>
+      <p class="text-muted-foreground leading-relaxed max-w-3xl">
+        App, landing y CMS para Les Santes, el festival más grande de Mataró,
+        para el Ayuntamiento de Mataró. El encargo era coordinar un festival
+        que reúne a decenas de miles de personas en la ciudad durante 6 días
+        de conciertos, correfocs, desfiles de gigantes y actos al aire libre.
+        Construimos una app móvil con mapa en tiempo real de los desfiles,
+        arquitectura offline-first, notificaciones push y un panel de
+        administración integrado para el equipo del festival.
+      </p>
+      <a
+        href="/projects/les-santes"
+        class="inline-flex font-semibold text-primary underline underline-offset-4 hover:no-underline"
+      >
+        Ver el caso completo
+      </a>
+      <p class="text-sm text-muted-foreground max-w-3xl">
+        También son clientes nuestros en la zona SACMA Mediambiental y Sardà
+        Smart Logistics.
+      </p>
     </section>
 
     <section class="space-y-12">
@@ -216,17 +220,17 @@ const faqs = [
           [
             {
               title: "CRM a medida en Barcelona",
-              url: "/blog/crm-a-medida-barcelona",
+              url: "/recursos/crm-a-medida-barcelona",
               desc: "Cuándo dejar el genérico y construir el tuyo. Casos locales.",
             },
             {
               title: "Software a medida vs SaaS",
-              url: "/blog/software-a-medida-vs-saas",
+              url: "/recursos/software-a-medida-vs-saas",
               desc: "Guía honesta para elegir la mejor opción según tu volumen.",
             },
             {
               title: "Integración de sistemas y APIs",
-              url: "/blog/integracion-de-sistemas-apis",
+              url: "/recursos/integracion-de-sistemas-apis",
               desc: "Cómo conectar tu ERP, tienda y CRM sin trabajo manual.",
             },
           ].map((item) => (
@@ -250,18 +254,26 @@ const faqs = [
         subtitle="del Maresme"
         align="center"
       />
-      <dl class="space-y-6">
+      <div class="divide-y divide-muted border-y border-muted">
         {
           faqs.map((faq) => (
-            <div class="p-6 rounded-2xl bg-accent space-y-2">
-              <dt class="font-semibold text-foreground text-lg">
+            <details class="group py-5">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-foreground marker:hidden">
                 {faq.question}
-              </dt>
-              <dd class="text-muted-foreground">{faq.answer}</dd>
-            </div>
+                <span
+                  class="shrink-0 text-primary transition-transform group-open:rotate-45 text-xl leading-none"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="text-sm text-muted-foreground leading-relaxed pt-3 pr-8">
+                {faq.answer}
+              </p>
+            </details>
           ))
         }
-      </dl>
+      </div>
     </section>
 
     <section
@@ -271,16 +283,17 @@ const faqs = [
         ¿Tu empresa está en el Maresme?
       </h2>
       <p class="text-xl opacity-90 max-w-2xl mx-auto">
-        Quedamos en persona. Sin videollamada ni intermediarios — directamente
-        con el equipo que va a hacer el proyecto.
+        Quedamos en persona. En un diagnóstico gratuito revisamos cómo
+        trabajáis hoy y te decimos qué automatizar primero y si merece la pena
+        construir.
       </p>
-      <a href="/contact">
+      <a href="/diagnostico-procesos?ref=maresme">
         <Button
           size="lg"
           withArrow
           class="bg-background text-primary hover:bg-background/90"
         >
-          Agendar reunión presencial
+          Diagnóstico gratuito
         </Button>
       </a>
     </section>

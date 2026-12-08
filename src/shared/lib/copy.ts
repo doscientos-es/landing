@@ -9,6 +9,10 @@ export const copy = {
     title: heroTitle,
     subtitle:
       'Software interno y automatizaciones a medida para que tu equipo deje de copiar datos y perseguir tareas.',
+    // Línea visible bajo el H1 con la keyword y la zona (SEO local y de
+    // sector). El H1 emocional no se toca; esta línea solo aclara la oferta.
+    seoLine:
+      'Software a medida y automatización para empresas de servicios en el Maresme y Barcelona · Proyectos desde 5.000 €, precio fijo y alcance cerrado.',
     brand: 'doscientos.',
     cta: 'Pedir diagnóstico gratis',
     ctaNote: '30 min para detectar qué automatizar primero',

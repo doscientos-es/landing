@@ -9,6 +9,11 @@
   ],
   "redirects": [
     {
+      "source": "/menos-lios",
+      "destination": "https://www.menoslios.com/",
+      "permanent": true
+    },
+    {
       "source": "/presentaci%C3%B3n",
       "destination": "/presentacion",
       "permanent": true
@@ -31,6 +36,26 @@
     {
       "source": "/blog/:path*",
       "destination": "/recursos/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/desarrollo-web-madrid",
+      "destination": "/software-a-medida-para-empresas",
+      "permanent": true
+    },
+    {
+      "source": "/desarrollo-web-valencia",
+      "destination": "/software-a-medida-para-empresas",
+      "permanent": true
+    },
+    {
+      "source": "/desarrollo-web-sevilla",
+      "destination": "/software-a-medida-para-empresas",
+      "permanent": true
+    },
+    {
+      "source": "/desarrollo-web-canarias",
+      "destination": "/software-a-medida-para-empresas",
       "permanent": true
     },
     {

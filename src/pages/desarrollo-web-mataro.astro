@@ -1,4 +1,58 @@
 ---
 import LocalCityLanding from "~/components/sections/LocalCityLanding.astro";
 ---
-<LocalCityLanding city="Mataró" slug="desarrollo-web-mataro" nearby="Premià de Mar, Vilassar y Argentona" intro="Ayudamos a empresas de Mataró a modernizar su web, lanzar productos digitales y automatizar procesos con un equipo senior cercano." question="¿Trabajáis presencialmente con empresas de Mataró?" />
+<LocalCityLanding
+  city="Mataró"
+  slug="desarrollo-web-mataro"
+  nearby="Premià de Mar, Vilassar de Mar y Argentona"
+  intro="Mataró es la capital del Maresme y donde está buena parte de nuestro trabajo: empresas de servicios con técnicos en calle que necesitan ordenar presupuestos, partes y cobros."
+  question="¿Habéis hecho proyectos en Mataró?"
+  tagline="La capital del Maresme, nuestro terreno natural."
+  metaDescription="Desarrollo web y software a medida en Mataró: empresas de servicios con técnicos en calle, presupuestos, partes y cobros. Sede en Premià de Mar, reuniones en persona."
+  meetingLine="La base está en Premià de Mar, a diez minutos, y nos reunimos en persona en Mataró y en toda la comarca."
+  services={[
+    {
+      title: "Software para empresas de servicios",
+      description:
+        "Presupuestos, partes de trabajo, agenda de técnicos, documentos y cobros en una sola herramienta. Es el problema que mejor conocemos: nuestro producto Menos Líos nace exactamente de ahí.",
+    },
+    {
+      title: "Webs y MVPs para validar sin esperar meses",
+      description:
+        "Una primera versión útil en unas 6 semanas, con alcance y precio cerrados antes de empezar. Sirve tanto para lanzar un producto nuevo como para modernizar una web que ya no representa a la empresa.",
+    },
+    {
+      title: "Migración de Excel y Access sin parar la empresa",
+      description:
+        "Cuando una hoja o una base antigua sostiene la operación, la migramos por fases: primero el proceso crítico, con el sistema antiguo funcionando en paralelo hasta que la nueva pieza está validada.",
+    },
+  ]}
+  caseStudy={{
+    heading: "Les Santes, Mataró: la app del festival más grande de la ciudad",
+    body: "App, landing y CMS para Les Santes, el festival más grande de Mataró, para el Ayuntamiento de Mataró. El encargo era coordinar un festival que reúne a decenas de miles de personas en la ciudad durante 6 días de conciertos, correfocs, desfiles de gigantes y actos al aire libre. Construimos una app móvil con mapa en tiempo real de los desfiles, arquitectura offline-first, notificaciones push y un panel de administración integrado para el equipo del festival.",
+    link: "/projects/les-santes",
+    linkLabel: "Ver el caso completo",
+  }}
+  faqs={[
+    {
+      question: "¿Habéis hecho proyectos en Mataró?",
+      answer:
+        "Sí. El más visible es la app y el CMS de Les Santes, el festival de la ciudad, para el Ayuntamiento de Mataró: mapa en tiempo real de los desfiles, funcionamiento sin conexión y panel de administración. También trabajamos con empresas de servicios de la ciudad que ordenan presupuestos, partes y cobros con software propio.",
+    },
+    {
+      question: "¿Os desplazáis a Mataró para reuniros en persona?",
+      answer:
+        "Sí. La base está en Premià de Mar, a diez minutos, y nos reunimos en persona en Mataró y en toda la comarca sin coste adicional. La página del Maresme explica el resto de municipios que cubrimos.",
+    },
+    {
+      question: "¿Cuánto cuesta un software a medida para una empresa de Mataró?",
+      answer:
+        "Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda según el alcance antes de empezar. Si tu flujo es estándar, Menos Líos es el primer camino que valoramos antes de construir algo a medida.",
+    },
+  ]}
+  faqSubtitle="Mataró"
+  ctaHeading="¿Tu empresa está en Mataró?"
+  ctaBody="Quedamos en persona. En un diagnóstico gratuito revisamos cómo trabajáis hoy y te decimos qué automatizar primero y si merece la pena construir."
+  ctaHref="/diagnostico-procesos?ref=mataro"
+  ctaLabel="Diagnóstico gratuito"
+/>
