@@ -11,7 +11,7 @@ const pathname = Astro.url.pathname;
 
 <header
   data-reveal="top"
-  class="site-nav fixed top-6 left-1/2 z-50 flex h-10 w-[calc(100vw-2rem)] max-w-[90vw] -translate-x-1/2 items-center justify-between gap-2 lg:w-fit lg:justify-center lg:gap-3"
+  class="site-nav fixed left-1/2 z-50 flex w-[calc(100vw-2rem)] max-w-[90vw] -translate-x-1/2 items-center justify-between gap-2 lg:w-fit lg:justify-center lg:gap-3"
 >
   <a
     id="nav-home-link"
@@ -286,6 +286,8 @@ const pathname = Astro.url.pathname;
 
 <style>
   .site-nav {
+    top: var(--site-nav-top);
+    height: var(--site-nav-height);
     background: transparent;
   }
 

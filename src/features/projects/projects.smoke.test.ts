@@ -94,3 +94,13 @@ describe.skipIf(!hasBuild)('Project hero metadata', () => {
     expect(metadata.match(/<li\b/g)).toHaveLength(2)
   })
 })
+
+it.skipIf(!hasBuild)('project websites have a directly tappable link in the detail hero', () => {
+  const html = readFileSync(join(DIST, 'projects', 'menos-lios', 'index.html'), 'utf-8')
+  const link = html.match(
+    /<a\b[^>]*href="https:\/\/www\.menoslios\.com\/"[^>]*>\s*Visitar sitio web/,
+  )?.[0]
+  expect(link).toBeDefined()
+  expect(link).toMatch(/inline-flex.*min-h-11/)
+  expect(link).not.toMatch(/\bhidden\b/)
+})
