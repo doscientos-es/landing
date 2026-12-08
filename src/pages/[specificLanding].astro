@@ -62,6 +62,12 @@ const resourcesBySlug: Record<
       description:
         "Qué revisar antes de modernizar una herramienta interna antigua.",
     },
+    {
+      title: "De Excel a CRM: señales de que ya toca",
+      href: "/recursos/de-excel-a-crm-senales",
+      description:
+        "Cómo pasar de Excel a un CRM por fases, sin parar la empresa.",
+    },
   ],
   "software-administradores-fincas": [
     {
@@ -117,6 +123,18 @@ const resourcesBySlug: Record<
       href: "/projects/optinergia",
       description:
         "CRM operativo para clientes, contratos, renovaciones e incidencias.",
+    },
+    {
+      title: "Software de gestión para asesoría energética",
+      href: "/recursos/software-gestion-asesoria-energetica",
+      description:
+        "Clientes, CUPS, contratos, renovaciones e incidencias en una fuente de verdad.",
+    },
+    {
+      title: "CRM para renovaciones de contratos",
+      href: "/recursos/crm-renovaciones-contratos-pymes",
+      description:
+        "Qué debe tener una cola de vencimientos para no perder contratos.",
     },
   ],
   "software-a-medida-para-empresas": [
@@ -439,6 +457,47 @@ const showCostCalculator = currentLanding.slug === "automatizar-excel";
               </a>
             )
           }
+        </section>
+      )
+    }
+
+    {
+      currentLanding.sectorSpotlight && (
+        <section class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
+          <div class="space-y-5 lg:sticky lg:top-28">
+            <SectionTag>Sector destacado</SectionTag>
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-foreground text-balance">
+              {currentLanding.sectorSpotlight.heading}
+            </h2>
+            <p class="text-muted-foreground leading-relaxed max-w-xl">
+              {currentLanding.sectorSpotlight.body}
+            </p>
+            {currentLanding.sectorSpotlight.link && (
+              <a
+                href={currentLanding.sectorSpotlight.link}
+                class="inline-flex font-semibold text-primary underline underline-offset-4 hover:no-underline"
+              >
+                {currentLanding.sectorSpotlight.linkLabel ?? "Ver la página del sector"}
+              </a>
+            )}
+          </div>
+          <div class="space-y-4">
+            {currentLanding.sectorSpotlight.items.map((item) => (
+              <article class="rounded-2xl border border-muted p-6 flex gap-4 items-start">
+                <div class="size-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                  <GitBranch class="size-5 text-primary" />
+                </div>
+                <div class="space-y-2">
+                  <h3 class="text-xl font-semibold text-foreground">
+                    {item.title}
+                  </h3>
+                  <p class="text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
       )
     }
