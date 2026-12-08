@@ -1,4 +1,4 @@
-﻿import { execFileSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 
 import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'

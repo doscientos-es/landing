@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import CtaButton from "~/components/ui/CtaButton.astro";
+import { branding } from "~/config/branding";
 import MainLayout from "~/layouts/MainLayout.astro";
 import { testimonials } from "~/data/testimonials";
 import { serializeJsonLd } from "~/shared/lib/schema/jsonLd";
@@ -44,6 +45,16 @@ const schema = {
       >
         Reseñas que nuestros clientes han publicado en Google y citas que nos
         han dado al terminar sus proyectos. Las mostramos tal cual, sin retocar.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
+        <a
+          href={branding.reviews.googleReviewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        >
+          5,0 · 10 reseñas en Google — ver todas
+        </a>
       </p>
     </header>
 
