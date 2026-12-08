@@ -37,6 +37,9 @@
 	   nativos no se rendericen en oscuro cuando el SO está en modo oscuro,
 	   lo que dejaba el texto del formulario invisible. */
   color-scheme: light;
+  --site-nav-top: calc(1.5rem + env(safe-area-inset-top, 0px));
+  --site-nav-height: 2.5rem;
+  --site-nav-clearance: calc(var(--site-nav-top) + var(--site-nav-height) + 2rem);
   --radius: 0.625rem;
   --background: #f6f7f9;
   --foreground: #232323;
@@ -154,7 +157,7 @@ textarea {
 
 html {
   scrollbar-gutter: stable;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: var(--site-nav-clearance);
   scroll-behavior: smooth;
 }
 
