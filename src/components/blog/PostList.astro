@@ -8,7 +8,7 @@ const {posts, title,} = Astro.props;
     {posts.map((p) => (
     <li>
         <a
-        href={`/recursos/${p.id}`}
+        href={p.href ?? `/recursos/${p.id}`}
         class="text-sm text-muted-foreground hover:text-primary hover:underline duration-200"
         >
         {p.label ?? p.data?.title}

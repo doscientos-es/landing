@@ -1,0 +1,86 @@
+---
+import Button from "~/components/ui/Button.astro";
+import SectionHeader from "~/components/ui/SectionHeader.astro";
+import logo from "~/assets/menos-lios-mcp-icon.png";
+---
+
+<section id="menos-lios" class="landing-section" aria-labelledby="menos-lios-title">
+  <SectionHeader
+    title="Menos Líos"
+    subtitle="nuestro producto para empresas de servicios"
+    description="Cuando el trabajo encaja en un producto estándar, no hace falta construirlo desde cero."
+    align="center"
+  />
+
+  <div
+    class="mx-auto max-w-4xl rounded-3xl border border-muted bg-background p-8 md:p-10"
+  >
+    <div class="flex flex-col gap-8 md:flex-row md:items-start">
+      <img
+        src={logo.src}
+        width={logo.width}
+        height={logo.height}
+        alt="Menos Líos"
+        loading="lazy"
+        decoding="async"
+        class="size-16 shrink-0 rounded-2xl"
+      />
+      <div class="space-y-4">
+        <h3
+          id="menos-lios-title"
+          class="text-2xl font-bold tracking-tight text-foreground md:text-3xl"
+        >
+          Software de gestión para empresas de servicios
+        </h3>
+        <p class="leading-relaxed text-muted-foreground">
+          Menos Líos organiza clientes, presupuestos, trabajos, partes,
+          facturas y cobros desde la oficina y el móvil. Es el producto que
+          construimos para empresas de servicios con técnicos en calle, con el
+          mismo equipo que hace el software a medida.
+        </p>
+        <ul class="space-y-2 text-foreground">
+          <li>Presupuestos, trabajos y partes sin papel ni WhatsApp suelto.</li>
+          <li>Facturación y cobros conectados con la operación diaria.</li>
+          <li>Agenda y técnicos coordinados desde una sola vista.</li>
+        </ul>
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+          <a href="https://www.menoslios.com/">
+            <Button size="lg" withArrow>Ver Menos Líos</Button>
+          </a>
+          <a href="/menos-lios-mcp">
+            <Button size="lg" variant="outline">
+              Menos Líos con ChatGPT
+            </Button>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 border-t border-muted pt-6">
+      <p class="text-sm text-muted-foreground">
+        ¿Necesitas algo fuera del estándar?{' '}
+        <a
+          class="font-medium text-foreground underline decoration-muted-foreground underline-offset-4 hover:text-primary"
+          href="/automatizacion-procesos"
+        >
+          Automatización de procesos para pymes
+        </a>
+        {', '}
+        <a
+          class="font-medium text-foreground underline decoration-muted-foreground underline-offset-4 hover:text-primary"
+          href="/crm-a-medida"
+        >
+          CRM a medida para empresas de servicios
+        </a>
+        {' y '}
+        <a
+          class="font-medium text-foreground underline decoration-muted-foreground underline-offset-4 hover:text-primary"
+          href="/software-empresas-de-servicios"
+        >
+          software para empresas de servicios con técnicos en calle
+        </a>
+        .
+      </p>
+    </div>
+  </div>
+</section>

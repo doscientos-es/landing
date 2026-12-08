@@ -19,6 +19,8 @@ export default defineConfig({
     '/trabaja-con-nosotros': '/jobs',
     '/careers': '/jobs',
     '/carrer': '/jobs',
+    // El producto vive en su propio dominio; la ruta corta histórica redirige allí.
+    '/menos-lios': 'https://www.menoslios.com/',
   },
 
   experimental: {

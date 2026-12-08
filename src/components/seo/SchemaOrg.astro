@@ -69,14 +69,14 @@ const localBusinessId = `${baseUrl}/#local-business`;
 const websiteId = `${baseUrl}/#website`;
 const currentUrl = new URL(Astro.url.pathname, base).toString();
 
-const legalAddress = {
-  "@type": "PostalAddress" as const,
-  ...company.legalAddress,
-};
 const officeAddress = {
-  "@type": "PostalAddress",
+  "@type": "PostalAddress" as const,
   ...company.officeAddress,
 };
+// La dirección pública es la de la oficina (Carrer Joan XXIII, 8): la misma
+// que en el footer, contacto, LocalBusiness y la ficha de Google. La dirección
+// legal (domicilio social, company.legalAddress) se mantiene solo en las
+// páginas legales, no en el schema de Organization.
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -91,7 +91,7 @@ const organizationSchema = {
   description: branding.slogan,
   email: branding.contact.email,
   telephone: branding.contact.whatsapp.displayNumber,
-  address: legalAddress,
+  address: officeAddress,
   sameAs: Object.values(branding.social).filter(Boolean),
   founder: branding.team.map((member) => ({
     "@type": "Person",

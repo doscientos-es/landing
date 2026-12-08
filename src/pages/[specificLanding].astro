@@ -16,17 +16,10 @@ import {
 import MainLayout from "~/layouts/MainLayout.astro";
 
 export function getStaticPaths() {
-  const mdxServiceSlugs = new Set([
-    "crm-a-medida",
-    "software-a-medida-para-empresas",
-    "migracion-excel-access",
-  ]);
-  return specificLandings
-    .filter((landing) => !mdxServiceSlugs.has(landing.slug))
-    .map((landing) => ({
-      params: { specificLanding: landing.slug },
-      props: { landing },
-    }));
+  return specificLandings.map((landing) => ({
+    params: { specificLanding: landing.slug },
+    props: { landing },
+  }));
 }
 
 interface Props {
@@ -160,6 +153,20 @@ const resourcesBySlug: Record<
         "Señales prácticas para saber si una hoja ya se ha convertido en un riesgo.",
     },
   ],
+  "software-empresas-de-servicios": [
+    {
+      title: "Partes de trabajo digitales: adiós al papel y al WhatsApp suelto",
+      href: "/recursos/partes-trabajo-digitales-empresas-servicios",
+      description:
+        "Qué debe tener un buen parte digital y cómo implantarlo sin parar a los técnicos.",
+    },
+    {
+      title: "Menos Líos",
+      href: "https://www.menoslios.com/",
+      description:
+        "El producto estándar de Doscientos para empresas de servicios: presupuestos, trabajos, partes, facturas y cobros.",
+    },
+  ],
 };
 const relatedResources = resourcesBySlug[currentLanding.slug] ?? [];
 const showCostCalculator = currentLanding.slug === "automatizar-excel";
@@ -207,6 +214,16 @@ const showCostCalculator = currentLanding.slug === "automatizar-excel";
           >
             {currentLanding.heroDescription}
           </p>
+          {
+            currentLanding.priceBlock && (
+              <p class="text-sm text-muted-foreground">
+                Proyectos desde 5.000 € · Precio fijo y alcance cerrado ·{" "}
+                <a href="#precio" class="text-primary underline underline-offset-4 hover:no-underline">
+                  Ver cuánto cuesta
+                </a>
+              </p>
+            )
+          }
         </div>
         <div class="flex flex-col sm:flex-row gap-4" data-reveal="bottom">
           <a href={contactHref}>
@@ -366,6 +383,90 @@ const showCostCalculator = currentLanding.slug === "automatizar-excel";
 
     {showCostCalculator && <CostCalculator />}
 
+    {
+      currentLanding.standardVsCustom && (
+        <section class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
+          <div class="space-y-5 lg:sticky lg:top-28">
+            <SectionTag>Estándar o a medida</SectionTag>
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-foreground text-balance">
+              {currentLanding.standardVsCustom.heading}
+            </h2>
+          </div>
+          <div class="rounded-2xl border border-muted p-6 md:p-8 space-y-4">
+            <p class="text-muted-foreground leading-relaxed">
+              {currentLanding.standardVsCustom.body}
+            </p>
+            <a
+              href="https://www.menoslios.com/"
+              class="inline-flex font-semibold text-primary underline underline-offset-4 hover:no-underline"
+            >
+              Conocer Menos Líos
+            </a>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      currentLanding.caseStudy && (
+        <section class="rounded-3xl bg-accent p-8 md:p-12 space-y-6">
+          <SectionTag>Caso real</SectionTag>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance max-w-3xl">
+            {currentLanding.caseStudy.heading}
+          </h2>
+          <p class="text-muted-foreground leading-relaxed max-w-3xl">
+            {currentLanding.caseStudy.body}
+          </p>
+          {
+            currentLanding.caseStudy.stats && (
+              <div class="grid sm:grid-cols-3 gap-4">
+                {currentLanding.caseStudy.stats.map((stat) => (
+                  <div class="rounded-2xl bg-background border border-muted p-5">
+                    <p class="text-3xl font-bold text-primary">{stat.value}</p>
+                    <p class="text-sm text-muted-foreground mt-1">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+            )
+          }
+          {
+            currentLanding.caseStudy.link && (
+              <a
+                href={currentLanding.caseStudy.link}
+                class="inline-flex font-semibold text-primary underline underline-offset-4 hover:no-underline"
+              >
+                {currentLanding.caseStudy.linkLabel ?? "Ver el caso"}
+              </a>
+            )
+          }
+        </section>
+      )
+    }
+
+    {
+      currentLanding.priceBlock && (
+        <section id="precio" class="rounded-3xl border border-muted p-8 md:p-12 space-y-5 scroll-mt-28">
+          <SectionTag>Precio</SectionTag>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance max-w-3xl">
+            {currentLanding.priceBlock.heading}
+          </h2>
+          <p class="text-muted-foreground leading-relaxed max-w-3xl">
+            {currentLanding.priceBlock.body}
+          </p>
+          {
+            currentLanding.priceBlock.note && (
+              <p class="text-sm text-muted-foreground max-w-3xl">
+                {currentLanding.priceBlock.note}
+              </p>
+            )
+          }
+          <a href={contactHref} class="inline-flex">
+            <Button size="lg" withArrow>Pedir diagnóstico gratuito</Button>
+          </a>
+        </section>
+      )
+    }
+
     <section class="grid lg:grid-cols-2 gap-10 items-start">
       <div class="space-y-5">
         <SectionTag>Encaje</SectionTag>
@@ -423,15 +524,18 @@ const showCostCalculator = currentLanding.slug === "automatizar-excel";
         subtitle={currentLanding.label}
         align="center"
       />
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="max-w-3xl mx-auto divide-y divide-muted border-y border-muted">
         {
           currentLanding.faqs.map((faq) => (
-            <article class="rounded-2xl bg-accent p-6 space-y-3">
-              <h2 class="font-semibold text-foreground">{faq.question}</h2>
-              <p class="text-sm text-muted-foreground leading-relaxed">
+            <details class="group py-5">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-foreground marker:hidden">
+                {faq.question}
+                <span class="shrink-0 text-primary transition-transform group-open:rotate-45 text-xl leading-none" aria-hidden="true">+</span>
+              </summary>
+              <p class="text-sm text-muted-foreground leading-relaxed pt-3 pr-8">
                 {faq.answer}
               </p>
-            </article>
+            </details>
           ))
         }
       </div>

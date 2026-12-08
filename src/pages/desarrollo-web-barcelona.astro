@@ -5,9 +5,24 @@ import SectionHeader from "~/components/ui/SectionHeader.astro";
 import SectionTag from "~/components/ui/SectionTag.astro";
 import StatCard from "~/components/ui/StatCard.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
-import { getProjects } from "~/shared/lib/collections";
 
-const barcelonaProjects = await getProjects(3);
+const faqs = [
+  {
+    question: "¿Cuánto cuesta un MVP en Barcelona?",
+    answer:
+      "Los MVPs parten desde 5.000 € para proyectos simples y las plataformas más complejas pueden llegar a 40.000 € o más. El precio es fijo y se acuerda según el alcance antes de empezar, sin sorpresas al final.",
+  },
+  {
+    question: "¿Os reunís en persona en Barcelona?",
+    answer:
+      "Sí. Nos reunimos en Barcelona y en el área metropolitana —Mataró, Premià de Mar y alrededores—. El trabajo diario es en remoto, con demos semanales y comunicación directa, pero la primera reunión y las decisiones importantes pueden ser presenciales.",
+  },
+  {
+    question: "¿El código es nuestro si el proyecto termina?",
+    answer:
+      "Sí. El código es en propiedad del cliente desde el día 1, sin lock-in ni licencias que te aten a nosotros. Si algún día quieres continuar con otro equipo, puedes hacerlo con todo el código.",
+  },
+];
 
 const stats = [
   {
@@ -56,6 +71,7 @@ const benefits = [
       "Creamos productos digitales escalables en tiempo récord (6 semanas) para startups y empresas de Barcelona.",
     serviceType: "Software Development",
   }}
+  faqs={faqs}
   type="website"
 >
   <section class="px-6 max-w-7xl mx-auto pt-32 space-y-12">
@@ -86,10 +102,14 @@ const benefits = [
         data-speed="normal"
         data-easing="soft"
       >
-        Somos una agencia de desarrollo web en Barcelona y área metropolitana
-        (Mataró, Premià de Mar) especializada en lanzar MVPs rápidos,
-        automatizar procesos y modernizar sistemas críticos. Sin quemar
-        presupuesto.
+        En Barcelona no falta quien programe. Lo que falta es quien entregue
+        un producto usable en un plazo que no se coma el presupuesto. Somos
+        una agencia pequeña y senior, con base en Premià de Mar y reuniones
+        presenciales en Barcelona y su área metropolitana. Lanzamos MVPs
+        validados con usuarios reales, automatizamos procesos que hoy se hacen
+        a mano y modernizamos sistemas que ya no escalan. Alcance cerrado
+        antes de empezar, precio fijo y código en propiedad del cliente desde
+        el primer día.
       </p>
 
       <div
@@ -98,8 +118,8 @@ const benefits = [
         data-speed="fast"
         data-easing="elastic"
       >
-        <a href="/contact">
-          <Button size="lg" withArrow>Agendar reunión en Barcelona</Button>
+        <a href="/diagnostico-procesos?ref=barcelona">
+          <Button size="lg" withArrow>Diagnóstico gratuito</Button>
         </a>
         <a href="/projects">
           <Button size="lg">Ver proyectos</Button>
@@ -167,36 +187,36 @@ const benefits = [
         </article>
         <article class="rounded-2xl border border-muted p-6 space-y-3">
           <h3 class="text-xl font-semibold text-foreground">Automatización y sistemas legacy</h3>
-          <p class="text-muted-foreground">Reducimos tareas manuales y modernizamos sistemas antiguos sin interrumpir la operativa.</p>
+          <p class="text-muted-foreground">Reducimos tareas manuales y modernizamos sistemas antiguos sin interrumpir la operativa. En proyectos de automatización hemos llegado a recortar un 90% el tiempo manual de un proceso.</p>
           <a class="font-medium text-primary underline underline-offset-4" href="/automatizacion-procesos">Ver automatización de procesos</a>
         </article>
       </div>
     </section>
 
-    <!-- Casos de éxito -->
-    <section class="space-y-12">
-      <SectionHeader
-        title="Empresas de Barcelona"
-        subtitle="que confiaron en nosotros"
-        description="Casos de éxito reales con resultados medibles."
-        align="center"
-      />
-
-      <div class="grid md:grid-cols-3 gap-6">
-        {
-          barcelonaProjects.map((project) => (
-            <a
-              href={`/projects/${project.id}`}
-              class="group block p-6 rounded-2xl bg-accent hover:bg-muted transition-colors"
-            >
-              <h3 class="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
-                {project.data.title}
-              </h3>
-              <p class="text-muted-foreground mt-2">{project.data.summary}</p>
-            </a>
-          ))
-        }
-      </div>
+    <!-- Caso de la zona -->
+    <section class="rounded-3xl bg-accent p-8 md:p-12 space-y-6">
+      <SectionTag>Caso de la zona</SectionTag>
+      <h2
+        class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance max-w-3xl"
+      >
+        T'estiu molt, Ayuntamiento de Barcelona: miles de familias inscribiéndose
+        al mismo tiempo, sin que nada se caiga.
+      </h2>
+      <p class="text-muted-foreground leading-relaxed max-w-3xl">
+        Garantizamos el funcionamiento técnico de la campaña de verano del
+        Ayuntamiento de Barcelona: T'estiu molt, el programa municipal de
+        actividades de verano para niños y jóvenes. Miles de familias entran
+        en el sistema el mismo minuto cuando se abren las inscripciones, y
+        dependen de que funcione. Nuestro trabajo: carga masiva de datos,
+        nuevas reglas de negocio y monitoreo en tiempo real para que las
+        inscripciones no se cayeran en el momento crítico.
+      </p>
+      <a
+        href="/projects/testiu-molt"
+        class="inline-flex font-semibold text-primary underline underline-offset-4 hover:no-underline"
+      >
+        Ver el caso completo
+      </a>
     </section>
 
     <!-- Blog section -->
@@ -210,7 +230,7 @@ const benefits = [
 
       <div class="grid md:grid-cols-2 gap-6">
         <a
-          href="/blog/validar-mvp-6-semanas"
+          href="/recursos/validar-mvp-6-semanas"
           class="p-6 rounded-2xl border border-muted hover:border-primary transition-colors space-y-2 group"
         >
           <h3
@@ -224,7 +244,7 @@ const benefits = [
           </p>
         </a>
         <a
-          href="/blog/automatizacion-procesos-empresariales"
+          href="/recursos/automatizacion-procesos-empresariales"
           class="p-6 rounded-2xl border border-muted hover:border-primary transition-colors space-y-2 group"
         >
           <h3
@@ -240,6 +260,35 @@ const benefits = [
       </div>
     </section>
 
+    <!-- Preguntas frecuentes -->
+    <section class="space-y-8 max-w-3xl mx-auto">
+      <SectionHeader
+        title="Preguntas frecuentes"
+        subtitle="Barcelona"
+        align="center"
+      />
+      <div class="divide-y divide-muted border-y border-muted">
+        {
+          faqs.map((faq) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-foreground marker:hidden">
+                {faq.question}
+                <span
+                  class="shrink-0 text-primary transition-transform group-open:rotate-45 text-xl leading-none"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="text-sm text-muted-foreground leading-relaxed pt-3 pr-8">
+                {faq.answer}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
     <!-- CTA Final -->
     <section
       class="bg-primary text-background rounded-3xl p-12 text-center space-y-6"
@@ -248,16 +297,17 @@ const benefits = [
         ¿Listo para lanzar tu proyecto en Barcelona?
       </h2>
       <p class="text-xl opacity-90 max-w-2xl mx-auto">
-        Agenda una reunión presencial o videollamada. Sin compromiso, sin
-        presión.
+        Agenda un diagnóstico gratuito. Te decimos si lo que necesitas es un
+        MVP, una automatización o simplemente ordenar lo que ya tienes —y si
+        no merece la pena construir, también te lo decimos.
       </p>
-      <a href="/contact">
+      <a href="/diagnostico-procesos?ref=barcelona">
         <Button
           size="lg"
           withArrow
           class="bg-background text-primary hover:bg-background/90"
         >
-          Agendar reunión
+          Diagnóstico gratuito
         </Button>
       </a>
     </section>

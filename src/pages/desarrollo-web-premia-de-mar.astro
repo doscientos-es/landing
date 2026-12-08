@@ -1,4 +1,52 @@
 ---
 import LocalCityLanding from "~/components/sections/LocalCityLanding.astro";
 ---
-<LocalCityLanding city="Premià de Mar" slug="desarrollo-web-premia-de-mar" nearby="Mataró, El Masnou y Vilassar de Mar" intro="Somos una agencia de desarrollo web con base en Premià de Mar. Creamos software a medida, webs y automatizaciones para negocios y empresas del Maresme." question="¿Doscientos tiene oficina en Premià de Mar?" />
+<LocalCityLanding
+  city="Premià de Mar"
+  slug="desarrollo-web-premia-de-mar"
+  nearby="Mataró, El Masnou y Vilassar de Mar"
+  intro="Estamos en Premià de Mar. Hacemos la web, el software y las automatizaciones de negocios del pueblo que han crecido con Excel y WhatsApp y ya no dan abasto."
+  question="¿Doscientos tiene oficina en Premià de Mar?"
+  tagline="Software hecho aquí, para negocios de aquí."
+  metaDescription="Agencia de desarrollo web con sede en Premià de Mar. Webs, software a medida y automatización para negocios y pymes del pueblo y del Maresme. Reuniones en persona, precio fijo."
+  meetingLine="Somos el equipo que diseña y programa, y nos puedes encontrar en persona cuando hace falta."
+  services={[
+    {
+      title: "Webs que explican bien lo que haces",
+      description:
+        "Una web clara, rápida y pensada para que quien llega entienda en un minuto qué ofreces y cómo contactarte. Sin plantillas genéricas ni textos que podrían ser de cualquier negocio.",
+    },
+    {
+      title: "Software a medida para dejar el Excel crítico",
+      description:
+        "Si los presupuestos, los clientes o el seguimiento viven en hojas que solo entiende una persona, construimos una herramienta propia con tus datos, tus estados y tus responsables. Empieza por el proceso que más atasca y crece desde ahí.",
+    },
+    {
+      title: "Automatizar lo que se repite cada semana",
+      description:
+        "Avisos, documentos, facturas, recordatorios de cobro. Lo que hoy se hace copiando datos entre WhatsApp, correo y hojas pasa a hacerse solo, con un responsable y una trazabilidad claros.",
+    },
+  ]}
+  faqs={[
+    {
+      question: "¿Doscientos tiene oficina en Premià de Mar?",
+      answer:
+        "Sí. Nuestra base está en Premià de Mar. Nos reunimos en persona en el pueblo y en los municipios de alrededor —Mataró, El Masnou, Vilassar de Mar— sin coste adicional. También trabajamos en remoto cuando el proyecto no lo necesita.",
+    },
+    {
+      question: "¿Trabajáis con negocios pequeños, o solo con empresas grandes?",
+      answer:
+        "Con negocios de todos los tamaños. Una parte importante de nuestro trabajo son pymes y negocios locales que necesitan una web profesional o una herramienta interna sin implantar un ERP enorme. El alcance se cierra antes de empezar y el precio es fijo.",
+    },
+    {
+      question: "¿Cuánto tarda una web profesional?",
+      answer:
+        "Depende del alcance, pero trabajamos por fases con un primer resultado usable en semanas, no en meses. En la primera reunión ya dejamos claro qué entra en la primera fase, qué queda fuera y cuándo se entrega.",
+    },
+  ]}
+  faqSubtitle="Premià de Mar"
+  ctaHeading="¿Tienes un negocio en Premià de Mar?"
+  ctaBody="Cuéntanos qué parte de la gestión te quita más tiempo. En un diagnóstico gratuito te decimos qué merece automatizarse, qué no, y qué costaría hacerlo."
+  ctaHref="/diagnostico-procesos?ref=premia-de-mar"
+  ctaLabel="Diagnóstico gratuito"
+/>

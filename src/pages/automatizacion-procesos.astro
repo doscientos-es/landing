@@ -6,7 +6,7 @@ import SectionTag from "~/components/ui/SectionTag.astro";
 import { commercialRoutes, diagnosticRoute } from "~/data/commercialRoutes";
 import MainLayout from "~/layouts/MainLayout.astro";
 
-const title = "Automatización de procesos para pymes | Qué automatizar primero";
+const title = "Automatización de procesos para pymes en Cataluña | Doscientos";
 const description =
   "Guía práctica para automatizar procesos en pymes: qué tareas priorizar, cuándo no construir software y cómo calcular si una automatización compensa.";
 
@@ -84,6 +84,21 @@ const faqs = [
     answer:
       "Se miden horas repetidas, coste por persona, frecuencia, errores evitados, retrasos reducidos y oportunidades recuperadas. Por eso empezamos con un diagnóstico corto.",
   },
+  {
+    question: "¿Cuánto cuesta automatizar un proceso?",
+    answer:
+      "Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda antes de empezar, con pagos por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. La cifra exacta sale del diagnóstico, con el alcance cerrado por escrito.",
+  },
+  {
+    question: "¿Cuánto tarda una automatización en estar funcionando?",
+    answer:
+      "Un MVP —una primera pieza usable que resuelve un flujo completo— suele estar listo en unas 6 semanas. Los proyectos complejos, con varias integraciones o mucha migración de datos, entre 10 y 12 semanas. Trabajamos por etapas con demos semanales, así que el equipo valida el sistema en uso real desde la primera entrega.",
+  },
+  {
+    question: "¿Cómo se implanta sin parar la operativa?",
+    answer:
+      "La automatización se construye por fases y en paralelo al sistema actual. Cuando un proceso cambia de sitio, lo hace con datos reales y el equipo ya lo ha probado en una demo. En migraciones grandes mantenemos el sistema antiguo y el nuevo funcionando en paralelo hasta que el nuevo demuestra que sustituye al antiguo.",
+  },
 ];
 ---
 
@@ -122,6 +137,15 @@ const faqs = [
           >
             Te ayudamos a priorizar automatizaciones con impacto real: menos
             trabajo manual, menos errores y una fuente de verdad para operar.
+          </p>
+          <p class="text-sm text-muted-foreground">
+            Proyectos desde 5.000 € · Precio fijo y alcance cerrado ·{" "}
+            <a
+              href="#precio"
+              class="text-primary underline underline-offset-4 hover:no-underline"
+            >
+              Ver cuánto cuesta
+            </a>
           </p>
         </div>
         <div class="flex flex-col sm:flex-row gap-4">
@@ -204,6 +228,120 @@ const faqs = [
       </div>
     </section>
 
+    <section class="rounded-3xl bg-accent p-8 md:p-12 space-y-6">
+      <SectionTag>Caso real</SectionTag>
+      <h2
+        class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance max-w-3xl"
+      >
+        Bitácora: la facturación de 10.000 rutas al mes, sin errores ni cierres
+        de tarde.
+      </h2>
+      <p class="text-muted-foreground leading-relaxed max-w-3xl">
+        Bitácora gestiona la logística de más de 200 empresas de transporte,
+        con unas 10.000 rutas al mes entre España y Portugal. Su módulo de
+        facturación se integra con el ERP existente para recoger los albaranes
+        y generar las facturas sin reescribir nada. Desde su puesta en marcha
+        no ha habido errores fiscales, el 100 % de las facturas se contabiliza
+        automáticamente y el cierre de mes pasó de una tarde entera a unos
+        minutos. Lo que antes tardaba tres horas de trabajo manual ahora tarda
+        quince minutos.
+      </p>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-background border border-muted p-5">
+          <p class="text-3xl font-bold text-primary">0</p>
+          <p class="text-sm text-muted-foreground mt-1">
+            errores fiscales desde la puesta en marcha
+          </p>
+        </div>
+        <div class="rounded-2xl bg-background border border-muted p-5">
+          <p class="text-3xl font-bold text-primary">100 %</p>
+          <p class="text-sm text-muted-foreground mt-1">
+            de facturas contabilizadas automáticamente
+          </p>
+        </div>
+        <div class="rounded-2xl bg-background border border-muted p-5">
+          <p class="text-3xl font-bold text-primary">−90 %</p>
+          <p class="text-sm text-muted-foreground mt-1">
+            de tiempo en procesos manuales
+          </p>
+        </div>
+      </div>
+      <a
+        href="/projects/bitacora"
+        class="inline-flex font-semibold text-primary underline underline-offset-4 hover:no-underline"
+      >
+        Ver el caso Bitácora
+      </a>
+    </section>
+
+    <section class="space-y-8">
+      <SectionHeader
+        title="De diagnóstico a primera versión en 6 semanas"
+        subtitle="el proceso, sin sorpresas"
+        description="Así trabajamos cuando la automatización compensa."
+        align="center"
+      />
+      <div class="max-w-3xl mx-auto space-y-5 text-muted-foreground leading-relaxed">
+        <p>
+          Todo empieza con un diagnóstico de 20 minutos en el que revisamos
+          cómo trabajas hoy y qué proceso pierde más dinero. Si compensa
+          construir, cerramos el alcance por escrito con un precio fijo: qué
+          se construye, qué queda fuera y cuánto cuesta. Sin esa hoja, no hay
+          presupuesto serio.
+        </p>
+        <p>
+          A partir de ahí, el trabajo se organiza por fases. Primero, una
+          semana de descubrimiento para mapear el proceso, confirmar las
+          reglas y acordar qué datos migran. Después, el equipo trabaja en
+          el primer módulo con demos semanales: cada semana ves el sistema
+          funcionando con datos reales y decides si la dirección es la
+          correcta. Un MVP —una primera pieza usable que resuelve un flujo
+          completo— suele estar listo en unas 6 semanas, y los proyectos
+          complejos entre 10 y 12 semanas.
+        </p>
+        <p>
+          La puesta en marcha se hace en paralelo a tu operativa actual: el
+          equipo piloto usa el sistema nuevo con trabajos reales antes de
+          extenderlo al resto, y la formación y el acompañamiento duran
+          hasta que el equipo trabaja cómodo. Incluye 30 días de soporte
+          tras el lanzamiento y el código es tuyo al 100 % desde el primer
+          día.
+        </p>
+      </div>
+    </section>
+
+    <section
+      id="precio"
+      class="rounded-3xl border border-muted p-8 md:p-12 space-y-5 scroll-mt-28"
+    >
+      <SectionTag>Precio</SectionTag>
+      <h2
+        class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance max-w-3xl"
+      >
+        Cuánto cuesta automatizar un proceso
+      </h2>
+      <p class="text-muted-foreground leading-relaxed max-w-3xl">
+        Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 €
+        o más para plataformas complejas. El precio es fijo y se cierra antes
+        de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 %
+        al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye el
+        diagnóstico y el alcance cerrado, la construcción por etapas con demos
+        semanales, la migración de los datos acordados, la formación del
+        equipo y 30 días de soporte tras la puesta en marcha. El código es
+        tuyo al 100 %.
+      </p>
+      <p class="text-sm text-muted-foreground max-w-3xl">
+        La cifra exacta sale del diagnóstico: sin conocer tu proceso no hay
+        presupuesto serio que dar.
+      </p>
+      <a
+        href={`${diagnosticRoute.href}?ref=automatizacion-procesos-precio`}
+        class="inline-flex"
+      >
+        <Button size="lg" withArrow>Pedir diagnóstico gratuito</Button>
+      </a>
+    </section>
+
     <section class="space-y-10">
       <SectionHeader
         title="Soluciones según el problema"
@@ -225,6 +363,34 @@ const faqs = [
                 {route.description}
               </p>
             </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="space-y-8">
+      <SectionHeader
+        title="Preguntas frecuentes"
+        subtitle="automatización de procesos"
+        align="center"
+      />
+      <div class="max-w-3xl mx-auto divide-y divide-muted border-y border-muted">
+        {
+          faqs.map((faq) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-foreground marker:hidden">
+                {faq.question}
+                <span
+                  class="shrink-0 text-primary transition-transform group-open:rotate-45 text-xl leading-none"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="text-sm text-muted-foreground leading-relaxed pt-3 pr-8">
+                {faq.answer}
+              </p>
+            </details>
           ))
         }
       </div>

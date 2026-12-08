@@ -85,6 +85,11 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     >
       {hero.subtitle}
     </p>
+    <p
+      class="hero-seo-line mt-3 max-w-xl mx-auto text-sm text-muted-foreground text-balance"
+    >
+      {hero.seoLine}
+    </p>
   </div>
 
   <div
@@ -278,6 +283,11 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     margin-top: 0.85rem;
     color: var(--muted-foreground);
     font-size: 0.78rem;
+  }
+
+  .hero-seo-line {
+    animation: hero-content-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.2s;
   }
 
   .hero-title,

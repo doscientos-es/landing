@@ -11,7 +11,6 @@ export type BlogCtaVariant =
   | 'packs'
   | 'projects'
   | 'barcelona'
-  | 'madrid'
   | 'maresme'
 
 export interface CommercialRoute {
@@ -56,6 +55,9 @@ export const headerNavItems = [
   { href: pillarRoute.href, label: 'Automatizar' },
   { href: '/projects', label: 'Proyectos' },
   { href: '/sobre-nosotros', label: 'Nosotros' },
+  // Producto propio en otro dominio: enlace externo dofollow, fuera de
+  // commercialRoutes para no contaminar el sitemap con una URL externa.
+  { href: 'https://www.menoslios.com/', label: 'Menos Líos' },
 ]
 
 export const footerLinkColumns = [
@@ -83,6 +85,7 @@ export const footerLinkColumns = [
       { label: 'Guía de marca', href: '/marca' },
       { label: 'Sobre nosotros', href: '/sobre-nosotros' },
       { label: 'Opiniones', href: '/opiniones' },
+      { label: 'Menos Líos', href: 'https://www.menoslios.com/' },
       { label: 'Trabaja con nosotros', href: '/trabaja-con-nosotros' },
       { label: 'Contacto', href: '/contact' },
     ],
@@ -95,6 +98,7 @@ export const footerLinkColumns = [
       { label: 'Premià de Mar', href: '/desarrollo-web-premia-de-mar' },
       { label: 'Castellón', href: '/desarrollo-web-castellon' },
       { label: 'Maresme', href: '/agencia-digital-maresme' },
+      { label: 'Vallès', href: '/desarrollo-web-valles' },
     ],
   },
 ]

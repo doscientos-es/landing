@@ -1,4 +1,4 @@
-﻿import { execFileSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 
 import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'
@@ -111,6 +111,19 @@ export const GET: APIRoute = async ({ site }) => {
       source: 'src/pages/index.astro',
       priority: '1.0',
       changefreq: 'weekly',
+      // La home cambia también a través de copy.ts y de sus secciones: la
+      // fecha es el cambio más reciente de cualquiera de esos archivos, no
+      // solo del template de la página.
+      lastmod: maxDate(
+        [
+          gitLastmod('src/pages/index.astro'),
+          gitLastmod('src/shared/lib/copy.ts'),
+          gitLastmod('src/components/sections/Hero.astro'),
+          gitLastmod('src/components/sections/Services.astro'),
+          gitLastmod('src/components/sections/CaseStudies.astro'),
+        ],
+        FALLBACK_DATE,
+      ),
     }, // Homepage
     {
       url: 'projects',
@@ -193,18 +206,6 @@ export const GET: APIRoute = async ({ site }) => {
     },
     // Páginas SEO locales
     {
-      url: 'desarrollo-web-valencia',
-      source: 'src/pages/desarrollo-web-valencia.astro',
-      priority: '0.85',
-      changefreq: 'monthly',
-    },
-    {
-      url: 'desarrollo-web-sevilla',
-      source: 'src/pages/desarrollo-web-sevilla.astro',
-      priority: '0.85',
-      changefreq: 'monthly',
-    },
-    {
       url: 'desarrollo-web-barcelona',
       source: 'src/pages/desarrollo-web-barcelona.astro',
       priority: '0.85',
@@ -213,12 +214,6 @@ export const GET: APIRoute = async ({ site }) => {
     {
       url: 'desarrollo-web-castellon',
       source: 'src/pages/desarrollo-web-castellon.astro',
-      priority: '0.85',
-      changefreq: 'monthly',
-    },
-    {
-      url: 'desarrollo-web-madrid',
-      source: 'src/pages/desarrollo-web-madrid.astro',
       priority: '0.85',
       changefreq: 'monthly',
     },
@@ -241,8 +236,8 @@ export const GET: APIRoute = async ({ site }) => {
       changefreq: 'monthly',
     },
     {
-      url: 'desarrollo-web-canarias',
-      source: 'src/pages/desarrollo-web-canarias.astro',
+      url: 'desarrollo-web-valles',
+      source: 'src/pages/desarrollo-web-valles.astro',
       priority: '0.85',
       changefreq: 'monthly',
     },

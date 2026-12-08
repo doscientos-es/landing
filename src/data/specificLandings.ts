@@ -32,6 +32,28 @@ export interface SpecificLanding {
     question: string
     answer: string
   }[]
+  /** Bloque de precio orientativo visible en la página (rango verificado). */
+  priceBlock?: {
+    heading: string
+    body: string
+    note?: string
+  }
+  /** Caso real con números verificados en el repo. Sin caso, no se publica. */
+  caseStudy?: {
+    heading: string
+    body: string
+    stats?: {
+      value: string
+      label: string
+    }[]
+    link?: string
+    linkLabel?: string
+  } | null
+  /** Distinción estándar vs. a medida (solo para la landing de servicios). */
+  standardVsCustom?: {
+    heading: string
+    body: string
+  }
 }
 
 export const specificLandings: SpecificLanding[] = [
@@ -348,7 +370,23 @@ export const specificLandings: SpecificLanding[] = [
         answer:
           'Si el programa actual no cubre incidencias o seguimiento como necesitáis, podemos construir una capa operativa conectada o independiente.',
       },
+      {
+        question: '¿Cuánto cuesta un software para administradores de fincas?',
+        answer:
+          'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda antes de empezar, con pagos por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Un primer módulo útil —por ejemplo, el panel de incidencias— suele estar listo en unas 6 semanas. La cifra exacta sale del diagnóstico, con el alcance cerrado por escrito.',
+      },
+      {
+        question: '¿Cuánto tarda en estar funcionando?',
+        answer:
+          'Un MVP suele estar listo en unas 6 semanas. Los proyectos complejos, con varias integraciones o mucha migración de datos, entre 10 y 12 semanas. Trabajamos por etapas con demos semanales, así que el equipo valida el sistema en uso real desde la primera entrega, no al final.',
+      },
     ],
+    priceBlock: {
+      heading: 'Cuánto cuesta el software para administradores de fincas',
+      body: 'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se cierra antes de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye el diagnóstico y el alcance cerrado, la construcción por etapas con demos semanales, la migración de los datos acordados, la formación del equipo y 30 días de soporte tras la puesta en marcha. El código es tuyo al 100 %.',
+      note: 'La cifra exacta sale del diagnóstico: sin ver cómo gestionáis hoy las incidencias y las comunidades no hay presupuesto serio que dar.',
+    },
+    caseStudy: null,
   },
   {
     slug: 'crm-asesoria-energetica',
@@ -563,7 +601,7 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'crm-a-medida',
     label: 'CRM a medida',
-    title: 'CRM a medida para empresas con procesos propios | doscientos',
+    title: 'CRM a medida para empresas de servicios | Doscientos',
     description:
       'CRM a medida para ordenar clientes, oportunidades, tareas, expedientes y documentos cuando un CRM estándar ya no encaja con la forma de trabajar del equipo.',
     eyebrow: 'Clientes, operaciones y siguiente acción',
@@ -667,7 +705,33 @@ export const specificLandings: SpecificLanding[] = [
         answer:
           'Sí. Lo más sensato suele ser empezar por el cuello de botella que más trabajo o pérdida de contexto genera y dejar el resto para después.',
       },
+      {
+        question: '¿Cuánto cuesta un CRM a medida?',
+        answer:
+          'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda antes de empezar, con pagos por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Un primer módulo útil suele estar listo en unas 6 semanas. En el diagnóstico cerramos el alcance y te damos una cifra concreta, no una horquilla abierta.',
+      },
+      {
+        question: '¿Qué pasa con los datos que ya tenemos en Excel o en otro CRM?',
+        answer:
+          'Se revisan antes de migrar nada: qué está completo, qué está duplicado y qué merece conservarse. Después se importan al nuevo CRM con validación, para que el equipo empiece a trabajar sobre datos reales y no sobre una hoja copiada tal cual. En Optinergia, por ejemplo, el equipo completo pasó de Excel al CRM en menos de una semana.',
+      },
     ],
+    priceBlock: {
+      heading: 'Cuánto cuesta un CRM a medida',
+      body: 'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se cierra antes de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye el diagnóstico y el alcance cerrado, las demos semanales con el equipo, la migración de los datos acordados y 30 días de soporte tras la puesta en marcha. El código es tuyo al 100 %.',
+      note: 'La cifra exacta sale del diagnóstico: sin ver cómo trabajáis hoy no hay presupuesto serio que dar.',
+    },
+    caseStudy: {
+      heading: 'Caso real: Optinergia, de Excel a CRM en dos semanas',
+      body: 'Optinergia es una asesoría energética con centenares de clientes activos y contratos con vencimientos distintos. Todo vivía en hojas de cálculo, correos y la memoria de cada comercial, y las renovaciones se perdían por falta de visibilidad. Construimos un CRM con seis módulos —dashboard, clientes, contratos, renovaciones, incidencias y documentos— entregado en dos semanas. La cola de renovaciones muestra automáticamente los contratos que vencen en los próximos 60 días, ordenados por urgencia. Desde que usan el sistema, no se ha perdido ninguna renovación, y el equipo completo migró desde Excel en menos de una semana.',
+      stats: [
+        { value: '2 semanas', label: 'para entregar los 6 módulos' },
+        { value: '0', label: 'renovaciones perdidas desde la adopción' },
+        { value: '60 días', label: 'de visibilidad en la cola de renovaciones' },
+      ],
+      link: '/projects/optinergia',
+      linkLabel: 'Ver el caso Optinergia',
+    },
   },
   {
     slug: 'software-a-medida-para-empresas',
@@ -775,12 +839,38 @@ export const specificLandings: SpecificLanding[] = [
         answer:
           'Hemos trabajado en plataformas operativas como Kache Envíos, CRMs como LEX y un módulo de facturación integrado en el ERP logístico de Bitácora.',
       },
+      {
+        question: '¿Cuánto cuesta un software a medida?',
+        answer:
+          'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda antes de empezar, con pagos por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. El MVP suele estar listo en unas 6 semanas y los proyectos complejos entre 10 y 12 semanas, con soporte 30 días después de la puesta en marcha. El código es tuyo al 100 %. La cifra exacta sale del diagnóstico, con el alcance cerrado por escrito.',
+      },
+      {
+        question: '¿Cuánto tarda un software a medida?',
+        answer:
+          'Un MVP —una primera pieza usable que resuelve un flujo completo— suele estar listo en unas 6 semanas. Los proyectos complejos, con varias integraciones o mucha migración de datos, entre 10 y 12 semanas. Trabajamos por etapas con demos semanales, así que el equipo valida el sistema en uso real desde la primera entrega, no al final.',
+      },
     ],
+    priceBlock: {
+      heading: 'Cuánto cuesta un software a medida',
+      body: 'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se cierra antes de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye el diagnóstico y el alcance cerrado, la construcción por etapas con demos semanales, la migración de los datos acordados, la formación del equipo y 30 días de soporte tras la puesta en marcha. El código es tuyo al 100 %.',
+      note: 'La cifra exacta sale del diagnóstico: sin conocer tu operación no hay presupuesto serio que dar.',
+    },
+    caseStudy: {
+      heading: 'Caso real: Bitácora, facturación sin errores ni cierres de tarde',
+      body: 'Bitácora gestiona la logística de más de 200 empresas de transporte, con unas 10.000 rutas al mes entre España y Portugal. Su módulo de facturación se integra con el ERP existente para recoger los albaranes y generar las facturas sin reescribir nada. Desde su puesta en marcha no ha habido errores fiscales, el 100 % de las facturas se contabiliza automáticamente y el cierre de mes pasó de una tarde entera a unos minutos. Lo que antes tardaba tres horas de trabajo manual ahora tarda quince minutos.',
+      stats: [
+        { value: '0', label: 'errores fiscales desde la puesta en marcha' },
+        { value: '100 %', label: 'de facturas contabilizadas automáticamente' },
+        { value: '−90 %', label: 'de tiempo en procesos manuales' },
+      ],
+      link: '/projects/bitacora',
+      linkLabel: 'Ver el caso Bitácora',
+    },
   },
   {
     slug: 'migracion-excel-access',
     label: 'Migración de Excel y Access',
-    title: 'Migrar Excel o Access a una herramienta web sin parar la empresa',
+    title: 'De Excel y Access a un software a medida, sin parar tu empresa | Doscientos',
     description:
       'Modernizamos procesos críticos que dependen de Excel, Access o herramientas antiguas con una migración progresiva y orientada a la continuidad operativa.',
     eyebrow: 'Modernización sin apagar la operación',
@@ -883,7 +973,179 @@ export const specificLandings: SpecificLanding[] = [
         answer:
           'Las hacemos visibles durante el diagnóstico. Algunas deben convertirse en reglas; otras pueden requerir que el equipo simplifique primero el proceso.',
       },
+      {
+        question: '¿Cuánto cuesta migrar de Excel o Access a un software a medida?',
+        answer:
+          'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda antes de empezar, con pagos por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Lo que más mueve la cifra es el volumen y el estado de los datos y la cantidad de reglas no documentadas que haya que convertir en lógica del sistema. Eso se ve en la auditoría inicial, antes de presupuestar.',
+      },
+      {
+        question: '¿Cuánto tarda una migración?',
+        answer:
+          'Una primera pieza usable —el proceso crítico migrado y validado con datos reales— suele estar lista en unas 6 semanas. Las migraciones grandes llevan meses: en IFCO Systems, por ejemplo, la migración completa duró 8 meses, con el sistema antiguo y el nuevo funcionando en paralelo y sin ninguna interrupción. El plazo se acuerda al cerrar el alcance, con demos semanales.',
+      },
     ],
+    priceBlock: {
+      heading: 'Cuánto cuesta migrar de Excel o Access',
+      body: 'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se cierra antes de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye la auditoría del archivo o la base de datos, el alcance cerrado, la construcción por fases con demos semanales, la migración validada de los datos acordados, la formación del equipo y 30 días de soporte tras la puesta en marcha. El código es tuyo al 100 %.',
+      note: 'Sin auditar el archivo no hay presupuesto serio: dos Excel con el mismo número de filas pueden costar muy distinto de migrar según las reglas que escondan.',
+    },
+    caseStudy: {
+      heading: 'Caso real: IFCO Systems, migración sin parar la operación',
+      body: 'IFCO Systems gestiona más de 300 millones de palés reutilizables en todo el mundo, y su sistema de trazabilidad corría sobre una plataforma legacy que ya no escalaba. Ningún cliente podía notar el cambio, ningún dato histórico podía perderse y no había ninguna ventana de mantenimiento aceptable. Diseñamos una migración en fases con los dos sistemas en paralelo, con reconciliación continua de datos entre ambos: más de un millón de registros migrados y el negocio activo durante todo el proceso. Durante los 8 meses que duró la migración no hubo ninguna interrupción, se migró el 100 % de los datos históricos sin pérdida y el tiempo de respuesta se redujo un 60 % respecto al sistema legacy.',
+      stats: [
+        { value: '0 min', label: 'de interrupción durante la migración' },
+        { value: '100 %', label: 'de datos históricos migrados sin pérdida' },
+        { value: '−60 %', label: 'en tiempo de respuesta respecto al sistema legacy' },
+      ],
+      link: '/projects/ifco',
+      linkLabel: 'Ver el caso IFCO Systems',
+    },
+  },
+  {
+    slug: 'software-empresas-de-servicios',
+    label: 'Software para empresas de servicios',
+    title: 'Software para empresas de servicios con técnicos en calle | Doscientos',
+    description:
+      'Software para empresas de servicios con técnicos en calle: presupuestos, trabajos, partes, facturación y cobros en un solo sistema. Estándar con Menos Líos o a medida cuando tu proceso tiene reglas propias.',
+    eyebrow: 'Software para empresas de servicios',
+    heroTitle: 'Tu empresa de servicios',
+    heroHighlight: 'sin papeles ni WhatsApp suelto',
+    heroDescription:
+      'Presupuestos, trabajos, partes, facturación y cobros en un solo sistema. El técnico cierra el parte en el móvil, la oficina lo ve al momento y la factura sale sin reconstruir la semana.',
+    primaryCta: 'Pedir diagnóstico gratuito',
+    secondaryCta: 'Ver cómo trabajamos',
+    subject: 'empresas de servicios',
+    stats: [
+      {
+        value: '1',
+        label: 'sistema, no cinco',
+        description: 'Presupuestos, trabajos, partes, facturación y cobros en el mismo sitio, con los mismos datos.',
+      },
+      {
+        value: '6 sem.',
+        label: 'hasta el primer módulo',
+        description: 'Un MVP con el flujo principal funcionando, validado por tu equipo con trabajos reales.',
+      },
+      {
+        value: '5.000–40.000 €',
+        label: 'rango de proyecto',
+        description: 'Precio fijo, cerrado antes de empezar. La cifra exacta sale del diagnóstico.',
+      },
+    ],
+    pains: [
+      {
+        title: 'El parte se reconstruye al final del día',
+        description:
+          'El técnico hace bien su trabajo y luego la empresa trabaja dos veces: primero el trabajo real y después reconstruir la información para cobrar, informar o cerrar.',
+      },
+      {
+        title: 'Las fotos viven en WhatsApp',
+        description:
+          'El técnico envía las fotos por el chat, alguien las descarga y alguien las asocia al trabajo. Si el chat se pierde o la foto no se descarga, no hay prueba del trabajo hecho.',
+      },
+      {
+        title: 'La factura espera al papel',
+        description:
+          'Si el parte no está cerrado y validado, la factura no sale. Y si la factura no sale, el cobro se retrasa. No es un problema administrativo: es tesorería.',
+      },
+      {
+        title: 'Nadie sabe qué está pendiente',
+        description:
+          'Servicios activos, bloqueos, responsables y fechas repartidos entre papeles, chats y la memoria de la oficina.',
+      },
+    ],
+    solution: [
+      {
+        title: 'Presupuestos que se convierten en trabajo',
+        description:
+          'El presupuesto aceptado se convierte en trabajo sin volver a escribir nada: cliente, servicios, precios y condiciones ya están en el sistema.',
+      },
+      {
+        title: 'Partes digitales desde el móvil',
+        description:
+          'Cliente y servicio precargados, horas y material, fotos en el momento, firma del cliente y estado claro. El técnico lo cierra al terminar y la oficina lo ve al momento.',
+      },
+      {
+        title: 'Facturación que sale sola',
+        description:
+          'El parte cerrado con horas, material y firma es ya la base de la factura. Administración valida y emite, en lugar de perseguir papeles y fotos.',
+      },
+      {
+        title: 'Cobros y agenda a la vista',
+        description:
+          'Qué está pendiente de cobrar, qué citas hay mañana y qué servicios están bloqueados, en un solo panel. Sin llamar al técnico para preguntar.',
+      },
+    ],
+    process: [
+      {
+        title: 'Diagnóstico del flujo real',
+        description:
+          'Revisamos cómo trabaja hoy tu empresa: presupuestos, partes, facturación y cobros. Salimos con el flujo dibujado y el primer módulo definido.',
+      },
+      {
+        title: 'Primer módulo en 6 semanas',
+        description:
+          'Construimos la pieza que más duele —normalmente el parte digital o el circuito presupuesto-trabajo-factura— y la validamos con trabajos reales.',
+      },
+      {
+        title: 'Equipo piloto en la calle',
+        description:
+          'Dos o tres técnicos la usan una semana con trabajos reales. Sus quejas de la primera semana son el mejor diseño: corregimos ahí, no después del despliegue general.',
+      },
+      {
+        title: 'Despliegue y soporte',
+        description:
+          'Cuando el flujo nuevo está cerrado —parte digital, factura, cobro— se extiende al resto del equipo. Incluye formación y 30 días de soporte tras la puesta en marcha.',
+      },
+    ],
+    fit: [
+      'Empresas de mantenimiento, instalación o servicios técnicos',
+      'Equipos con técnicos en calle y oficina que reescribe datos',
+      'Empresas que facturan tarde porque el parte llega tarde',
+      'Negocios que ya usan una herramienta estándar y se les queda corta',
+    ],
+    faqs: [
+      {
+        question: '¿Qué es mejor: un software estándar o uno a medida?',
+        answer:
+          'Depende de tu flujo. Si haces presupuestos, trabajos, partes, facturas y cobros como la mayoría de las empresas de servicios, una herramienta estándar como Menos Líos puede cubrirlo. Si tu proceso tiene reglas propias —aprobaciones por cliente, integraciones con tu sistema actual, informes específicos por contrato—, forzar un estándar a hacer lo que no hace es peor que construir.',
+      },
+      {
+        question: '¿Cuánto cuesta un software para empresas de servicios?',
+        answer:
+          'Si tu flujo es estándar, Menos Líos es un producto con su propio precio y se implanta en días. Si necesitas desarrollo a medida, nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas, con precio fijo y pagos por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. La cifra exacta sale del diagnóstico.',
+      },
+      {
+        question: '¿Cuánto tarda en estar funcionando?',
+        answer:
+          'Un MVP suele estar listo en unas 6 semanas. Los proyectos complejos, con varias integraciones o mucha migración de datos, entre 10 y 12 semanas. Trabajamos por etapas con demos semanales, así que el equipo valida el sistema en uso real desde la primera entrega.',
+      },
+      {
+        question: '¿Los técnicos tienen que dejar el papel de un día para otro?',
+        answer:
+          'No. Se empieza con un equipo piloto de dos o tres técnicos y trabajos reales. Durante la implantación, el parte digital sustituye al papel, no se suma a él: si el técnico tiene que rellenar las dos cosas, dejará de rellenar una, y será la digital.',
+      },
+      {
+        question: '¿Qué pasa con los partes antiguos en papel?',
+        answer:
+          'No hace falta digitalizar años de archivo para empezar. Se arranca con los partes nuevos en digital y el archivo antiguo queda consultable. Lo importante es que el flujo nuevo no dependa del papel.',
+      },
+      {
+        question: '¿Se puede conectar con nuestro sistema actual?',
+        answer:
+          'Sí, si tiene APIs, exportaciones o permisos disponibles. Antes de comprometer una integración, revisamos la documentación técnica y probamos el acceso a los datos.',
+      },
+    ],
+    priceBlock: {
+      heading: 'Cuánto cuesta el software para empresas de servicios',
+      body: 'Si tu flujo es estándar, Menos Líos es un producto con su propio precio y se implanta en días. Si necesitas desarrollo a medida, nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se cierra antes de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye el diagnóstico y el alcance cerrado, la construcción por etapas con demos semanales, la migración de los datos acordados, la formación del equipo y 30 días de soporte tras la puesta en marcha. El código es tuyo al 100 %.',
+      note: 'La cifra exacta sale del diagnóstico: ver tu flujo real y decirte qué camino encaja es justo lo que resuelve.',
+    },
+    caseStudy: null,
+    standardVsCustom: {
+      heading: 'Estándar o a medida: cómo decidir',
+      body: 'La regla práctica: si el estándar cubre el 90 % de tu flujo y el 10 % restante es soportable, estándar. Si el 10 % que falta es justo lo que te hace perder dinero —una aprobación, una integración, un informe—, a medida. Menos Líos, nuestro producto estándar, cubre presupuestos, trabajos, partes, facturas y cobros para empresas de servicios, y se implanta en días. El desarrollo a medida compensa cuando tu proceso tiene reglas propias que el estándar no contempla: entonces construimos un sistema alrededor de tu operación, con tus campos, tus estados y tus documentos.',
+    },
   },
 ]
 
