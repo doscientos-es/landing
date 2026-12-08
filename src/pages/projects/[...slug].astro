@@ -6,7 +6,7 @@ import { Layout, Timer, User } from "@lucide/astro";
 import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
 import SchemaOrg from "~/components/seo/SchemaOrg.astro";
 import Highlight from "~/components/ui/Highlight.astro";
-import Link from "~/components/ui/Link.astro";
+import UpRightArrow from "~/components/ui/UpRightArrow.astro";
 import OtherProjects from "~/features/projects/ui/OtherProjects.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 import "~/features/projects/ui/project-transitions.css";
@@ -67,7 +67,7 @@ const durationText = timeline
     }}
   />
   <article
-    class="min-h-screen py-4 lg:py-20 px-4 lg:px-6 max-w-5xl mx-auto space-y-6 lg:space-y-12"
+    class="min-h-screen px-4 pt-[var(--site-nav-clearance)] pb-4 lg:px-6 lg:py-20 max-w-5xl mx-auto space-y-6 lg:space-y-12"
   >
     <!-- Breadcrumbs para SEO -->
     <Breadcrumbs
@@ -104,9 +104,13 @@ const durationText = timeline
 
         {
           project.data.link && (
-            <div class="border border-muted p-2 pl-3 w-fit rounded-full">
-              <Link href={project.data.link} label="Visitar sitio web" />
-            </div>
+            <a
+              href={project.data.link}
+              class="group inline-flex min-h-11 w-fit max-w-full items-center gap-2 rounded-full border border-muted px-3 py-2 text-sm font-medium text-primary transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              Visitar sitio web
+              <UpRightArrow class="shrink-0 bg-background" />
+            </a>
           )
         }
       </div>
