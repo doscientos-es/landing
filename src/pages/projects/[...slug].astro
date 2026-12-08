@@ -9,6 +9,7 @@ import Highlight from "~/components/ui/Highlight.astro";
 import UpRightArrow from "~/components/ui/UpRightArrow.astro";
 import OtherProjects from "~/features/projects/ui/OtherProjects.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
+import "~/features/projects/ui/project-transitions.css";
 
 export async function getStaticPaths() {
   const projects = await getCollection(
@@ -41,6 +42,7 @@ const durationText = timeline
 ---
 
 <MainLayout
+  nativeNavigation
   title={seoTitle}
   description={metaDescription}
   image={coverImage?.src}

@@ -136,12 +136,16 @@ const pathname = Astro.url.pathname;
 
 <script>
   let cleanupNavbar: (() => void) | undefined;
+  let currentMenuButton: HTMLElement | null = null;
 
   function initNavbar() {
+    const menuButton = document.getElementById("mobile-menu-button");
+    if (cleanupNavbar && currentMenuButton === menuButton) return;
+
     cleanupNavbar?.();
+    currentMenuButton = menuButton;
     const controller = new AbortController();
     const { signal } = controller;
-    const menuButton = document.getElementById("mobile-menu-button");
     const mobileMenu = document.getElementById("mobile-menu");
     const homeLink = document.getElementById("nav-home-link");
     const barTop = document.getElementById("bar-top") as SVGLineElement | null;
@@ -281,6 +285,7 @@ const pathname = Astro.url.pathname;
     };
   }
 
+  initNavbar();
   document.addEventListener("astro:page-load", initNavbar);
 </script>
 

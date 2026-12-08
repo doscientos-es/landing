@@ -21,6 +21,7 @@ interface Props {
   description?: string;
   image?: string;
   robots?: string;
+  nativeNavigation?: boolean;
   showFooterCta?: boolean;
   showNavigation?: boolean;
   showFooter?: boolean;
@@ -65,6 +66,7 @@ const {
   description = metadata.description,
   image = "/og-image.png",
   robots,
+  nativeNavigation,
   showFooterCta = true,
   showNavigation = true,
   showFooter = true,
@@ -81,7 +83,7 @@ const {
   <head>
     {publishedBrandStyle && <style is:inline>:root { {publishedBrandStyle} }</style>}
     <ConsentScript />
-    <BaseHead title={title} description={description} />
+    <BaseHead title={title} description={description} nativeNavigation={nativeNavigation} />
     <SEOHead robots={robots} />
     <OpenGraph
       title={title}
