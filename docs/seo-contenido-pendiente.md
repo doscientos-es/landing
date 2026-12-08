@@ -6,7 +6,7 @@ Publicados en la PR `seo/plan-diciembre-2026` (semanas 1–3):
 - Semana 2 — `src/content/blog/de-excel-a-crm-senales.mdx` → pilar `/crm-a-medida`
 - Semana 3 — `src/content/blog/partes-trabajo-digitales-empresas-servicios.mdx` → pilar `/software-empresas-de-servicios`
 
-Estado a 2026-12-08: semanas 4–8, 10 y 11 redactadas en PRs en borrador #16 (tanda 1: semanas 4–6 + CRM energía en lugar de la semana 9), #18 (tanda 2: semanas 7, 8 y 10) y #17 (tanda 3: semana 11 + semana 12, actualización de dos artículos). La semana 9 original (caso SACMA) queda en espera, sustituida por el artículo de CRM energía.
+Estado a 2026-12-08: semanas 4–8, 10 y 11 redactadas en PRs en borrador #16 (tanda 1: semanas 4–6 + CRM energía en la semana 9), #18 (tanda 2: semanas 7, 8 y 10) y #17 (tanda 3: semana 11 + semana 12, actualización de dos artículos).
 
 Los 9 restantes son esquemas sin redactar. Reglas del plan para cada uno: titular
 con la búsqueda real, primer párrafo que responde sin rodeos, un ejemplo o cifra
@@ -69,7 +69,7 @@ CTA al diagnóstico gratuito. No inventar testimonios, clientes, cifras ni preci
   - Cuándo compensa lo a medida (reglas propias, integraciones, roles específicos)
   - Enlace al artículo existente «Software a medida vs SaaS» (sin duplicarlo) y al diagnóstico
 
-## Semana 9 — CRM para empresas de energía: qué necesita un asesor energético (sustituye al caso SACMA)
+## Semana 9 — CRM para empresas de energía: qué necesita un asesor energético
 
 - **Keyword:** CRM energía (cluster: CRM asesores energéticos, CRM industria energética, CRM sector energético)
 - **Pilar que apoya:** CRM a medida
@@ -80,15 +80,6 @@ CTA al diagnóstico gratuito. No inventar testimonios, clientes, cifras ni preci
   - Caso real verificado: Optinergia (CRM de 6 módulos, 2 semanas, 0 renovaciones perdidas, renovaciones a 60 días)
   - Cuándo basta un estándar y cuándo compensa el CRM a medida
   - Enlace a /crm-a-medida y al diagnóstico
-
-## Semana 9 (original) — Cómo una empresa de traslados dejó de reintroducir datos (caso SACMA) — EN ESPERA
-
-- **Estado (2026-12-08): sustituida por el artículo de CRM energía.** El caso SACMA queda en espera: no publicar sin caso con números verificados (regla del plan: sin caso, no se publica con testimonios inventados). Si se publica el caso con cifras, este artículo puede retomarse con su esquema original:
-  - El problema: reintroducir los mismos datos de cada traslado en varias herramientas
-  - Qué se construyó: gestión de traslados, datos del servicio y documento del conductor (solo lo verificado del proyecto SACMA)
-  - Cómo se conecta con su SDR y qué deja de reescribirse
-  - Qué cambió en la operativa diaria, con cifras solo si constan en el caso publicado
-  - Enlace a /software-empresas-de-servicios y al diagnóstico
 
 ## Semana 10 — Errores caros al digitalizar una pyme de servicios
 
