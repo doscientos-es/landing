@@ -66,3 +66,31 @@ describe.skipIf(!hasBuild)('Menos Líos project', () => {
     expect(project.replace(/\s+/g, ' ')).toContain('Captura de la aplicación con datos de ejemplo.')
   })
 })
+
+describe.skipIf(!hasBuild)('Project hero metadata', () => {
+  const readHeroMetadata = (slug: string) => {
+    const html = readFileSync(join(DIST, 'projects', slug, 'index.html'), 'utf-8')
+    const metadata = html.match(
+      /<ul\b[^>]*aria-label="Datos del proyecto"[^>]*>[\s\S]*?<\/ul>/,
+    )?.[0]
+    expect(metadata, slug).toBeDefined()
+    return metadata ?? ''
+  }
+
+  it('only shows the client for a project without a numeric duration', () => {
+    const metadata = readHeroMetadata('menos-lios')
+    expect(metadata).toContain('Producto propio')
+    expect(metadata).not.toMatch(/Estado|En producción|Duración|sm:grid-cols-2/)
+    expect(metadata.match(/<li\b/g)).toHaveLength(1)
+  })
+
+  it.each([
+    ['optinergia', '2 meses'],
+    ['palumba', '1 semana'],
+  ])('keeps the actual duration of %s', (slug, duration) => {
+    const metadata = readHeroMetadata(slug)
+    expect(metadata).toContain('Duración')
+    expect(metadata).toContain(duration)
+    expect(metadata.match(/<li\b/g)).toHaveLength(2)
+  })
+})
