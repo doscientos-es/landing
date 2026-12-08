@@ -52,3 +52,17 @@ describe.skipIf(!hasBuild)('Energy CRM content paths', () => {
     expect(guide).toContain('No hay un precio universal')
   })
 })
+
+describe.skipIf(!hasBuild)('Menos Líos project', () => {
+  it('appears on home and portfolio with a detail page and product link', () => {
+    const home = readFileSync(join(DIST, 'index.html'), 'utf-8')
+    const portfolio = readFileSync(join(DIST, 'projects', 'index.html'), 'utf-8')
+    const project = readFileSync(join(DIST, 'projects', 'menos-lios', 'index.html'), 'utf-8')
+
+    for (const html of [home, portfolio]) expect(html).toContain('href="/projects/menos-lios"')
+    expect(project).toContain('Menos Líos: del presupuesto al cobro')
+    expect(project).toContain('Producto propio')
+    expect(project).toContain('https://www.menoslios.com/#demo-producto')
+    expect(project.replace(/\s+/g, ' ')).toContain('Captura de la aplicación con datos de ejemplo.')
+  })
+})
