@@ -1,31 +1,42 @@
 ---
+import { ArrowUpRight, CircleCheck } from "@lucide/astro";
 import MainLayout from "~/layouts/MainLayout.astro";
-import SectionHeader from "~/components/ui/SectionHeader.astro";
+import { branding } from "~/config/branding";
 ---
 
 <MainLayout
   title="Gracias por contactar | doscientos"
   description="Hemos recibido tus datos y nos pondremos en contacto contigo pronto."
+  showFooterCta={false}
 >
-  <section class="mx-auto flex min-h-[70vh] w-full max-w-3xl items-center px-6 py-32">
-    <div class="w-full space-y-8 text-center" data-reveal="bottom">
-      <SectionHeader
-        title="Gracias por escribirnos"
-        description="Hemos recibido tu formulario y nos pondremos en contacto contigo lo antes posible. Te hemos enviado un email de confirmación desde hola@doscientos.es; si no lo ves en unos minutos, revisa la carpeta de spam o promociones."
-        align="center"
-      />
-      <a
-        href="/"
-        class="bg-primary text-background inline-flex rounded-full px-6 py-3 font-semibold transition-opacity hover:opacity-90"
-      >
-        Volver al inicio
-      </a>
+  <section class="mx-auto flex min-h-[65vh] w-full max-w-2xl items-center px-6 pb-12 pt-28 sm:pt-36">
+    <div class="w-full space-y-5 rounded-2xl border border-muted bg-white p-6 text-center sm:p-9">
+      <span class="mx-auto grid size-11 place-items-center rounded-lg bg-accent-surface text-primary">
+        <CircleCheck class="size-6" aria-hidden="true" />
+      </span>
+      <h1 class="text-3xl font-bold text-balance">Hemos recibido tu solicitud</h1>
+      <p class="mx-auto max-w-md text-pretty leading-relaxed text-muted-foreground">
+        Te contactaremos para hablar de tu proyecto. Si ya tienes clara tu disponibilidad,
+        también puedes reservar una hora ahora.
+      </p>
+      <div class="flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
+        <a
+          href={branding.contact.calCom.bookingUrl}
+          data-cal-booking
+          data-cal-booking-placement="contact_thanks"
+          data-cal-booking-ref="contact-thanks"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          Elegir una hora
+          <ArrowUpRight class="size-4" aria-hidden="true" />
+          <span class="sr-only">(abre una pestaña nueva)</span>
+        </a>
+        <a href="/" class="inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold text-primary underline underline-offset-4">
+          Volver al inicio
+        </a>
+      </div>
     </div>
   </section>
 </MainLayout>
-
-<script>
-  import confetti from "canvas-confetti";
-
-  confetti({ particleCount: 120, spread: 75, origin: { y: 0.6 } });
-</script>

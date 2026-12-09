@@ -1,10 +1,11 @@
-import { Check, Loader2, Lock } from 'lucide-react'
+import { ArrowRight, CircleAlert, Loader2, Lock } from 'lucide-react'
 
 import { CalEmbed } from './contact/CalEmbed'
 import { Field } from './contact/Field'
 import { useContactForm } from './contact/useContactForm'
 
 export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boolean }) {
+  const submitLabel = stayOnPage ? 'Continuar para elegir hora' : 'Enviar solicitud'
   const {
     status,
     errorMessage,
@@ -32,7 +33,7 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
   }
 
   return (
-    <div className="relative w-full overflow-hidden p-1">
+    <div className="relative w-full p-1">
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         {/* Honeypot anti-spam — off-screen, no display:none para que los bots lo rellenen */}
         <input
@@ -44,7 +45,7 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
           aria-hidden="true"
         />
 
-        <div className="grid gap-x-6 sm:grid-cols-2">
+        <div className="grid gap-4">
           <Field
             id="name"
             label="Nombre completo"
@@ -52,7 +53,7 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
             onChange={handleChange}
             onBlur={handleBlur}
             onFocus={handleFieldFocus}
-            placeholder="Ej. Pol Gubau"
+            placeholder="Ej. Ana García…"
             autoComplete="name"
             enterKeyHint="next"
             error={fieldErrors.name}
@@ -67,7 +68,7 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
             onChange={handleChange}
             onBlur={handleBlur}
             onFocus={handleFieldFocus}
-            placeholder="pol@doscientos.es"
+            placeholder="nombre@empresa.es…"
             autoComplete="email"
             inputMode="email"
             enterKeyHint="next"
@@ -82,7 +83,7 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
             onChange={handleChange}
             onBlur={handleBlur}
             onFocus={handleFieldFocus}
-            placeholder="666 123 456"
+            placeholder="600 000 000…"
             autoComplete="tel"
             inputMode="tel"
             enterKeyHint="next"
@@ -92,12 +93,12 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
 
           <Field
             id="company"
-            label="Empresa / Sector"
+            label="Empresa o sector"
             value={formData.company}
             onChange={handleChange}
             onBlur={handleBlur}
             onFocus={handleFieldFocus}
-            placeholder="Ej. Tecnología / E-commerce"
+            placeholder="Ej. Logística…"
             autoComplete="organization"
             enterKeyHint="send"
             optional
@@ -108,28 +109,30 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
             type="submit"
             disabled={status === 'loading'}
             aria-busy={status === 'loading'}
-            className="bg-primary text-background focus-visible:outline-primary flex h-12 flex-1 items-center justify-center gap-2 rounded-full px-4 font-semibold whitespace-nowrap transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50"
+            className="bg-primary text-primary-foreground focus-visible:outline-primary flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-4 py-2 text-center font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50"
           >
             {status === 'loading' ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />
             ) : (
-              <Check className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             )}
-            Confirmar y agendar{status === 'loading' ? '…' : ''}
+            {submitLabel}
+            {status === 'loading' ? '…' : ''}
           </button>
         </div>
         {status === 'error' && (
           <p
             role="alert"
-            className="flex items-center justify-center gap-1.5 rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-500"
+            className="bg-destructive-surface text-destructive-text flex items-start gap-2 rounded-lg px-3 py-2 text-sm"
           >
-            {errorMessage}
+            <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <span>{errorMessage}</span>
           </p>
         )}
 
         <p className="text-muted-foreground flex items-center justify-center gap-1.5 pt-1 text-xs">
           <Lock className="size-3" aria-hidden="true" />
-          Tus datos están seguros. Sin spam ni compromiso.
+          Usaremos tus datos para gestionar esta consulta.
         </p>
       </form>
     </div>

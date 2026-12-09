@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { CircleAlert } from 'lucide-react'
 
 import type { FieldId } from './types'
 
@@ -40,7 +40,6 @@ export function Field({
   enterKeyHint,
 }: FieldProps) {
   const hasError = Boolean(touched && error)
-  const isValid = Boolean(touched && !error && value.trim())
   const isEmail = type === 'email'
 
   return (
@@ -71,29 +70,24 @@ export function Field({
           autoCapitalize={isEmail ? 'off' : undefined}
           autoCorrect={isEmail ? 'off' : undefined}
           spellCheck={isEmail ? false : undefined}
+          aria-required={!optional}
           aria-invalid={hasError}
           aria-describedby={hasError ? `${id}-error` : undefined}
-          className={`h-12 w-full px-4 text-base ${isValid ? 'pr-11' : ''} bg-background text-foreground placeholder:text-muted-foreground rounded-xl border transition-colors ${
-            hasError
-              ? 'border-red-500 ring-1 ring-red-500'
-              : isValid
-                ? 'border-green-500 focus:border-green-500 focus:ring-1 focus:ring-green-500'
-                : 'border-muted-foreground/30 focus:border-primary focus:ring-primary focus:ring-1'
+          className={`bg-background text-foreground placeholder:text-muted-foreground h-12 w-full rounded-xl border px-4 text-base transition-colors ${
+            hasError ? 'border-destructive-text' : 'border-muted-foreground/60 focus:border-primary'
           }`}
         />
-        {isValid && (
-          <Check
-            className="motion-scale-in-95 motion-duration-200 absolute top-1/2 right-3 h-5 w-5 -translate-y-1/2 text-green-500"
-            aria-hidden="true"
-          />
-        )}
       </div>
       {hasError && (
-        <p id={`${id}-error`} role="alert" className="min-h-[1rem] text-xs text-red-500">
+        <p
+          id={`${id}-error`}
+          aria-live="polite"
+          className="text-destructive-text flex items-start gap-1.5 text-sm"
+        >
+          <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           {error}
         </p>
       )}
-      {!hasError && <div className="min-h-[1rem]" aria-hidden="true" />}
     </div>
   )
 }

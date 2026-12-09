@@ -2,13 +2,11 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
   MapPin,
   MessageSquare,
   Sparkles,
 } from "@lucide/astro";
 import ContactForm from "~/components/forms/ContactForm";
-import SectionHeader from "~/components/ui/SectionHeader.astro";
 import { branding } from "~/config/branding";
 import MainLayout from "~/layouts/MainLayout.astro";
 import { buildTrackedWhatsappUrl } from "~/shared/lib/attribution";
@@ -28,59 +26,46 @@ const whatsappHref = buildTrackedWhatsappUrl({
 >
   <section class="px-6 mx-auto pt-20 lg:pt-36 pb-20 w-full">
     <div class="space-y-12 w-full" data-stagger="150">
-      <SectionHeader
-        title="Empecemos con tu proyecto"
-        description="Cuéntanos qué necesitas y te responderemos en menos de 24 horas. Sin compromiso."
-        align="center"
-      />
+      <header class="mx-auto max-w-2xl space-y-3 text-center">
+        <h1 class="text-4xl font-bold text-balance md:text-5xl">
+          Cuéntanos qué quieres mejorar
+        </h1>
+        <p class="text-base leading-relaxed text-pretty text-muted-foreground md:text-lg">
+          Hablamos de cómo trabajas ahora y vemos qué merece la pena cambiar primero.
+          La primera llamada es gratuita y sin compromiso.
+        </p>
+      </header>
 
-      <ul
-        class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground"
-        aria-label="Lo que puedes esperar"
-        data-reveal="bottom"
-      >
-        {
-          [
-            "Respuesta en menos de 24h",
-            "Llamada de 15 min sin compromiso",
-            "Diagnóstico inicial gratuito",
-          ].map((item) => (
-            <li class="flex items-center gap-2">
-              <Check class="size-4 text-primary" aria-hidden="true" />
-              {item}
-            </li>
-          ))
-        }
-      </ul>
-
-      <div class="flex flex-col gap-8 items-center">
-        <article
-          class="bg-muted/30 w-full rounded-3xl px-4 py-6 md:px-6 md:py-8 max-w-2xl mx-auto"
+      <div class="mx-auto grid w-full max-w-5xl items-start gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <section
+          aria-labelledby="contact-form-title"
+          class="w-full rounded-2xl border border-muted bg-white p-4 sm:p-6"
         >
+          <div class="mb-5 space-y-1">
+            <h2 id="contact-form-title" class="text-xl font-semibold">Solicita una llamada</h2>
+            <p class="text-sm text-muted-foreground">Deja tus datos. Te contactaremos para concretar la llamada.</p>
+          </div>
           <ContactForm client:load />
-        </article>
+        </section>
 
-        <div
-          class="grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-          data-stagger="100"
-        >
+        <section aria-labelledby="contact-options-title" class="w-full space-y-3">
+          <h2 id="contact-options-title" class="px-1 text-base font-semibold">Otras formas de empezar</h2>
           <article
-            class="flex h-full flex-col gap-4 rounded-3xl border border-muted/70 bg-background p-5 md:p-6"
-            data-reveal="bottom"
+            class="flex flex-col gap-2 rounded-xl border border-muted bg-background p-4"
           >
             <div class="flex items-center gap-4">
-              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
                 <MessageSquare class="size-5" aria-hidden="true" />
               </span>
               <h3 class="text-base font-bold text-foreground">
-                ¿Prefieres algo más directo?
+                WhatsApp
               </h3>
             </div>
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-primary/20 px-4 py-2.5 font-bold text-primary transition-colors hover:border-primary hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              class="inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-1 text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
             >
               Chat por WhatsApp
               <ArrowUpRight class="size-4" aria-hidden="true" />
@@ -88,11 +73,10 @@ const whatsappHref = buildTrackedWhatsappUrl({
           </article>
 
           <article
-            class="flex h-full flex-col gap-4 rounded-3xl border border-muted/70 bg-background p-5 md:p-6"
-            data-reveal="bottom"
+            class="flex flex-col gap-2 rounded-xl border border-muted bg-background p-4"
           >
             <div class="flex items-center gap-4">
-              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
                 <MapPin class="size-5" aria-hidden="true" />
               </span>
               <h3 class="text-base font-bold text-foreground">
@@ -111,7 +95,7 @@ const whatsappHref = buildTrackedWhatsappUrl({
               href="https://www.google.com/maps/search/?api=1&query=Carrer+Joan+XXIII%2C+8%2C+08330+Premi%C3%A0+de+Mar%2C+Barcelona"
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-primary/20 px-4 py-2.5 font-bold text-primary transition-colors hover:border-primary hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              class="inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-1 text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
             >
               Cómo llegar a la oficina
               <ArrowUpRight class="size-4" aria-hidden="true" />
@@ -119,15 +103,14 @@ const whatsappHref = buildTrackedWhatsappUrl({
           </article>
 
           <article
-            class="flex h-full flex-col gap-4 rounded-3xl border border-muted/70 bg-background p-5 md:p-6"
-            data-reveal="bottom"
+            class="flex flex-col gap-2 rounded-xl border border-muted bg-background p-4"
           >
             <div class="flex items-center gap-4">
-              <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
                 <Sparkles class="size-5" aria-hidden="true" />
               </span>
               <h3 class="text-base font-bold text-foreground">
-                ¿Prefieres una orientación rápida?
+                Diagnóstico de procesos
               </h3>
             </div>
             <p class="flex-1 text-sm leading-relaxed text-muted-foreground">
@@ -135,13 +118,13 @@ const whatsappHref = buildTrackedWhatsappUrl({
             </p>
             <a
               href="/diagnostico?ref=contact-alternative"
-              class="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-primary/20 px-4 py-2.5 font-bold text-primary transition-colors hover:border-primary hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              class="inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-1 text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
             >
               Pide un diagnóstico gratis
               <ArrowRight class="size-4" aria-hidden="true" />
             </a>
           </article>
-        </div>
+        </section>
       </div>
     </div>
   </section>

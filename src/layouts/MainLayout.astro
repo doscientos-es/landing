@@ -150,7 +150,7 @@ const {
     </a>
     <ReadingProgress />
     {showNavigation && <Navbar />}
-    <main id="main-content" class="flex flex-col w-full gap-20 pb-20">
+    <main id="main-content" tabindex="-1" class="flex flex-col w-full gap-20 pb-20">
       <slot />
     </main>
     {showFooter && <Footer showCta={showFooterCta} />}
