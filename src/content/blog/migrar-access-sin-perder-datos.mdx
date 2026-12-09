@@ -1,0 +1,119 @@
+---
+title: 'Migrar un Access con años de historia sin perder datos'
+description: 'Cómo migrar un Access con años de historia sin perder datos: qué se migra y qué se archiva, limpieza de datos, validación con datos reales y convivencia temporal con el sistema antiguo.'
+publishDate: '2026-12-08'
+draft: false
+tags: ['Access', 'migración', 'bases de datos', 'pymes', 'software a medida']
+resourceType: 'guia'
+buyerStage: 'decision'
+leadMagnet:
+  title: 'Plan de migración de tu Access en una página'
+  description: 'Recibe el plan paso a paso para decidir qué se migra y qué se archiva, limpiar tus datos y validar el sistema nuevo con datos reales.'
+  cta: 'Recibir el plan'
+  href: '/diagnostico?ref=recurso-guia-migrar-access'
+author: 'Pol Gubau Amores'
+faqs:
+  - question: '¿Se puede migrar un Access con años de historia sin perder datos?'
+    answer: 'Sí, si se decide antes qué se migra y qué se archiva, se limpian los datos antes de importarlos y se valida el sistema nuevo con datos reales antes de cortar el uso del antiguo.'
+  - question: '¿Hay que migrar todo el histórico del Access?'
+    answer: 'No. Se migran los datos vivos —clientes activos, trabajos abiertos, facturas pendientes— y el histórico queda archivado y consultable. Migrar diez años de historia tal cual es el error más común.'
+  - question: '¿Cuánto tarda una migración de Access?'
+    answer: 'Depende de la complejidad. Los rangos publicados son de 6-8 semanas para un Access simple, 10-14 para uno medio y 16-24 para uno complejo. El plazo exacto depende de las tablas, las reglas y el volumen de datos.'
+  - question: '¿Tengo que parar de trabajar durante la migración?'
+    answer: 'No. El sistema nuevo se construye en paralelo mientras el equipo sigue usando el Access, y hay un periodo de convivencia temporal en el que el nuevo ya manda y el antiguo queda consultable como respaldo.'
+  - question: '¿Qué pasa si mis datos están sucios o duplicados?'
+    answer: 'Es lo habitual en un Access con años de historia. La limpieza forma parte del proyecto: duplicados, campos libres y formatos distintos se resuelven antes de importar, no después.'
+---
+
+import BlogCTA from '../../components/blog/BlogCTA.astro'
+
+Un Access con años de historia se puede migrar sin perder datos. **La clave no es la tecnología, sino el orden: decidir qué se migra y qué se archiva, limpiar los datos antes de importarlos, validar el sistema nuevo con datos reales y convivir un tiempo con el sistema antiguo antes de apagarlo.** El miedo a migrar es comprensible —ahí dentro está la historia de la empresa—, pero se gestiona con un plan, no esperando a que el archivo se corrompa.
+
+Este artículo complementa, no duplica, la guía publicada [Migrar de Access a una aplicación web en 2026](/recursos/migrar-access-a-web-2026): aquella explica qué implica migrar, cuánto cuesta y qué preguntar al proveedor; esta se centra en qué pasa con tus datos.
+
+## Por qué da miedo migrar un Access con años de historia (y por qué es migrable)
+
+El miedo tiene tres caras.
+
+**La primera es perder datos.** El Access guarda clientes, trabajos, facturas, notas y decisiones de años. Es un miedo razonable: los datos son la memoria de la empresa, y nadie quiere ser la persona que autorizó perderla.
+
+**La segunda es no saber qué hay dentro.** Nadie sabe con certeza qué tablas se usan, cuáles están abandonadas, qué campos significan lo mismo con tres nombres distintos y qué informes dependen de qué consultas. El sistema funciona, pero nadie podría explicarlo entero.
+
+**La tercera es parar la empresa.** El Access es el sistema con el que la oficina trabaja cada día. Si el cambio sale mal, el trabajo se para.
+
+Las tres caras tienen la misma respuesta: la migración no es un salto al vacío, sino un proceso por fases con comprobaciones en cada paso. El sistema nuevo se construye en paralelo, los datos se importan y se validan con el equipo antes de cortar, y el antiguo queda como respaldo. Hay un precedente verificado a gran escala: en la migración del sistema crítico de IFCO Systems, con más de 300 millones de palés reutilizables en trazabilidad, el cambio se hizo con 0 minutos de downtime.
+
+El riesgo crece si se espera: un archivo que se corrompe periódicamente, que solo puede abrir una persona a la vez y que depende de que alguien sepa mantenerlo es un riesgo que ya existe hoy.
+
+## Qué se migra y qué se archiva: datos vivos frente a histórico consultable
+
+La decisión más importante de toda la migración se toma antes de tocar ningún dato: qué se migra y qué se archiva. El error más común es querer migrar diez años de historia tal cual, y es el que más alarga el proyecto y más ensucia el sistema nuevo.
+
+**Datos vivos: lo que se migra.** Son los datos con los que el equipo trabaja hoy: clientes activos, trabajos abiertos, facturas pendientes de cobro, contratos en vigor, incidencias sin resolver. Esos datos entran en el sistema nuevo, limpios y validados.
+
+**Histórico consultable: lo que se archiva.** Son los datos que ya no se usan a diario pero que hay que poder consultar: clientes dados de baja, trabajos cerrados hace años, facturas cobradas, notas antiguas. Ese histórico no desaparece: queda archivado y consultable, fuera del sistema del día a día.
+
+Imagina una empresa de ascensores de Barcelona con quince años en Access. Sus datos vivos son los clientes con contrato vigente, las averías abiertas y las facturas pendientes. Su histórico es todo lo demás: instalaciones de hace una década, clientes que cerraron, revisiones de 2015. Migrar los datos vivos es un proyecto acotado; migrar todo el histórico como si fuera vivo es un proyecto que no termina nunca.
+
+Cómo decidir qué es vivo y qué es histórico: pregunta al equipo qué ha consultado en los últimos tres meses. Lo que nadie ha abierto en tres meses no es un dato vivo. Si hay dudas con una tabla, archívala consultable y revisa dentro de seis meses si alguien la ha echado en falta.
+
+La diferencia con la guía general es que aquí la pregunta no es cuánto cuesta migrar, sino qué merece la pena migrar. Los rangos por complejidad —simple 8.000–15.000 € en 6-8 semanas, medio 15.000–35.000 € en 10-14 semanas, complejo 35.000–70.000 € en 16-24 semanas, hosting habitual de 50–150 €/mes— están en aquella guía: el coste depende de lo que decidas migrar, no al revés.
+
+## Limpieza de datos: duplicados, campos libres y formatos distintos
+
+Un Access con años de historia siempre tiene datos sucios: es lo que ocurre cuando un sistema lo usan muchas personas durante muchos años sin reglas estrictas. La limpieza no es un trámite previo: es parte del proyecto, y se hace antes de importar, no después.
+
+**Duplicados.** El mismo cliente dos o tres veces, con el nombre escrito de forma distinta en cada ficha y con el historial repartido entre las copias. Si los duplicados entran en el sistema nuevo, el equipo dejará de fiarse de él en la primera semana. La regla es sencilla: un cliente, una ficha. Decidir cuál es la ficha buena es trabajo del equipo, no del programa.
+
+**Campos libres.** El campo de observaciones que cada persona usa para una cosa distinta, el campo de dirección que a veces lleva el piso y a veces no, el campo de estado con diez formas de escribir «pendiente». Los campos libres son cómodos para escribir y un desastre para migrar. La limpieza consiste en convertir lo libre en estructurado: estados cerrados y campos separados para cada dato.
+
+**Formatos distintos.** Fechas en tres formatos, teléfonos con prefijo y sin él, importes con coma y con punto, códigos de cliente que cambian de criterio a mitad de la historia. Son detalles pequeños que, multiplicados por miles de registros, rompen una importación.
+
+Un ejemplo plausible: una empresa de limpieza de Mataró con un Access de doce años descubre al limpiar que tiene el mismo cliente con tres nombres distintos —el comercial, el fiscal y una abreviatura de un empleado que ya no está—, y que las fechas de los contratos están en dos formatos. Nada de eso es grave: es el trabajo normal de limpieza, y hacerlo antes de importar es lo que hace que el sistema nuevo nazca con datos en los que se puede confiar.
+
+La regla que resume esta sección: si los datos sucios entran en el sistema nuevo, el equipo dejará de usarlo.
+
+## Validación con datos reales y convivencia temporal con el sistema antiguo
+
+La validación es el paso que separa una migración que funciona de una que solo parece funcionar. La regla es una: **se valida con datos reales, no con datos de ejemplo.**
+
+Los datos de ejemplo no encuentran los casos raros. Los datos reales sí: el cliente con dos contratos, la factura con fecha pasada, el trabajo que aparece en dos tablas, el comercial que ya no está pero sigue como responsable de veinte clientes. Por eso la validación la hace el equipo que usa los datos a diario, no solo el proveedor.
+
+Hay un precedente verificado de cómo se hace bien: en el CRM de Optinergia, la segunda semana se dedicó entera a la importación de datos reales y a la validación conjunta con el cliente, y el equipo completo migró desde Excel en menos de una semana. El proyecto se entregó en dos semanas en total y el resultado publicado es de 0 renovaciones perdidas desde la adopción. La semana de validación con datos reales no es tiempo perdido, es el proyecto.
+
+Después de validar, llega la convivencia temporal. Durante un periodo corto —días o pocas semanas, no meses—, el sistema nuevo ya manda y el antiguo queda consultable como respaldo. Si los dos sistemas viven en paralelo durante meses, nadie sabe cuál es la fuente de verdad.
+
+Cómo saber que la convivencia puede terminar: cuando el equipo deja de abrir el Access para comprobar y las facturas salen del sistema nuevo sin excepciones. Ese es el momento de archivar el antiguo como histórico consultable. Si a las tres semanas alguien sigue trabajando en el Access, algo del sistema nuevo no encaja y hay que corregirlo, no prolongar la convivencia.
+
+## Qué preguntar antes de empezar
+
+Antes de firmar nada, haz estas preguntas a quien vaya a hacer la migración:
+
+1. **¿Qué datos se migran y cuáles se archivan?** Si la respuesta es «todo», el alcance no está definido.
+2. **¿Quién limpia los datos y cómo?** La limpieza tiene responsable y reglas, no se improvisa durante la importación.
+3. **¿Cómo se valida con nuestros datos reales?** Pide el plan de validación: quién valida, con qué datos y durante cuánto tiempo.
+4. **¿El sistema antiguo sigue funcionando durante el desarrollo?** La respuesta tiene que ser que sí.
+5. **¿Cuánto dura la convivencia temporal y qué la termina?** Un periodo corto con criterios claros de cierre.
+6. **¿El código es nuestro?** Tiene que ser tuyo al 100%, con el código fuente completo y la documentación técnica. Sin lock-in.
+7. **¿Qué soporte hay después del lanzamiento?** En los proyectos de Doscientos se incluyen 30 días de soporte post-lanzamiento para ajustes.
+
+Si alguna de estas preguntas genera evasivas, es una señal de alerta.
+
+## Qué hacer ahora
+
+El primer paso no es contratar la migración: es hacer inventario. Abre el Access con el equipo que lo usa y responde: qué tablas se usan de verdad, qué datos son vivos y cuáles son histórico, y qué duplicados y campos libres conocéis ya. Con ese inventario, la conversación con cualquier proveedor se convierte en un plan con alcance, plazo y precio.
+
+Puedes revisar el proceso completo en [migración de Excel y Access](/migracion-excel-access), releer la guía general de [migrar un Access a web](/recursos/migrar-access-a-web-2026) para los costes y las fases, y pedir un [diagnóstico gratuito](/diagnostico?ref=blog-migrar-access-sin-perder-datos) en el que revisamos tu Access y te decimos qué se migra, qué se archiva y qué limpieza hace falta.
+
+---
+
+## Artículos relacionados
+
+- [Migrar de Access a una aplicación web en 2026: guía práctica para empresas](/recursos/migrar-access-a-web-2026)
+- [De Excel a CRM: señales de que ya toca y cómo hacerlo sin parar](/recursos/de-excel-a-crm-senales)
+- [Cuánto cuesta un software a medida en 2026 (rangos reales)](/recursos/cuanto-cuesta-software-a-medida-2026)
+- [Partes de trabajo digitales: adiós al papel y al WhatsApp suelto](/recursos/partes-trabajo-digitales-empresas-servicios)
+
+---
+
+<BlogCTA />

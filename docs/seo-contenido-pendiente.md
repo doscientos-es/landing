@@ -6,6 +6,8 @@ Publicados en la PR `seo/plan-diciembre-2026` (semanas 1–3):
 - Semana 2 — `src/content/blog/de-excel-a-crm-senales.mdx` → pilar `/crm-a-medida`
 - Semana 3 — `src/content/blog/partes-trabajo-digitales-empresas-servicios.mdx` → pilar `/software-empresas-de-servicios`
 
+Estado a 2026-12-08: semanas 4–8, 10 y 11 redactadas en PRs en borrador #16 (tanda 1: semanas 4–6 + CRM energía en la semana 9), #18 (tanda 2: semanas 7, 8 y 10) y #17 (tanda 3: semana 11 + semana 12, actualización de dos artículos).
+
 Los 9 restantes son esquemas sin redactar. Reglas del plan para cada uno: titular
 con la búsqueda real, primer párrafo que responde sin rodeos, un ejemplo o cifra
 por sección (solo datos verificados del repo o del plan), firma de autor real
@@ -67,17 +69,17 @@ CTA al diagnóstico gratuito. No inventar testimonios, clientes, cifras ni preci
   - Cuándo compensa lo a medida (reglas propias, integraciones, roles específicos)
   - Enlace al artículo existente «Software a medida vs SaaS» (sin duplicarlo) y al diagnóstico
 
-## Semana 9 — Cómo una empresa de traslados dejó de reintroducir datos (caso SACMA)
+## Semana 9 — CRM para empresas de energía: qué necesita un asesor energético
 
-- **Keyword:** caso SACMA / software traslados empresas
-- **Pilar que apoya:** Empresas de servicios
+- **Keyword:** CRM energía (cluster: CRM asesores energéticos, CRM industria energética, CRM sector energético)
+- **Pilar que apoya:** CRM a medida
+- **Publicado en PR #16 (tanda 1):** `src/content/blog/crm-para-empresas-de-energia.mdx`
 - **Esquema:**
-  - El problema: reintroducir los mismos datos de cada traslado en varias herramientas
-  - Qué se construyó: gestión de traslados, datos del servicio y documento del conductor (solo lo verificado del proyecto SACMA)
-  - Cómo se conecta con su SDR y qué deja de reescribirse
-  - Qué cambió en la operativa diaria, con cifras solo si constan en el caso publicado
-  - Enlace a /software-empresas-de-servicios y al diagnóstico
-  - **Nota: no publicar sin caso con números verificados; si el caso aún no tiene cifras publicadas, la semana espera** (regla del plan: sin caso, no se publica con testimonios inventados)
+  - Qué necesita una empresa del sector energético en un CRM: cartera, contratos y tarifas, comisiones, renovaciones, técnicos en calle, facturación y cobros
+  - Por qué un CRM genérico se queda corto (renovaciones con fechas críticas, tarifas y comisiones por cliente, contratos vinculados)
+  - Caso real verificado: Optinergia (CRM de 6 módulos, 2 semanas, 0 renovaciones perdidas, renovaciones a 60 días)
+  - Cuándo basta un estándar y cuándo compensa el CRM a medida
+  - Enlace a /crm-a-medida y al diagnóstico
 
 ## Semana 10 — Errores caros al digitalizar una pyme de servicios
 
