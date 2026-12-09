@@ -49,6 +49,17 @@ export interface SpecificLanding {
     link?: string
     linkLabel?: string
   } | null
+  /** Sección de sector destacado (p. ej. energía en el CRM). Solo con contenido verificado. */
+  sectorSpotlight?: {
+    heading: string
+    body: string
+    items: {
+      title: string
+      description: string
+    }[]
+    link?: string
+    linkLabel?: string
+  }
   /** Distinción estándar vs. a medida (solo para la landing de servicios). */
   standardVsCustom?: {
     heading: string
@@ -603,7 +614,7 @@ export const specificLandings: SpecificLanding[] = [
     label: 'CRM a medida',
     title: 'CRM a medida para empresas de servicios | Doscientos',
     description:
-      'CRM a medida para ordenar clientes, oportunidades, tareas, expedientes y documentos cuando un CRM estándar ya no encaja con la forma de trabajar del equipo.',
+      'CRM a medida para ordenar clientes, oportunidades, tareas y documentos cuando un CRM estándar ya no encaja con tu forma de trabajar.',
     eyebrow: 'Clientes, operaciones y siguiente acción',
     heroTitle: 'Un CRM que entiende',
     heroHighlight: 'cómo trabaja tu empresa',
@@ -715,6 +726,11 @@ export const specificLandings: SpecificLanding[] = [
         answer:
           'Se revisan antes de migrar nada: qué está completo, qué está duplicado y qué merece conservarse. Después se importan al nuevo CRM con validación, para que el equipo empiece a trabajar sobre datos reales y no sobre una hoja copiada tal cual. En Optinergia, por ejemplo, el equipo completo pasó de Excel al CRM en menos de una semana.',
       },
+      {
+        question: '¿Un CRM a medida sirve para una empresa del sector energético?',
+        answer:
+          'Sí. Es uno de los casos en los que más compensa: contratos con vencimientos, renovaciones, comisiones y documentación por cliente. En Optinergia, una asesoría energética, el CRM reúne clientes, contratos, renovaciones, incidencias y documentos, y la cola de renovaciones muestra qué vence en los próximos 60 días.',
+      },
     ],
     priceBlock: {
       heading: 'Cuánto cuesta un CRM a medida',
@@ -731,6 +747,34 @@ export const specificLandings: SpecificLanding[] = [
       ],
       link: '/projects/optinergia',
       linkLabel: 'Ver el caso Optinergia',
+    },
+    sectorSpotlight: {
+      heading: 'CRM a medida para el sector energético',
+      body: 'El modelo de datos es el mismo cuando el negocio es una asesoría energética, una comercializadora o una instaladora: clientes con contratos, tarifas y vencimientos que hay que seguir sin depender de la memoria de cada comercial.',
+      items: [
+        {
+          title: 'Cartera, contratos y tarifas',
+          description:
+            'Clientes, contratos, tarifas, CUPS y comercializadora relacionados en la misma ficha, sin buscar en tres hojas distintas.',
+        },
+        {
+          title: 'Comisiones y renovaciones',
+          description:
+            'Cola de vencimientos ordenada por urgencia y responsable, con comisiones y última actividad visibles antes de llamar.',
+        },
+        {
+          title: 'Técnicos en calle',
+          description:
+            'Trabajos, visitas e incidencias con responsable y estado, para que la oficina y la calle vean lo mismo.',
+        },
+        {
+          title: 'Facturación y cobros',
+          description:
+            'Contratos y servicios cerrados que alimentan la facturación sin reescribir datos a mano.',
+        },
+      ],
+      link: '/crm-asesoria-energetica',
+      linkLabel: 'Ver el CRM para asesorías energéticas',
     },
   },
   {
