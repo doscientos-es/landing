@@ -53,9 +53,8 @@ const faqs = [
 
 <section id="faq" class="landing-section">
   <SectionHeader
-    title="¿Tienes dudas?"
-    subtitle="Las resolvemos."
-    description="Todo lo que necesitas saber sobre cómo trabajamos y entregamos resultados."
+    title="Preguntas frecuentes"
+    description="Precio, plazos y cómo trabajamos contigo."
     align="center"
   />
 
@@ -63,17 +62,18 @@ const faqs = [
     {
       faqs.map((faq) => (
         <details
-          class="group border-b border-muted py-4"
+          class="group border-b border-muted"
           data-reveal="bottom"
           data-speed="normal"
           data-easing="smooth"
           data-distance="small"
         >
-          <summary class="flex justify-between items-center cursor-pointer list-none p-2">
-            <span class="text-lg font-semibold text-foreground pr-8">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-md px-3 py-3 transition-colors hover:bg-accent-surface [&::-webkit-details-marker]:hidden">
+            <span class="text-base font-semibold text-foreground">
               {faq.question}
             </span>
             <svg
+              aria-hidden="true"
               class="size-5 text-muted-foreground transition-transform group-open:rotate-180 shrink-0"
               fill="none"
               viewBox="0 0 24 24"
@@ -87,7 +87,7 @@ const faqs = [
               />
             </svg>
           </summary>
-          <p class="mt-4 text-muted-foreground leading-relaxed pb-4">
+          <p class="px-3 pb-4 pt-1 leading-relaxed text-muted-foreground">
             {faq.answer}
           </p>
         </details>

@@ -219,8 +219,11 @@ describe('useContactForm — submit', () => {
     expect(sent.dedupeKey).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
   })
 
-  it('dedupeKey es estable entre envíos del mismo hook', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+  it('reutiliza dedupeKey al reintentar un envío que falló', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 502 })
+      .mockResolvedValueOnce({ ok: true })
     vi.stubGlobal('fetch', fetchMock)
     const { result } = renderHook(() => useContactForm())
     fillRequiredFields(result)

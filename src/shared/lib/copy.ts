@@ -12,10 +12,10 @@ export const copy = {
     // Línea visible bajo el H1 con la keyword y la zona (SEO local y de
     // sector). El H1 emocional no se toca; esta línea solo aclara la oferta.
     seoLine:
-      'Software a medida y automatización para empresas de servicios en el Maresme y Barcelona · Proyectos desde 5.000 €, precio fijo y alcance cerrado.',
+      'Para empresas de servicios del Maresme y Barcelona. Proyectos desde 5.000 €, con precio y alcance acordados antes de empezar.',
     brand: 'doscientos.',
     cta: 'Pedir diagnóstico gratis',
-    ctaNote: '30 min para detectar qué automatizar primero',
+    ctaNote: 'En 30 min identificamos qué proceso merece la pena automatizar primero.',
     highlights: [
       'Precio fijo y alcance cerrado',
       'MVPs acotados en 6 semanas',

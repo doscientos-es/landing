@@ -1,12 +1,12 @@
 ---
-import Button from "~/components/ui/Button.astro";
+import { ArrowRight, Menu, X } from "@lucide/astro";
 import { branding } from "~/config/branding";
 import { headerNavItems } from "~/data/commercialRoutes";
 
-const desktopNavItems = headerNavItems;
-const mobileNavItems = [{ href: "/", label: "Inicio" }, ...desktopNavItems];
-
-const pathname = Astro.url.pathname;
+const mobileNavItems = [{ href: "/", label: "Inicio" }, ...headerNavItems];
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) =>
+  pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 ---
 
 <header
@@ -17,61 +17,44 @@ const pathname = Astro.url.pathname;
     id="nav-home-link"
     href="/"
     aria-label={branding.name}
-    class="nav-pill flex h-full w-auto shrink-0 cursor-pointer items-center justify-center gap-2 px-3 hover:opacity-80 transition-opacity"
+    class="nav-pill flex h-full w-auto shrink-0 items-center justify-center gap-2 px-3 transition-opacity hover:opacity-80"
   >
     <div id="nav-logo-iso" class="flex size-7 items-center justify-center">
-      <img
-        src={branding.assets.isotype}
-        alt={branding.name}
-        class="h-full w-auto object-contain"
-      />
+      <img src={branding.assets.isotype} alt="" class="h-full w-auto object-contain" />
     </div>
     <span class="text-md font-semibold text-primary">{branding.name}</span>
   </a>
 
   <nav
-    class="hidden h-full items-center gap-0 rounded-full bg-white shadow-sm lg:flex"
+    class="hidden h-full items-center rounded-full bg-white shadow-sm lg:flex"
     aria-label="Navegación principal"
   >
     {
-      desktopNavItems.map((item) => {
-        const isActive =
-          pathname === item.href ||
-          (item.href !== "/" && pathname.startsWith(item.href));
-        return (
-          <a
-            href={item.href}
-            aria-current={isActive ? "page" : undefined}
-            class={`flex h-full items-center rounded-full px-4 text-sm leading-none font-medium ${isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
-          >
-            {item.label}
-          </a>
-        );
-      })
+      headerNavItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? "page" : undefined}
+          class:list={[
+            "flex h-full items-center rounded-full px-4 text-sm leading-none font-medium whitespace-nowrap transition-colors hover:bg-accent-surface hover:text-primary",
+            isActive(item.href) ? "text-primary underline underline-offset-4" : "text-muted-foreground",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))
     }
   </nav>
 
   <button
     id="mobile-menu-button"
-    class="nav-pill flex size-10 items-center justify-center text-foreground transition-colors hover:bg-background/85 lg:hidden"
+    type="button"
+    class="nav-pill flex size-11 items-center justify-center text-foreground transition-colors hover:bg-accent-surface lg:hidden"
     aria-label="Abrir menú"
+    aria-haspopup="dialog"
     aria-controls="mobile-menu"
     aria-expanded="false"
   >
-    <svg
-      id="hamburger-icon"
-      class="size-6"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <line id="bar-top" x1="4" y1="6" x2="20" y2="6"></line>
-      <line id="bar-mid" x1="4" y1="12" x2="20" y2="12"></line>
-      <line id="bar-bot" x1="4" y1="18" x2="20" y2="18"></line>
-    </svg>
+    <Menu class="size-6" aria-hidden="true" />
   </button>
 
   <div id="nav-cta" class="hidden h-full items-center lg:flex">
@@ -80,208 +63,85 @@ const pathname = Astro.url.pathname;
       class="flex h-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium leading-none text-background shadow-md transition-colors hover:bg-foreground/90"
     >
       Hablemos
-      <svg
-        class="size-4"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M5 12h14M12 5l7 7-7 7"></path>
-      </svg>
+      <ArrowRight class="size-4" aria-hidden="true" />
     </a>
   </div>
 </header>
 
-<header
-  id="mobile-menu"
-  class="fixed inset-0 z-40 lg:hidden bg-background/95 backdrop-blur-md pointer-events-none opacity-0 transition-opacity duration-300"
-  role="dialog"
-  aria-label="Navegación principal"
-  aria-hidden="true"
-  inert
->
-  <nav
-    class="flex flex-col items-center justify-center h-full gap-8"
-    aria-label="Navegación móvil"
-  >
-    {
-      mobileNavItems.map((item, i) => {
-        const isActive =
-          pathname === item.href ||
-          (item.href !== "/" && pathname.startsWith(item.href));
-        return (
+<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="mobile-menu-title">
+  <div class="mx-auto flex w-full max-w-md flex-col gap-6 py-6">
+    <div class="flex items-center justify-between gap-4 border-b border-muted pb-3">
+      <h2 id="mobile-menu-title" class="text-xl font-semibold">Menú</h2>
+      <button
+        type="button"
+        data-close-menu
+        autofocus
+        class="nav-pill inline-flex size-11 items-center justify-center transition-colors hover:bg-accent-surface"
+        aria-label="Cerrar menú"
+      >
+        <X class="size-5" aria-hidden="true" />
+      </button>
+    </div>
+    <nav class="flex flex-col gap-1" aria-label="Navegación móvil">
+      {
+        mobileNavItems.map((item) => (
           <a
             href={item.href}
-            aria-current={isActive ? "page" : undefined}
-            class={`mobile-menu-link text-2xl font-medium transition-colors translate-y-6 opacity-0 ${isActive ? "text-primary underline" : "text-foreground hover:text-primary"}`}
-            style={`transition: opacity 300ms ${80 + i * 60}ms, transform 300ms ${80 + i * 60}ms;`}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            class:list={[
+              "flex min-h-11 items-center rounded-lg px-3 text-lg font-medium transition-colors hover:bg-accent-surface hover:text-primary",
+              isActive(item.href) && "bg-accent-surface text-primary underline underline-offset-4",
+            ]}
           >
             {item.label}
           </a>
-        );
-      })
-    }
+        ))
+      }
+    </nav>
     <a
       href="/contact?ref=mobile-nav-cta"
-      class="mobile-menu-link translate-y-6 opacity-0"
-      style={`transition: opacity 300ms ${80 + mobileNavItems.length * 60}ms, transform 300ms ${80 + mobileNavItems.length * 60}ms;`}
+      class="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
     >
-      <Button size="lg" withArrow> Hablemos </Button>
+      Hablemos
+      <ArrowRight class="size-4" aria-hidden="true" />
     </a>
-  </nav>
-</header>
+  </div>
+</dialog>
 
 <script>
   let cleanupNavbar: (() => void) | undefined;
-  let currentMenuButton: HTMLElement | null = null;
+  let currentMenu: HTMLDialogElement | null = null;
 
   function initNavbar() {
-    const menuButton = document.getElementById("mobile-menu-button");
-    if (cleanupNavbar && currentMenuButton === menuButton) return;
+    const menuButton = document.querySelector<HTMLButtonElement>("#mobile-menu-button");
+    const menu = document.querySelector<HTMLDialogElement>("#mobile-menu");
+    if (cleanupNavbar && currentMenu === menu) return;
 
     cleanupNavbar?.();
-    currentMenuButton = menuButton;
+    currentMenu = menu;
+    if (!menu || !menuButton) return;
+
     const controller = new AbortController();
-    const { signal } = controller;
-    const mobileMenu = document.getElementById("mobile-menu");
-    const homeLink = document.getElementById("nav-home-link");
-    const barTop = document.getElementById("bar-top") as SVGLineElement | null;
-    const barMid = document.getElementById("bar-mid") as SVGLineElement | null;
-    const barBot = document.getElementById("bar-bot") as SVGLineElement | null;
+    const options = { signal: controller.signal };
+    const desktop = window.matchMedia("(min-width: 64rem)");
 
-    let isOpen = false;
-    let scrollPosition = 0;
-
-    function lockPageScroll() {
-      scrollPosition = window.scrollY;
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollPosition}px`;
-      document.body.style.width = "100%";
-      document.body.style.overflow = "hidden";
-      homeLink?.classList.add("pointer-events-none");
-      homeLink?.setAttribute("aria-hidden", "true");
-    }
-
-    function unlockPageScroll() {
-      document.documentElement.style.overflow = "";
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.width = "";
-      document.body.style.overflow = "";
-      homeLink?.classList.remove("pointer-events-none");
-      homeLink?.removeAttribute("aria-hidden");
-      window.scrollTo(0, scrollPosition);
-    }
-
-    function openMenu() {
-      isOpen = true;
-      mobileMenu?.classList.remove("opacity-0", "pointer-events-none");
-      mobileMenu?.classList.add("opacity-100");
-      menuButton?.setAttribute("aria-expanded", "true");
-      menuButton?.setAttribute("aria-label", "Cerrar menú");
-      mobileMenu?.setAttribute("aria-hidden", "false");
-      mobileMenu?.removeAttribute("inert");
-      lockPageScroll();
-
-      if (barTop) barTop.style.transform = "translateY(6px) rotate(45deg)";
-      if (barMid) {
-        barMid.style.opacity = "0";
-        barMid.style.transform = "scaleX(0)";
-      }
-      if (barBot) barBot.style.transform = "translateY(-6px) rotate(-45deg)";
-
-      mobileMenu
-        ?.querySelectorAll<HTMLElement>(".mobile-menu-link")
-        .forEach((el) => {
-          el.style.opacity = "1";
-          el.style.transform = "translateY(0)";
-        });
-
-      setTimeout(() => {
-        const first = mobileMenu?.querySelector<HTMLElement>("a, button");
-        first?.focus();
-      }, 80);
-    }
-
-    function closeMenu() {
-      isOpen = false;
-      mobileMenu?.classList.add("opacity-0", "pointer-events-none");
-      mobileMenu?.classList.remove("opacity-100");
-      menuButton?.setAttribute("aria-expanded", "false");
-      menuButton?.setAttribute("aria-label", "Abrir menú");
-      mobileMenu?.setAttribute("aria-hidden", "true");
-      mobileMenu?.setAttribute("inert", "");
-      unlockPageScroll();
-
-      if (barTop) barTop.style.transform = "";
-      if (barMid) {
-        barMid.style.opacity = "1";
-        barMid.style.transform = "";
-      }
-      if (barBot) barBot.style.transform = "";
-
-      mobileMenu
-        ?.querySelectorAll<HTMLElement>(".mobile-menu-link")
-        .forEach((el) => {
-          el.style.opacity = "0";
-          el.style.transform = "translateY(1rem)";
-        });
-
-      menuButton?.focus();
-    }
-
-    mobileMenu?.addEventListener(
-      "keydown",
-      (e: KeyboardEvent) => {
-        if (!isOpen) return;
-        const focusable = Array.from(
-          mobileMenu.querySelectorAll<HTMLElement>(
-            "a, button, [tabindex]:not([tabindex='-1'])",
-          ),
-        );
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (e.key === "Escape") {
-          closeMenu();
-          return;
-        }
-        if (e.key !== "Tab") return;
-
-        if (e.shiftKey) {
-          if (document.activeElement === first) {
-            last.focus();
-            e.preventDefault();
-          }
-        } else {
-          if (document.activeElement === last) {
-            first.focus();
-            e.preventDefault();
-          }
-        }
-      },
-      { signal },
-    );
-
-    menuButton?.addEventListener(
-      "click",
-      () => {
-        if (isOpen) closeMenu();
-        else openMenu();
-      },
-      { signal },
-    );
-    document.querySelectorAll(".mobile-menu-link").forEach((link) => {
-      link.addEventListener("click", closeMenu, { signal });
-    });
+    menuButton.addEventListener("click", () => {
+      if (menu.open) return;
+      menu.showModal();
+      menuButton.setAttribute("aria-expanded", "true");
+    }, options);
+    menu.addEventListener("close", () => menuButton.setAttribute("aria-expanded", "false"), options);
+    menu.querySelector("[data-close-menu]")?.addEventListener("click", () => menu.close(), options);
+    menu.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a[href]")) menu.close();
+    }, options);
+    desktop.addEventListener("change", (event) => {
+      if (event.matches && menu.open) menu.close();
+    }, options);
 
     cleanupNavbar = () => {
+      if (menu.open) menu.close();
       controller.abort();
-      if (isOpen) unlockPageScroll();
     };
   }
 
@@ -297,19 +157,29 @@ const pathname = Astro.url.pathname;
   }
 
   .nav-pill {
-    /* border: 1px solid rgb(35 35 35 / 0.06); */
     background: #fff;
     border-radius: 9999px;
     box-shadow: var(--shadow-pastel-sm);
   }
 
-  #bar-top,
-  #bar-mid,
-  #bar-bot {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition:
-      transform 0.3s ease,
-      opacity 0.3s ease;
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+    padding-inline: max(1.25rem, env(safe-area-inset-left, 0px))
+      max(1.25rem, env(safe-area-inset-right, 0px));
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  :global(html:has(#mobile-menu[open])) {
+    overflow: hidden;
   }
 </style>

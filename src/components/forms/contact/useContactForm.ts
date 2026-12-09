@@ -45,6 +45,7 @@ export function useContactForm({ stayOnPage = false }: { stayOnPage?: boolean } 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   const [submittedLeadId, setSubmittedLeadId] = useState<string | null>(null)
+  const pendingRequest = useRef(false)
   const focusedFields = useRef(new Set<string>())
   const [dedupeKey] = useState(() => {
     if (typeof window === 'undefined') return createRandomId()
@@ -165,6 +166,7 @@ export function useContactForm({ stayOnPage = false }: { stayOnPage?: boolean } 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (pendingRequest.current || status === 'success') return
     const honeypot = (e.currentTarget as HTMLFormElement).elements.namedItem('website')
     const website = honeypot instanceof HTMLInputElement ? honeypot.value : ''
 
@@ -187,6 +189,7 @@ export function useContactForm({ stayOnPage = false }: { stayOnPage?: boolean } 
       return
     }
 
+    pendingRequest.current = true
     setStatus('loading')
 
     const hasLeadContext = Boolean(
@@ -334,8 +337,12 @@ export function useContactForm({ stayOnPage = false }: { stayOnPage?: boolean } 
       )
     } catch (err) {
       setStatus('error')
-      setErrorMessage('Error de conexión. Verifica tu internet.')
+      setErrorMessage(
+        'No se pudo enviar. Tus datos siguen aquí; comprueba la conexión e inténtalo de nuevo.',
+      )
       console.error('Error completo:', err)
+    } finally {
+      pendingRequest.current = false
     }
   }
 
