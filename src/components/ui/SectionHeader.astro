@@ -10,6 +10,7 @@ interface Props {
   linkHref?: string;
   descriptionClass?: string;
   align?: "left" | "center";
+  headingLevel?: "h1" | "h2";
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   linkHref,
   descriptionClass,
   align = "left",
+  headingLevel: Heading = "h2",
 } = Astro.props;
 
 const aligns = {
@@ -41,14 +43,14 @@ const alignClass = aligns[align] || "";
       data-speed="normal"
       data-easing="smooth"
     >
-      <h2 class="text-balance flex flex-col">
+      <Heading class="text-balance flex flex-col">
         <span>{title}</span>
         {
           subtitle && (
             <span class="text-primary/70 text-pretty">{subtitle}</span>
           )
         }
-      </h2>
+      </Heading>
     </div>
     {
       description && (
