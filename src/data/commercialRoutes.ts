@@ -81,7 +81,6 @@ export const footerLinkColumns = [
       { label: 'Novedades', href: '/changelog' },
       { label: 'Packs de webs', href: '/packs' },
       { label: 'Recursos', href: '/recursos' },
-      { label: 'Blog', href: '/blog' },
       { label: 'Guía de marca', href: '/marca' },
       { label: 'Sobre nosotros', href: '/sobre-nosotros' },
       { label: 'Opiniones', href: '/opiniones' },
