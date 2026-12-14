@@ -1,0 +1,36 @@
+---
+title: 'DeCA: del viaje al documento de control, sin volver a teclear los datos'
+description: 'Presentamos DeCA, la librería de Doscientos para integrar el documento electrónico de control del transporte con credenciales separadas por empresa.'
+publishDate: '2026-12-14'
+draft: false
+tags: ['transporte', 'logística', 'digitalización', 'integración de sistemas']
+resourceType: 'articulo'
+buyerStage: 'consideration'
+author: 'doscientos'
+---
+
+El equipo de tráfico ya ha asignado un vehículo y registrado la carga. Los datos están en el sistema, pero al preparar el documento de control alguien tiene que volver a escribir la matrícula, el origen o el destino. Si el vehículo cambia a última hora, toca comprobar qué versión del documento corresponde al viaje.
+
+Para resolver ese salto estamos integrando **DeCA** en proyectos de varios clientes. Es una librería TypeScript que conecta el software de gestión del transporte con el proveedor que emite el documento electrónico de control administrativo. La idea es aprovechar los datos que el equipo ya tiene y gestionar el documento desde la misma operativa.
+
+## Qué cambia en el día a día
+
+1. **Preparar el documento desde el viaje.** El sistema puede enviar los datos que ya tiene. La librería valida formatos como NIF, NIE y matrículas españolas antes de enviarlos al proveedor.
+2. **Rectificar sin perder el rastro.** Si después de emitir cambia un dato, la rectificación queda vinculada al documento anterior, en lugar de sobrescribirlo.
+3. **Consultar y descargar sin abandonar el flujo.** El software de tráfico puede recuperar el documento desde la misma integración que usa para emitirlo.
+
+## La misma base, con credenciales separadas por empresa
+
+Cada empresa tiene su propia instancia de la librería y su propia configuración. Las credenciales se pasan desde el servidor de la aplicación: el SDK no las lee de variables de entorno ni usa un token global compartido. Las conexiones con los proveedores usan HTTPS. Para desarrollo y pruebas hay un adaptador simulado que permite ensayar el flujo sin credenciales reales ni emitir documentos oficiales.
+
+La separación también ayuda a crecer: las operaciones de emisión, consulta y rectificación conservan la misma interfaz aunque cambie el proveedor. Así podemos incorporar otra empresa o adaptar una conexión sin duplicar la lógica del documento. La disponibilidad y los límites de cada proveedor se validan en cada integración.
+
+## Qué está disponible y qué estamos validando
+
+El [repositorio de DeCA en GitHub](https://github.com/doscientos-es/deca) ya es público: puedes revisar el código, la documentación y las pruebas. La licencia sigue siendo propietaria y la librería aún no se ha publicado en npm.
+
+La base incluye un adaptador REST configurable y otro para PADEL-T. El de PADEL-T se ha probado con un contrato simulado; falta contrastarlo con la especificación oficial y validarlo en el piloto. El adaptador REST también debe ajustarse al contrato del proveedor de cada empresa. No es una homologación ni una promesa de compatibilidad universal.
+
+Si hoy preparas el documento fuera de tu sistema de tráfico, [cuéntanos cómo lo gestionas](/contact). Podemos revisar qué datos ya tienes, qué pasa cuando cambia un viaje y qué habría que validar con tu proveedor.
+
+[Ver DeCA en las bases técnicas de Doscientos](/open-source#deca).
