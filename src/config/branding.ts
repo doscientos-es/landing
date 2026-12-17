@@ -9,14 +9,14 @@ export const branding = {
   team: [
     {
       name: 'Pol Gubau Amores',
-      role: 'Co-fundador · Frontend & Design',
+      role: 'Director Técnico',
       bio: 'Ingeniero frontend especializado en producto, diseño de interfaces y arquitectura web. Ha trabajado en equipos de producto de empresas tecnológicas europeas.',
       image: '/assets/team/pol.avif',
       link: 'https://www.polgubau.com',
-    }, 
+    },
     {
       name: 'Gerard Martínez Alcocer',
-      role: 'Co-fundador · Backend & DevOps',
+      role: 'Director Comercial',
       bio: 'Ingeniero backend y DevOps con experiencia en startups tecnológicas europeas, migraciones a la nube y sistemas críticos.',
       image: '/assets/team/gerard.avif',
       link: 'https://www.linkedin.com/in/gerard-martinez-alcocer/',

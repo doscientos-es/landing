@@ -1,0 +1,15 @@
+---
+const logos = {
+  calendar: "google-calendar-2020",
+  drive: "google-drive-2020",
+  gmail: "google-gmail-2020",
+  google: "google-icon",
+  maps: "google-maps",
+  whatsapp: "whatsapp-icon",
+  slack: "slack-icon",
+  notion: "notion-icon",
+};
+interface Props { app: keyof typeof logos; size?: number; class?: string }
+const { app, size = 20, class: className } = Astro.props;
+---
+<img src={`/apps/${logos[app]}.svg`} width={size} height={size} alt="" aria-hidden="true" class:list={["inline-block object-contain shrink-0 align-middle",className]} style={{width: size+"px",height:size+"px"}}/>

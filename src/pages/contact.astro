@@ -2,10 +2,10 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  MapPin,
-  MessageSquare,
+
   Sparkles,
 } from "@lucide/astro";
+import AppLogo from "~/components/ui/AppLogo.astro";
 import ContactForm from "~/components/forms/ContactForm";
 import { branding } from "~/config/branding";
 import MainLayout from "~/layouts/MainLayout.astro";
@@ -29,7 +29,7 @@ const whatsappHref = buildTrackedWhatsappUrl({
       <div class="mx-auto max-w-5xl pt-24 md:pt-36 grid items-start gap-8 lg:gap-x-20 lg:grid-cols-2">
         <header class="space-y-4">
           <h1 class="text-[clamp(2.4rem,5vw,4.4rem)] font-medium tracking-[-.058em] leading-[1.04] text-balance">Hablemos de tu proyecto</h1>
-          <p class="text-muted-foreground text-pretty leading-relaxed md:text-lg">Te responderemos Pol o Gerard. La primera conversación es gratuita y sin compromiso.</p>
+          <p class="text-muted-foreground text-pretty leading-relaxed md:text-lg">La primera conversación es gratuita y sin compromiso.</p>
         </header>
         <section aria-label="Solicitud de contacto" class="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:rounded-2xl lg:border lg:border-muted lg:p-7 lg:bg-white">
           <ContactForm client:load />
@@ -42,7 +42,7 @@ const whatsappHref = buildTrackedWhatsappUrl({
           >
             <div class="flex items-center gap-4">
               <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
-                <MessageSquare class="size-5" aria-hidden="true" />
+                <AppLogo app="whatsapp" size={23}/>
               </span>
               <h3 class="text-base font-medium text-foreground">
                 WhatsApp
@@ -64,7 +64,7 @@ const whatsappHref = buildTrackedWhatsappUrl({
           >
             <div class="flex items-center gap-4">
               <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
-                <MapPin class="size-5" aria-hidden="true" />
+                <AppLogo app="maps" size={22}/>
               </span>
               <h3 class="text-base font-bold text-foreground">
                 Oficina en Premià de Mar

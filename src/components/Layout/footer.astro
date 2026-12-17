@@ -1,9 +1,10 @@
 ---
-import { Mail, MapPin, UserRound } from "@lucide/astro";
+import { ArrowUp, Mail, ContactRound } from "@lucide/astro";
 import { Icon } from "astro-icon/components";
 import { branding } from "~/config/branding";
 import { company } from "~/config/company";
-import { footerLinkColumns } from "~/data/commercialRoutes";
+import AppLogo from "~/components/ui/AppLogo.astro";
+import { footerLinkColumns, locations } from "~/data/commercialRoutes";
 import { copy } from "~/shared/lib/copy";
 import { buildTrackedWhatsappUrl } from "~/shared/lib/attribution";
 import FinalCTA from "../sections/FinalCTA.astro";
@@ -14,6 +15,11 @@ interface Props {
 
 const { showCta = true } = Astro.props;
 const currentYear = new Date().getFullYear();
+const ridges = [
+  ["#dcebd7","M-200 220 Q150 -60 540 135 T1120 108 T1640 164"],
+  ["#b8d7c2","M-200 204 Q300 292 620 157 T1130 165 T1640 98"],
+  ["#84b394","M-200 180 Q245 64 655 214 T1210 195 T1640 160"],
+];
 const linkColumns = footerLinkColumns;
 const whatsappHref = buildTrackedWhatsappUrl({
   phone: branding.contact.whatsapp.number,
@@ -51,187 +57,98 @@ const socialLinks = [
 ];
 ---
 
-<section class="bg-foreground text-background">
-  {
-    showCta && (
-      <div class="bg-background py-20 border-t border-muted">
-        <FinalCTA />
+<footer class="shore">
+  {showCta && <FinalCTA />}
+  <div class="shell">
+    <div class="directory">
+      <div class="contact">
+        <a class="wordmark" href="/" translate="no"><img src={branding.assets.isotype} alt="" width="42" height="24"/>{branding.name}</a>
+        <a href={`mailto:${branding.contact.email}`}><Mail size={17} aria-hidden="true"/>{branding.contact.email}</a>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer"><AppLogo app="whatsapp"/>{branding.contact.whatsapp.displayNumber}</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Carrer+Joan+XXIII%2C+8%2C+08330+Premi%C3%A0+de+Mar%2C+Barcelona" target="_blank" rel="noopener noreferrer"><AppLogo app="maps" size={18}/>{company.officeAddress.streetAddress}, {company.officeAddress.addressLocality}</a>
+        <a href="/doscientos.vcf"><ContactRound size={17} aria-hidden="true"/>Guardar contactos</a>
       </div>
-    )
-  }
-
-  <footer class="bg-foreground text-background py-20 px-6">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid md:grid-cols-6 lg:grid-cols-12 gap-12">
-        <div class="md:col-span-6 lg:col-span-4 space-y-8">
-          <div class="space-y-4">
-            <div class="flex items-center gap-2.5">
-              <img
-                src={branding.assets.isotype}
-                alt=""
-                aria-hidden="true"
-                class="h-7 w-auto object-contain brightness-0 invert opacity-90"
-              />
-              <p class="font-heading tracking-tighter text-3xl font-semibold lowercase">
-                {branding.name}
-              </p>
-            </div>
-            <p class="text-background/70 text-lg max-w-md text-balance">
-              {copy.footer.tagline}
-            </p>
-            <div class="flex flex-col gap-3 pt-2">
-              <a
-                href={`mailto:${branding.contact.email}`}
-                class="group flex items-center gap-3 text-sm text-background/70 hover:text-background transition-colors"
-              >
-                <Mail
-                  class="size-4 text-background/50 group-hover:text-background transition-colors"
-                />
-                {branding.contact.email}
-              </a>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group flex items-center gap-3 text-sm text-background/70 hover:text-background transition-colors"
-              >
-                <Icon
-                  name="simple-icons:whatsapp"
-                  class="size-4 text-background/50 group-hover:text-background transition-colors"
-                />
-                {branding.contact.whatsapp.displayNumber}
-              </a>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Carrer+Joan+XXIII%2C+8%2C+08330+Premi%C3%A0+de+Mar%2C+Barcelona"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group flex items-start gap-3 text-sm text-background/70 hover:text-background transition-colors"
-              >
-                <MapPin class="size-4 shrink-0 text-background/50 group-hover:text-background" aria-hidden="true" />
-                <span>
-                  {company.officeAddress.streetAddress}<br />
-                  {company.officeAddress.postalCode} {company.officeAddress.addressLocality}, {company.officeAddress.addressRegion}
-                </span>
-              </a>
-              <a
-                href="/doscientos.vcf"
-                class="mt-2 inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border border-background/30 px-4 text-sm font-medium text-background transition-colors hover:bg-background/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background"
-              >
-                <UserRound class="size-4 shrink-0" aria-hidden="true" />
-                Guardar contactos de Pol y Gerard
-              </a>
-              <p class="max-w-sm text-xs text-background/70">
-                Incluye el teléfono y el correo generales de doscientos.
-              </p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-3 pt-2">
-            {
-              socialLinks.map((social) => (
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  class="group size-11 overflow-hidden rounded-full bg-background/10 border border-background/15 flex items-center justify-center transition-colors hover:bg-background/20"
-                >
-                  <Icon
-                    name={social.icon}
-                    class="size-6 shrink-0 text-background/80 group-hover:text-background duration-300 ease-[cubic-bezier(.34,1.56,.64,1)]"
-                  />
-                </a>
-              ))
-            }
-          </div>
-
-          <div class="max-w-sm rounded-xl border border-background/15 bg-background/[0.06] p-4">
-            <div class="flex items-center justify-between gap-3">
-              <p class="text-sm font-medium text-background">Estado de los servicios</p>
-              <a
-                href="https://stats.uptimerobot.com/N8mNbvwT4g"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="min-h-11 inline-flex items-center text-xs text-background/65 underline underline-offset-4 hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background"
-              >
-                Ver página de estado
-              </a>
-            </div>
-            <div
-              class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-background/70"
-              data-uptime-widget
-              aria-live="polite"
-              aria-label="Estado actual de la web y la aplicación"
-            >
-              <span>Consultando estado…</span>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="md:col-span-6 lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8"
-        >
-          {
-            linkColumns.map((column) => (
-              <div class="space-y-6">
-                <p class="font-heading tracking-tighter text-sm font-medium text-background/50">
-                  {column.title}
-                </p>
-                <ul class="space-y-3">
-                  {column.links.map((link) => (
-                    <li>
-                      <a
-                        href={link.href}
-                        class="inline-block text-sm tracking-tight text-background/70 hover:text-background hover:translate-x-1 transition-all"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-
-      <div
-        class="mt-16 pt-8 border-t border-background/10 flex flex-col md:flex-row justify-between items-center gap-6"
-      >
-        <p class="text-sm text-background/50">
-          {copy.footer.copyright.replace("2026", currentYear.toString())}
-        </p>
-        <div
-          class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-background/50"
-        >
-          <a href="/legal" class="hover:text-background transition-colors">
-            Aviso legal
-          </a>
-          <a href="/terminos" class="hover:text-background transition-colors">
-            Terminos
-          </a>
-          <a href="/privacy" class="hover:text-background transition-colors">
-            Privacidad
-          </a>
-          <a href="/cookies" class="hover:text-background transition-colors">
-            Cookies
-          </a>
-          <button
-            type="button"
-            onclick="window.__openCookieSettings?.()"
-            class="hover:text-background transition-colors cursor-pointer"
-          >
-            Preferencias
-          </button>
-        </div>
+      {linkColumns.map(column=>(
+        <nav aria-label={column.title}>
+          <h2>{column.title}</h2>
+          {column.links.map(link=><a href={link.href}>{link.label}</a>)}
+        </nav>
+      ))}
+    </div>
+    <div class="extras">
+      <details>
+        <summary>Dónde trabajamos</summary>
+        <nav aria-label="Zonas">{locations.links.map(link=><a href={link.href}>{link.label}</a>)}</nav>
+      </details>
+      <a href="https://stats.uptimerobot.com/N8mNbvwT4g" target="_blank" rel="noopener noreferrer">Estado de los servicios <span data-uptime-widget aria-live="polite"></span></a>
+      <div class="socials">
+        {socialLinks.map(social=><a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}><Icon name={social.icon} width={18} height={18}/></a>)}
       </div>
     </div>
-  </footer>
-</section>
+    <div class="legal">
+      <span>{copy.footer.copyright.replace("2026",currentYear.toString())}</span>
+      <a href="/legal">Aviso legal</a><a href="/terminos">Términos</a><a href="/privacy">Privacidad</a><a href="/cookies">Cookies</a>
+      <button type="button" onclick="window.__openCookieSettings?.()">Preferencias</button>
+      <a class="up" href="#main-content">Volver arriba <ArrowUp size={16} aria-hidden="true"/></a>
+    </div>
+  </div>
+  <div class="horizon" aria-hidden="true">
+    <svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" fill="none">
+      <defs>
+        <linearGradient id="shore-sun" x2="0" y2="1"><stop stop-color="#b2ec70"/><stop offset="1" stop-color="#ecf1b1"/></linearGradient>
+      </defs>
+      <g class="sun"><circle cx="850" cy="169" r="118" fill="url(#shore-sun)"/></g>
+      {ridges.map(([fill,d],i)=>(
+        <g class="ridge">
+          <path fill={fill} d={d+" V280 H-200Z"}/>
+          <g stroke="#265641" opacity=".34" stroke-width=".8">
+            <path id={"ridge-"+i} d={d}/>
+            {Array.from({length:35},(_,j)=><use href={"#ridge-"+i} y={(j+1)*5}/>)}
+          </g>
+        </g>
+      ))}
+    </svg>
+  </div>
+</footer>
+
+<style>
+  .shore{background:linear-gradient(white,#f5f8f2 72%,#edf5e9);border-top:1px solid var(--muted);color:#183324}
+  .shell{width:min(90%,1200px);margin:auto}
+  .directory{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:2rem;padding-block:4rem;border-top:1px solid #26482a20}
+  .directory>*,.extras details nav{display:flex;flex-direction:column;align-items:flex-start}
+  a,button,summary{display:inline-flex;align-items:center;gap:.65rem;min-height:36px;font-size:.88rem;color:#425548;cursor:pointer;line-height:1.35;transition:color .18s}
+  a:hover,button:hover,summary:hover{color:#081c0a;text-decoration:underline;text-underline-offset:4px}
+  .wordmark,h2{color:#16281d;font-weight:600;min-height:44px;margin-bottom:12px}
+  .wordmark{font-size:1.7rem;letter-spacing:-.06em}
+  h2{display:flex;align-items:center;font-size:.98rem;letter-spacing:-.025em}
+  .extras,.legal,.socials,[data-uptime-widget]{display:flex;align-items:center;flex-wrap:wrap}
+  .extras,.legal{column-gap:1.4rem;border-top:1px solid #26482a20;padding:1rem 0}
+  .extras{align-items:flex-start}
+  .socials,.up{margin-left:auto}
+  .socials a{width:44px;height:44px;justify-content:center;transition:transform .18s}
+  .socials a:hover{transform:translateY(-3px)}
+  .extras>a,summary{min-height:44px;flex-wrap:wrap}
+  summary{list-style:none}summary::after{content:"+";font-size:1.2rem}details[open] summary::after{content:"−"}
+  .legal,.legal a,.legal button,[data-uptime-widget]{font-size:.77rem}
+  [data-uptime-widget]{gap:.85rem}
+  .horizon{height:clamp(150px,18vw,340px);overflow:hidden;view-timeline-name:--coast}
+  .horizon svg{width:100%;height:100%}
+  @supports (animation-timeline:view()){
+    @media(prefers-reduced-motion:no-preference){
+      .sun,.ridge{animation:drift linear both;animation-timeline:--coast;animation-range:entry 0% entry 100%}
+      .sun{--y:130px}.ridge{--x:-55px}.ridge:nth-last-child(2){--x:65px}.ridge:last-child{--x:-100px}
+    }
+  }
+  @keyframes drift{from{transform:translate(var(--x,0px),var(--y,0px))}to{transform:translate(0,0)}}
+  @media(max-width:900px){.directory{grid-template-columns:repeat(3,1fr)}.contact{grid-column:1/-1}.socials{margin-left:0}}
+  @media(max-width:650px){.directory{grid-template-columns:1fr 1fr;gap:1.4rem 1rem;padding:2rem 0}.directory nav:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}.directory nav:last-child h2{grid-column:1/-1}a,button,summary{min-height:44px}h2{margin-bottom:0}.legal>span{width:100%}.extras{display:grid;gap:.6rem}.socials{justify-content:space-between}.up{margin-left:0}.horizon svg{width:120%;margin-left:-17%}}
+</style>
 
 <script>
+  function loadStatus(){
   const widget = document.querySelector<HTMLElement>("[data-uptime-widget]");
-  if (widget) {
+  if (widget && !widget.dataset.requested) {
+    widget.dataset.requested="true";
     fetch("https://app.doscientos.es/api/public/uptime-status")
       .then((response) => {
         if (!response.ok) throw new Error("Status not available");
@@ -254,4 +171,7 @@ const socialLinks = [
         widget.textContent = "Estado temporalmente no disponible";
       });
   }
+  }
+  loadStatus();
+  document.addEventListener("astro:page-load",loadStatus);
 </script>

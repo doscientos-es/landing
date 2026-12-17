@@ -100,7 +100,10 @@ export const GET: APIRoute = async ({ site }) => {
       url: route.href.replace(/^\//, ''),
       priority: route.priority === 'primary' ? '0.95' : '0.9',
       changefreq: 'monthly',
-      lastmod: commercialRoutesLastmod,
+      lastmod:
+        route.href === '/automatizacion-procesos'
+          ? gitLastmod('src/pages/automatizacion-procesos.astro')
+          : commercialRoutesLastmod,
     }))
 
   // Páginas estáticas — lastmod automático desde el último commit del archivo fuente.
@@ -144,6 +147,12 @@ export const GET: APIRoute = async ({ site }) => {
         blogUrls.map((p) => p.lastmod),
         gitLastmod('src/pages/recursos/index.astro'),
       ),
+    },
+    {
+      url: 'precios-mantenimiento',
+      source: 'src/pages/precios-mantenimiento.astro',
+      priority: '0.6',
+      changefreq: 'monthly',
     },
     {
       url: 'contact',

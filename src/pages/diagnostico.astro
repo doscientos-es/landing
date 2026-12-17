@@ -1,4 +1,5 @@
 ﻿---
+import AppLogo from "~/components/ui/AppLogo.astro";
 import { ArrowRight, CircleCheck } from "@lucide/astro";
 import List from "@lucide/astro/icons/list";
 import DiagnosticCalculator from "~/components/conversion/DiagnosticCalculator.astro";
@@ -394,7 +395,7 @@ const faqs = [
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 rounded-full border-2 border-muted px-5 py-3 text-sm font-semibold text-foreground hover:border-primary transition-colors"
           >
-            Escribir por WhatsApp
+            <AppLogo app="whatsapp"/> Escribir por WhatsApp
           </a>
         </div>
       </div>

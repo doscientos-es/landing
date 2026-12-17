@@ -62,45 +62,49 @@ export const headerNavItems = [
 
 export const footerLinkColumns = [
   {
-    title: 'Automatización',
+    title: 'Servicios',
     links: [
-      diagnosticRoute,
-      pillarRoute,
-      ...commercialRoutes
-        .filter((route) => route.priority === 'secondary')
-        .map(({ href, label }) => ({ href, label })),
+      { label: 'Automatización', href: pillarRoute.href },
+      { label: 'Software a medida', href: '/software-a-medida-para-empresas' },
+      { label: 'Packs de webs', href: '/packs' },
+      { label: 'Mantenimiento', href: '/precios-mantenimiento' },
+      { label: 'Diagnóstico gratis', href: '/diagnostico' },
     ],
   },
   {
-    title: 'Prueba y casos',
+    title: 'Estudio',
     links: [
       { label: 'Proyectos', href: '/projects' },
-      { label: 'Caso Optinergia', href: '/projects/optinergia' },
-      { label: 'BitácoraERP: módulo de facturación', href: '/projects/bitacora' },
-      { label: 'Código abierto', href: '/open-source' },
-      { label: 'Novedades', href: '/changelog' },
-      { label: 'Packs de webs', href: '/packs' },
-      { label: 'Recursos', href: '/recursos' },
-      { label: 'Guía de marca', href: '/marca' },
-      { label: 'Sobre nosotros', href: '/sobre-nosotros' },
+      { label: 'Nosotros', href: '/sobre-nosotros' },
       { label: 'Opiniones', href: '/opiniones' },
-      { label: 'Menos Líos', href: 'https://www.menoslios.com/' },
-      { label: 'Trabaja con nosotros', href: '/trabaja-con-nosotros' },
+      { label: 'Trabaja con nosotros', href: '/jobs' },
       { label: 'Contacto', href: '/contact' },
     ],
   },
   {
-    title: 'Zonas',
+    title: 'Explora',
     links: [
-      { label: 'Barcelona', href: '/desarrollo-web-barcelona' },
-      { label: 'Mataró', href: '/desarrollo-web-mataro' },
-      { label: 'Premià de Mar', href: '/desarrollo-web-premia-de-mar' },
-      { label: 'Castellón', href: '/desarrollo-web-castellon' },
-      { label: 'Maresme', href: '/agencia-digital-maresme' },
-      { label: 'Vallès', href: '/desarrollo-web-valles' },
+      { label: 'Recursos', href: '/recursos' },
+      { label: 'Código abierto', href: '/open-source' },
+      { label: 'Menos Líos', href: 'https://www.menoslios.com/' },
+      { label: 'Menos Líos en ChatGPT', href: '/menos-lios-mcp' },
+      { label: 'Novedades', href: '/changelog' },
+      { label: 'Guía de marca', href: '/marca' },
     ],
   },
 ]
+
+export const locations = {
+  title: 'Zonas',
+  links: [
+    { label: 'Barcelona', href: '/desarrollo-web-barcelona' },
+    { label: 'Mataró', href: '/desarrollo-web-mataro' },
+    { label: 'Premià de Mar', href: '/desarrollo-web-premia-de-mar' },
+    { label: 'Castellón', href: '/desarrollo-web-castellon' },
+    { label: 'Maresme', href: '/agencia-digital-maresme' },
+    { label: 'Vallès', href: '/desarrollo-web-valles' },
+  ],
+}
 
 export const commercialBlogCtaBySlug: Record<string, BlogCtaVariant> = {
   'validar-app-ia': 'ai-quality',

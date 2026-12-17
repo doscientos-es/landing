@@ -14,10 +14,10 @@ export const copy = {
     stage: {
       chaos: [
         { icon: 'file-spreadsheet', label: 'Pedidos.xlsx', color: '#30815b' },
-        { icon: 'mail', label: 'Correo', color: '#5175bc' },
+        { icon: 'mail', label: 'Gmail', color: '#5175bc' },
         { icon: 'receipt', label: 'Factura.pdf', color: '#cc6046' },
-        { icon: 'calendar', label: 'Agenda', color: '#ad7633' },
-        { icon: 'message-circle', label: 'Mensajes', color: '#258565' },
+        { icon: 'calendar', label: 'Google Calendar', color: '#ad7633' },
+        { icon: 'message-circle', label: 'WhatsApp', color: '#258565' },
       ],
       window: {
         label: 'Tu software · doscientos',

@@ -1,5 +1,6 @@
 ---
-import { Calendar, Check, FileText, Mail, MessageSquare } from "@lucide/astro";
+import AppLogo from "~/components/ui/AppLogo.astro";
+import { Check, FileText } from "@lucide/astro";
 import Folder from "@lucide/astro/icons/folder";
 import PencilLine from "@lucide/astro/icons/pencil-line";
 import { copy } from "~/shared/lib/copy";
@@ -13,9 +14,9 @@ const ICONS = {
   folder: Folder,
   "notebook-pen": PencilLine,
   "pen-line": PencilLine,
-  mail: Mail,
-  "message-circle": MessageSquare,
-  calendar: Calendar,
+  mail: FileText,
+  "message-circle": FileText,
+  calendar: FileText,
   receipt: FileText,
   "file-text": FileText,
   "sticky-note": FileText,
@@ -55,6 +56,7 @@ const POSITIONS = [
 
 const chaos = hero.stage.chaos.map((item, i) => ({
   ...item,
+  app: item.icon === "calendar" ? "calendar" as const : item.icon === "mail" ? "gmail" as const : item.icon === "message-circle" ? "whatsapp" as const : null,
   Icon: ICONS[item.icon as keyof typeof ICONS],
   kind: KINDS[item.icon as keyof typeof KINDS],
   pos: POSITIONS[i % POSITIONS.length],
@@ -141,13 +143,13 @@ const chaos = hero.stage.chaos.map((item, i) => ({
 
     <div id="hero-chaos" class="absolute inset-0">
       {
-        chaos.map(({ Icon, label, pos, color, kind }) => (
+        chaos.map(({ Icon, app, label, pos, color, kind }) => (
           <div
             class="hero-chaos-item"
             style={`left:${pos.left};top:${pos.top};--chip-color:${color};--tilt:${pos.tilt}deg`}
           >
             <div class="hero-chaos-inner">
-              <div class="hero-chaos-preview"><Icon class="paper-icon" />
+              <div class="hero-chaos-preview">{app ? <AppLogo app={app} size={18} class="paper-icon"/> : <Icon class="paper-icon" />}
                 {kind === "mail" && (
                   <div class="hero-chaos-mail">
                     <span class="hero-chaos-mail-row">

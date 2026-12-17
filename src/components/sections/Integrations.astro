@@ -1,30 +1,31 @@
 ---
-import { Icon } from "astro-icon/components";
+import AppLogo from "~/components/ui/AppLogo.astro";
+
 import { branding } from "~/config/branding";
 
 const sources = [
   {
     label: "Google Drive",
-    icon: "simple-icons:googledrive",
+    icon: "drive",
     accent: "#4285f4",
   },
-  { label: "Gmail", icon: "simple-icons:gmail", accent: "#ea4335" },
-  { label: "Notion", icon: "simple-icons:notion", accent: "#171717" },
-];
+  { label: "Gmail", icon: "gmail", accent: "#ea4335" },
+  { label: "Notion", icon: "notion", accent: "#171717" },
+] as const;
 
 const destinations = [
   {
     label: "WhatsApp Business",
-    icon: "simple-icons:whatsapp",
+    icon: "whatsapp",
     accent: "#25d366",
   },
   {
     label: "Google Calendar",
-    icon: "simple-icons:googlecalendar",
+    icon: "calendar",
     accent: "#4285f4",
   },
-  { label: "Slack", icon: "simple-icons:slack", accent: "#611f69" },
-];
+  { label: "Slack", icon: "slack", accent: "#611f69" },
+] as const;
 ---
 
 <section
@@ -98,11 +99,7 @@ const destinations = [
               style={`--tool-delay: ${index * 90}ms; --tool-accent: ${tool.accent}`}
             >
               <span class="integration-tool__icon-wrap">
-                <Icon
-                  name={tool.icon}
-                  class="integration-tool__icon"
-                  aria-hidden="true"
-                />
+                <AppLogo app={tool.icon} size={19}/>
               </span>
               <span>{tool.label}</span>
             </li>
@@ -124,11 +121,7 @@ const destinations = [
               style={`--tool-delay: ${270 + index * 90}ms; --tool-accent: ${tool.accent}`}
             >
               <span class="integration-tool__icon-wrap">
-                <Icon
-                  name={tool.icon}
-                  class="integration-tool__icon"
-                  aria-hidden="true"
-                />
+                <AppLogo app={tool.icon} size={19}/>
               </span>
               <span>{tool.label}</span>
             </li>

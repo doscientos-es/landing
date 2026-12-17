@@ -1,4 +1,5 @@
 ---
+import AppLogo from "~/components/ui/AppLogo.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 
 import { Image } from "astro:assets";
@@ -55,7 +56,7 @@ const description =
     </section>
     <figure class="quote">
       <blockquote>«{review.highlight}»</blockquote>
-      <figcaption>{review.author} · {review.attribution}</figcaption>
+      <figcaption>{review.author} · <AppLogo app="google" size={16}/> {review.attribution}</figcaption>
       <a class="more" href="/opiniones">Más opiniones <ArrowUpRight aria-hidden="true"/></a>
     </figure>
     <section class="spread split items-center" id="method">
