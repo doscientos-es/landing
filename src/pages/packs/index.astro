@@ -51,23 +51,16 @@ const itemListSchema = {
     set:html={serializeJsonLd(itemListSchema)}
   />
 
-  <section class="landing-section pt-24 lg:pt-24">
+  <section class="landing-section pt-32">
     <Breadcrumbs items={[{ name: "Packs", url: "/packs" }]} />
-    <SectionHeader
-      headingLevel="h1"
-      title="Una web profesional para tu negocio,"
-      subtitle="rápida y sin complicaciones."
-      description="Packs cerrados por sector con todo incluido: diseño, dominio, hosting, seguridad y soporte. Eliges el tuyo y nos encargamos del resto."
-      align="center"
-    />
-    <div class="flex flex-col sm:flex-row gap-4">
-      <a href="/contact?subject=Interés en Packs&ref=packs-index">
-        <Button size="lg" withArrow>Solicitar mi web</Button>
-      </a>
-      <a href="#packs">
-        <Button size="lg" variant="outline">Ver packs</Button>
-      </a>
-    </div>
+    <header class="intro">
+      <h1>Una web para tu negocio</h1>
+      <p>Elige tu sector y consulta el precio de tu web con diseño, dominio, alojamiento y soporte incluidos.</p>
+      <div class="actions">
+        <a href="/contact?subject=Interés en Packs&ref=packs-index">Solicitar mi web</a>
+        <a href="#packs">Ver packs ↓</a>
+      </div>
+    </header>
   </section>
 
   <section id="packs" class="landing-section scroll-mt-28">
@@ -82,13 +75,13 @@ const itemListSchema = {
           return (
             <a
               href={`/packs/${pack.slug}`}
-              class="group panel shadow-pastel justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-pastel-sm"
+              class="group pack panel justify-between transition-colors"
               data-reveal="bottom"
               data-speed="normal"
               data-easing="smooth"
             >
               <div class="space-y-4">
-                <div class="size-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                <div class="size-12 rounded-full bg-white text-primary flex items-center justify-center">
                   <Icon class="size-5" />
                 </div>
                 <div class="space-y-2">
@@ -185,3 +178,10 @@ const itemListSchema = {
     </div>
   </section>
 </MainLayout>
+
+<style>
+  #packs .pack {background:#edf4ec;border:0}
+  #packs .pack:nth-child(3n+2){background:#f7f0e7}
+  #packs .pack:nth-child(3n){background:#eff1fa}
+  #packs .pack:hover h2 {text-decoration:underline;text-underline-offset:5px}
+</style>

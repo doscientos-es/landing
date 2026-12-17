@@ -2,7 +2,6 @@
 import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
 import Button from "~/components/ui/Button.astro";
 import SectionHeader from "~/components/ui/SectionHeader.astro";
-import SectionTag from "~/components/ui/SectionTag.astro";
 import StatCard from "~/components/ui/StatCard.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 
@@ -90,39 +89,14 @@ const faqs = [
       items={[{ name: "Maresme", url: "/agencia-digital-maresme" }]}
     />
 
-    <header class="max-w-3xl mx-auto text-center space-y-8" data-stagger="100">
-      <div data-reveal="top" data-speed="fast" data-easing="smooth">
-        <SectionTag>Maresme</SectionTag>
-      </div>
-      <h1
-        class="text-4xl md:text-6xl font-bold text-foreground"
-        data-reveal="scale"
-        data-speed="normal"
-        data-easing="bounce"
-      >
-        Agencia Digital en el Maresme
-        <span class="block text-primary mt-2">De Premià a toda la comarca.</span
+    <header class="intro">
+      <h1>Agencia digital en el Maresme</h1>
+      <p>Desde Premià de Mar conectamos a los técnicos que trabajan fuera con el equipo de oficina. Presupuestos, partes y facturas en un mismo lugar.</p>
+      <div class="actions">
+        <a href="/diagnostico?ref=maresme"
+          >Diagnóstico gratuito</a
         >
-      </h1>
-      <p
-        class="text-xl text-muted-foreground max-w-2xl mx-auto"
-        data-reveal="bottom"
-        data-speed="normal"
-        data-easing="soft"
-      >
-        Somos una agencia de desarrollo web con sede en Premià de Mar.
-        Trabajamos para empresas de todo el Maresme, con Mataró como centro
-        de la comarca. Nuestro terreno natural son las empresas de servicios:
-        las que tienen técnicos en la calle, presupuestos que van y vienen por
-        WhatsApp y una oficina que intenta mantener el orden entre Excel,
-        correo y papel. Para esas empresas construimos software que ordena el
-        trabajo en lugar de añadir más herramientas.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-        <a href="/diagnostico-procesos?ref=maresme"
-          ><Button size="lg" withArrow>Diagnóstico gratuito</Button></a
-        >
-        <a href="/packs"><Button size="lg">Ver packs de webs</Button></a>
+        <a href="/packs">Ver packs de webs</a>
       </div>
     </header>
 
@@ -181,7 +155,6 @@ const faqs = [
     </section>
 
     <section class="rounded-3xl bg-accent p-8 md:p-12 space-y-6">
-      <SectionTag>Caso de la zona</SectionTag>
       <h2
         class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance max-w-3xl"
       >
@@ -287,7 +260,7 @@ const faqs = [
         trabajáis hoy y te decimos qué automatizar primero y si merece la pena
         construir.
       </p>
-      <a href="/diagnostico-procesos?ref=maresme">
+      <a href="/diagnostico?ref=maresme">
         <Button
           size="lg"
           withArrow

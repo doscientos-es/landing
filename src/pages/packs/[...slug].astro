@@ -76,7 +76,7 @@ const SectorIcon = iconMap[pack.icon] ?? Globe;
         { name: pack.title, url: `/packs/${pack.slug}` },
       ]}
     />
-    <div class="grid lg:grid-cols-2 gap-10 w-full items-center">
+    <div class="grid lg:grid-cols-2 gap-10 w-full items-center pt-6">
       <header class="space-y-6">
         <div
           class="size-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center"
@@ -98,14 +98,14 @@ const SectorIcon = iconMap[pack.icon] ?? Globe;
           </a>
         </div>
       </header>
-      <div class="grid grid-cols-2 gap-3">
-        <div class="rounded-2xl bg-foreground text-background p-5">
-          <p class="text-sm text-background/70">Instalación</p>
-          <p class="text-4xl font-bold">{pack.install}</p>
+      <div class="grid grid-cols-2 gap-3 rounded-3xl bg-accent p-4 sm:p-8">
+        <div class="rounded-2xl bg-white text-foreground p-3 sm:p-5">
+          <p class="text-sm text-muted-foreground">Instalación</p>
+          <p class="text-2xl sm:text-4xl tracking-tight font-medium">{pack.install}</p>
         </div>
-        <div class="rounded-2xl bg-primary text-background p-5">
-          <p class="text-sm text-background/70">Mantenimiento</p>
-          <p class="text-4xl font-bold">{pack.monthly}</p>
+        <div class="rounded-2xl bg-white text-foreground p-3 sm:p-5">
+          <p class="text-sm text-muted-foreground">Mantenimiento</p>
+          <p class="text-2xl sm:text-4xl tracking-tight font-medium">{pack.monthly}</p>
         </div>
         {
           pricing.savingsInstall > 0 && (
@@ -117,7 +117,7 @@ const SectorIcon = iconMap[pack.icon] ?? Globe;
           )
         }
         <ul
-          class="col-span-2 grid gap-3 rounded-2xl bg-accent border border-muted/60 p-5"
+          class="col-span-2 grid gap-3 pt-4"
         >
           {
             pack.features.map((feature) => (

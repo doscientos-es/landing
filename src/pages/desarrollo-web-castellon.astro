@@ -2,7 +2,6 @@
 import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
 import Button from "~/components/ui/Button.astro";
 import SectionHeader from "~/components/ui/SectionHeader.astro";
-import SectionTag from "~/components/ui/SectionTag.astro";
 import StatCard from "~/components/ui/StatCard.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 import { getProjects } from "~/shared/lib/collections";
@@ -63,22 +62,8 @@ const benefits = [
       items={[{ name: "Castellón", url: "/desarrollo-web-castellon" }]}
     />
     <!-- Hero -->
-    <header class="max-w-3xl mx-auto text-center space-y-8" data-stagger="100">
-      <div data-reveal="top" data-speed="fast" data-easing="smooth">
-        <SectionTag>Castellón</SectionTag>
-      </div>
-
-      <h1
-        class="text-4xl md:text-6xl font-bold text-foreground"
-        data-reveal="scale"
-        data-speed="normal"
-        data-easing="bounce"
-      >
-        Desarrollo Web en Castellón
-        <span class="block text-primary mt-2"
-          >Digitalizamos tu empresa industrial</span
-        >
-      </h1>
+    <header class="intro">
+      <h1>Desarrollo web en Castellón</h1>
 
       <p
         class="text-xl text-muted-foreground max-w-2xl mx-auto"
@@ -99,17 +84,12 @@ const benefits = [
         > y modernizamos sistemas sin parar tu negocio.
       </p>
 
-      <div
-        class="flex flex-col sm:flex-row gap-4 justify-center items-center"
-        data-reveal="scale"
-        data-speed="fast"
-        data-easing="elastic"
-      >
+      <div class="actions">
         <a href="/contact">
-          <Button size="lg" withArrow>Agendar reunión en Castellón</Button>
+          Agendar reunión en Castellón
         </a>
         <a href="/projects">
-          <Button size="lg">Ver proyectos</Button>
+          Ver proyectos
         </a>
       </div>
     </header>
