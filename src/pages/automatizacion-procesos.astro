@@ -114,62 +114,35 @@ const faqs = [
   }}
   faqs={faqs}
 >
-  <section class="px-6 max-w-7xl mx-auto pt-24 pb-32 space-y-32 md:space-y-40">
+  <section class="px-6 max-w-7xl mx-auto pt-24 pb-12 space-y-20 md:space-y-28">
     <Breadcrumbs
       items={[
         { name: "Automatización de procesos", url: "/automatizacion-procesos" },
       ]}
     />
 
-    <header class="space-y-16">
-      <div class="space-y-8">
-        <div class="space-y-5">
-          <h1
-            class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance"
-          >
-            Automatiza el proceso que más dinero pierde
-            <span class="block text-primary mt-2"
-              >antes de construir de más.</span
-            >
-          </h1>
-          <p
-            class="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed"
-          >
-            Te ayudamos a priorizar automatizaciones con impacto real: menos
-            trabajo manual, menos errores y una fuente de verdad para operar.
-          </p>
-          <p class="text-sm text-muted-foreground">
-            Proyectos desde 5.000 € · Precio fijo y alcance cerrado ·{" "}
-            <a
-              href="#precio"
-              class="text-primary underline underline-offset-4 hover:no-underline"
-            >
-              Ver cuánto cuesta
-            </a>
-          </p>
+    <header class="mt-0">
+      <div class="studio-intro" style="padding-top:3rem">
+        <h1>¿Qué proceso merece la pena automatizar?</h1>
+        <p>Identificamos las tareas que más tiempo te quitan y calculamos contigo si compensa automatizarlas.</p>
+        <div class="flex flex-wrap justify-center gap-3 mt-8">
+          <a class="inline-flex items-center min-h-12 rounded-full bg-foreground text-background px-6 text-sm font-medium hover:bg-primary" href={`${diagnosticRoute.href}?ref=automatizacion-procesos-hero`}>Pedir diagnóstico gratis</a>
+          <a class="inline-flex items-center min-h-12 rounded-full border border-muted px-6 text-sm font-medium hover:bg-muted/50" href="#procesos">Ver ejemplos</a>
         </div>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href={`${diagnosticRoute.href}?ref=automatizacion-procesos-hero`}>
-            <Button size="lg" withArrow>Pedir diagnóstico gratis</Button>
-          </a>
-          <a href="#procesos">
-            <Button size="lg" variant="outline">Ver procesos candidatos</Button>
-          </a>
-        </div>
+        <a href="#precio" class="inline-flex items-center min-h-11 text-sm text-muted-foreground mt-3 underline underline-offset-4">Proyectos desde 5.000 €</a>
       </div>
-
       <aside
-        class="rounded-3xl bg-foreground text-background p-6 md:p-8 space-y-5"
+        class="border-y border-muted py-10 space-y-6"
       >
-        <p class="text-sm text-background/60">Prioridad recomendada</p>
-        <ol class="space-y-4">
+        <p class="text-3xl tracking-tight">Cómo priorizamos</p>
+        <ol class="grid md:grid-cols-2 gap-6">
           {
             prioritizationRules.map((rule, index) => (
               <li class="grid grid-cols-[2rem_1fr] gap-3">
                 <span class="size-8 rounded-full bg-background text-foreground flex items-center justify-center text-sm font-bold">
                   {index + 1}
                 </span>
-                <span class="text-sm text-background/75 leading-relaxed">
+                <span class="text-base text-muted-foreground leading-relaxed">
                   {rule}
                 </span>
               </li>

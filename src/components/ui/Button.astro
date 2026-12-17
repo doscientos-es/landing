@@ -32,15 +32,15 @@ const finalClassName = classNameProp || className || "";
   data-size={size}
   type={type}
   class={cn(
-    "group gap-2 text-center justify-center transition-all rounded-full w-fit flex items-center select-none focus:outline-none ring-2 ring-transparent focus:ring-primary backdrop-blur-lg",
+    "group gap-2 text-center justify-center transition-colors min-h-11 font-medium rounded-full w-fit flex items-center select-none focus-visible:outline-offset-4",
     {
-      "text-background bg-foreground hover:shadow-xl active:shadow-lg hover:bg-foreground/90 shadow-pastel-sm":
+      "text-background bg-foreground hover:bg-primary":
         variant === "solid",
-      "text-foreground bg-transparent border-2 border-muted hover:border-muted-foreground active:border-foreground hover:bg-foreground/5 active:bg-foreground/10":
+      "text-foreground bg-transparent border border-muted hover:border-muted-foreground active:border-foreground hover:bg-foreground/5 active:bg-foreground/10":
         variant === "outline",
       "py-1 px-3 text-sm": size === "sm",
       "px-5 py-2.5 text-base": size === "md",
-      "py-3 text-lg px-5": size === "lg",
+      "py-3 text-base px-6": size === "lg",
       "pr-1": withArrow && size === "sm",
       "pr-3": withArrow && size === "md",
       "pr-5": withArrow && size === "lg",

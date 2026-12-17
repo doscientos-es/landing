@@ -17,21 +17,21 @@ const { openLegalLinksInNewTab = false } = Astro.props;
   id="cookie-banner"
   role="dialog"
   aria-label="Preferencias de cookies"
-  class="fixed bottom-0 left-0 right-0 z-[9999] hidden"
+  class="fixed bottom-3 inset-x-3 z-[9999] hidden max-w-5xl mx-auto max-h-[85svh] overflow-y-auto rounded-2xl shadow-lg border border-muted"
 >
   <div
-    class="bg-foreground text-background border-t border-background/10 shadow-2xl"
+    class="bg-white text-foreground"
   >
     <!-- Main banner -->
     <div
       id="cookie-banner-main"
-      class="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-4"
+      class="max-w-6xl mx-auto px-5 py-4 flex flex-col md:flex-row items-start md:items-center gap-3"
     >
       <div class="flex-1 min-w-0">
-        <p class="text-sm font-semibold text-background mb-1">
+        <p class="text-sm font-medium mb-1">
           Este sitio usa cookies
         </p>
-        <p class="text-xs text-background/70 leading-relaxed">
+        <p class="text-xs text-muted-foreground leading-relaxed">
           Usamos cookies analíticas (Google Analytics, Microsoft Clarity) y de
           marketing (Google Tag Manager y Meta Pixel) para mejorar la web y
           entender cómo nos encuentras. Las cookies técnicas son siempre
@@ -40,7 +40,7 @@ const { openLegalLinksInNewTab = false } = Astro.props;
             href="/cookies"
             target={openLegalLinksInNewTab ? "_blank" : undefined}
             rel={openLegalLinksInNewTab ? "noopener noreferrer" : undefined}
-            class="underline text-background/80 hover:text-background ml-1"
+            class="underline hover:text-primary ml-1"
             aria-label={openLegalLinksInNewTab ? "Más información sobre nuestra política de cookies (abre una pestaña nueva)" : "Más información sobre nuestra política de cookies"}
             >Más información</a
           >
@@ -49,19 +49,19 @@ const { openLegalLinksInNewTab = false } = Astro.props;
       <div class="flex flex-wrap gap-2 shrink-0">
         <button
           id="cookie-manage-btn"
-          class="min-h-11 px-2 text-xs text-background/60 hover:text-background underline cursor-pointer transition-colors"
+          class="min-h-11 px-2 text-xs text-muted-foreground hover:text-foreground underline cursor-pointer transition-colors"
         >
           Gestionar
         </button>
         <button
           id="cookie-reject-btn"
-          class="min-h-11 text-xs px-4 py-3 rounded-lg border border-background/30 text-background hover:bg-background/10 transition-colors cursor-pointer"
+          class="min-h-11 text-xs px-4 py-3 rounded-full border border-muted hover:bg-muted transition-colors cursor-pointer"
         >
           Solo necesarias
         </button>
         <button
           id="cookie-accept-btn"
-          class="min-h-11 text-xs px-4 py-3 rounded-lg bg-background text-foreground font-semibold hover:bg-background/90 transition-colors cursor-pointer"
+          class="min-h-11 text-xs px-4 py-3 rounded-full bg-foreground text-background font-medium hover:bg-primary transition-colors cursor-pointer"
         >
           Aceptar todo
         </button>
@@ -69,7 +69,7 @@ const { openLegalLinksInNewTab = false } = Astro.props;
     </div>
 
     <!-- Granular panel (hidden by default) -->
-    <div id="cookie-manage-panel" class="hidden border-t border-background/10">
+    <div id="cookie-manage-panel" class="hidden bg-foreground text-background border-t border-background/10">
       <div class="max-w-6xl mx-auto px-6 py-5">
         <p class="text-sm font-semibold text-background mb-4">
           Gestionar preferencias
