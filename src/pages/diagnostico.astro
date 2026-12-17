@@ -5,9 +5,8 @@ import List from "@lucide/astro/icons/list";
 import DiagnosticCalculator from "~/components/conversion/DiagnosticCalculator.astro";
 import ContactForm from "~/components/forms/ContactForm";
 import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
-import Button from "~/components/ui/Button.astro";
+
 import SectionHeader from "~/components/ui/SectionHeader.astro";
-import SectionTag from "~/components/ui/SectionTag.astro";
 import { branding } from "~/config/branding";
 import MainLayout from "~/layouts/MainLayout.astro";
 
@@ -118,72 +117,24 @@ const faqs = [
   }}
   faqs={faqs}
 >
-  <div class="px-6 max-w-7xl mx-auto pt-24 pb-32 space-y-32 md:space-y-40">
+  <div class="px-6 max-w-7xl mx-auto pt-32 pb-12 space-y-20 md:space-y-28">
     <Breadcrumbs
       items={[{ name: "Diagnóstico de procesos", url: "/diagnostico" }]}
     />
 
     {/* ── HERO ─────────────────────────────────────────────────────── */}
-    <header class="space-y-16">
-      <div class="space-y-8" data-reveal="bottom" data-speed="normal">
-        <div class="space-y-5">
-          <h1
-            class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance leading-[1.05]"
-          >
-            Te decimos qué proceso automatizar primero
-            <span class="text-primary"> y cuánto te está costando.</span>
-          </h1>
-          <p
-            class="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed"
-          >
-            Revisamos un proceso real, ponemos números al coste oculto y salimos
-            con una recomendación concreta. Sin venderte una app innecesaria.
-          </p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a href="#formulario">
-            <Button size="lg" withArrow>Quiero el diagnóstico</Button>
-          </a>
-          <a href="#calculadora-coste">
-            <Button size="lg" variant="outline">Calcular coste primero</Button>
-          </a>
-        </div>
-        <p class="text-sm text-muted-foreground">
-          Si no merece la pena automatizarlo, te lo decimos. Sin presión.
-        </p>
+    <header class="space-y-14">
+      <div class="intro">
+        <h1>¿Qué proceso automatizar primero?</h1>
+        <p>Revisamos una tarea de tu equipo, calculamos cuánto cuesta hacerla a mano y te contamos si merece la pena automatizarla.</p>
+        <div class="actions"><a href="#formulario">Pedir diagnóstico gratis</a><a href="#calculadora-coste">Calcular el coste ↓</a></div>
       </div>
-
-      <aside
-        class="rounded-3xl bg-foreground text-background p-7 md:p-9 space-y-7"
-        data-reveal="right"
-        data-speed="normal"
-      >
-        <p class="text-xs font-semibold text-background/50">Lo que te llevas</p>
-        <ul class="space-y-6">
-          {
-            steps.map((step, index) => (
-              <li class="flex gap-4 items-start">
-                <span class="shrink-0 size-8 rounded-full border border-background/20 bg-background/10 flex items-center justify-center text-sm font-bold">
-                  {index + 1}
-                </span>
-                <div class="space-y-0.5">
-                  <strong class="block text-background leading-snug">
-                    {step.title}
-                  </strong>
-                  <span class="text-sm text-background/60 leading-relaxed">
-                    {step.description}
-                  </span>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-        <div class="border-t border-background/10 pt-5">
-          <p class="text-xs text-background/40">
-            Sin compromiso de compra. La decisión es tuya.
-          </p>
-        </div>
-      </aside>
+      <ol class="columns">
+        {steps.map((step,i)=><li class="space-y-3">
+          <span class="inline-grid place-items-center size-10 rounded-full bg-[#e0efde]">{i+1}</span>
+          <h2>{step.title}</h2><p>{step.description}</p>
+        </li>)}
+      </ol>
     </header>
 
     {/* ── CALCULADORA ──────────────────────────────────────────────── */}
@@ -192,7 +143,6 @@ const faqs = [
     {/* ── QUE OBTIENES ─────────────────────────────────────────────── */}
     <section class="space-y-12">
       <div class="max-w-2xl space-y-4" data-reveal="bottom">
-        <SectionTag>Decisión, no demo genérica</SectionTag>
         <h2
           class="text-3xl md:text-5xl font-bold tracking-tight text-foreground"
         >
@@ -287,7 +237,6 @@ const faqs = [
     <section class="grid lg:grid-cols-2 gap-6">
       <article class="panel space-y-6" data-reveal="left">
         <div class="space-y-2">
-          <SectionTag>Buen encaje</SectionTag>
           <h2
             class="text-2xl md:text-3xl font-bold tracking-tight text-foreground text-balance"
           >
@@ -358,7 +307,6 @@ const faqs = [
     >
       <div class="space-y-7" data-reveal="bottom">
         <div class="space-y-3">
-          <SectionTag>Siguiente paso</SectionTag>
           <h2
             class="text-3xl md:text-5xl font-bold tracking-tight text-foreground"
           >

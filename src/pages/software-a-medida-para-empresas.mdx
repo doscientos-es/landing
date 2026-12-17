@@ -3,9 +3,10 @@ title: 'Software a medida para empresas | Doscientos'
 description: 'Herramientas internas y productos digitales para empresas que necesitan resolver una operación concreta sin imponer software genérico al equipo.'
 ---
 
+import WorkflowScene from "~/components/sections/WorkflowScene.astro";
 import MainLayout from '~/layouts/MainLayout.astro'
 import Breadcrumbs from '~/components/seo/Breadcrumbs.astro'
-import Button from '~/components/ui/Button.astro'
+
 
 <MainLayout
   title={frontmatter.title}
@@ -20,8 +21,7 @@ import Button from '~/components/ui/Button.astro'
 >
   <div class="mx-auto max-w-5xl space-y-16 px-6 pb-20 pt-32">
     <Breadcrumbs items={[{ name: 'Software a medida', url: '/software-a-medida-para-empresas' }]} />
-    <header class="max-w-3xl space-y-6">
-      <p class="text-sm font-medium text-muted-foreground">Producto digital y operación interna</p>
+    <header class="intro">
       <h1 class="text-5xl font-bold tracking-tight md:text-7xl">
         Software que encaja en tu forma de trabajar
       </h1>
@@ -29,13 +29,12 @@ import Button from '~/components/ui/Button.astro'
         Desde un backoffice hasta un portal de clientes: convertimos procesos complejos en
         herramientas claras, con una primera versión útil y margen para crecer.
       </p>
-      <a href="/contact?subject=Software%20a%20medida&ref=software-a-medida">
-        <Button size="lg" withArrow>
+      <a class="studio-link mt-7" href="/contact?subject=Software%20a%20medida&ref=software-a-medida">
           Revisar mi proceso
-        </Button>
-      </a>
+        </a>
     </header>
-    <section class="prose prose-neutral max-w-3xl">
+    <WorkflowScene slug="software-a-medida-para-empresas" />
+    <section class="article-copy prose prose-neutral mx-auto">
       <h2>Qué resolvemos</h2>
       <p>
         Diseñamos herramientas alrededor de las decisiones que el equipo toma cada día: clientes,

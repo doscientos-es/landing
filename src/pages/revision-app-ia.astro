@@ -3,7 +3,7 @@ import { CircleCheck } from "@lucide/astro";
 import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
 import Button from "~/components/ui/Button.astro";
 import SectionHeader from "~/components/ui/SectionHeader.astro";
-import SectionTag from "~/components/ui/SectionTag.astro";
+import WorkflowScene from "~/components/sections/WorkflowScene.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 
 const title = "Auditoría de aplicaciones de IA y seguridad | doscientos";
@@ -93,47 +93,13 @@ const faqs = [
       items={[{ name: "Revisión de apps de IA", url: "/revision-app-ia" }]}
     />
 
-    <header class="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
+    <header class="grid lg:grid-cols-2 gap-12 items-center">
       <div class="space-y-7">
-        <SectionTag>Para aplicaciones que ya están construidas</SectionTag>
-        <h1
-          class="text-4xl md:text-6xl font-bold tracking-tight text-foreground text-balance"
-        >
-          Tu app de IA ya está hecha.
-          <span class="block text-primary mt-2">Ahora comprueba que puedes confiar en ella.</span>
-        </h1>
-        <p class="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-          Revisamos cómo responde, qué datos puede consultar, qué ocurre cuando
-          falla y cuánto cuesta operarla. Te entregamos problemas concretos y un
-          orden razonado para corregirlos.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href={contactHref}>
-            <Button size="lg" withArrow>Solicitar una revisión</Button>
-          </a>
-          <a href="#alcance">
-            <Button size="lg" variant="outline">Ver qué analizamos</Button>
-          </a>
-        </div>
+        <h1>¿Puedes confiar en tu app de IA?</h1>
+        <p class="text-lg text-muted-foreground max-w-xl leading-relaxed">Revisamos sus respuestas, permisos y costes. Te mostramos dónde falla y qué corregir primero.</p>
+        <div class="flex flex-wrap gap-6 items-center"><a class="studio-link" href={contactHref}>Solicitar una revisión</a><a href="#alcance">Ver qué analizamos ↓</a></div>
       </div>
-
-      <aside class="rounded-3xl bg-foreground text-background p-7 md:p-9 space-y-5">
-        <p class="text-sm text-background/60">Una revisión útil responde a tres preguntas</p>
-        <ul class="space-y-4">
-          <li class="flex gap-3 items-start">
-            <CircleCheck class="size-5 text-primary shrink-0 mt-0.5" />
-            <span>¿Qué errores puede cometer y cómo los detectamos?</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <CircleCheck class="size-5 text-primary shrink-0 mt-0.5" />
-            <span>¿Qué datos y acciones están realmente protegidos?</span>
-          </li>
-          <li class="flex gap-3 items-start">
-            <CircleCheck class="size-5 text-primary shrink-0 mt-0.5" />
-            <span>¿Qué conviene corregir primero para operar con menos riesgo?</span>
-          </li>
-        </ul>
-      </aside>
+      <WorkflowScene slug="revision-app-ia" />
     </header>
 
     <section id="alcance" class="scroll-mt-28 space-y-10">
@@ -159,7 +125,6 @@ const faqs = [
 
     <section class="grid lg:grid-cols-2 gap-12 items-start">
       <div class="space-y-5">
-        <SectionTag>Resultado</SectionTag>
         <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-foreground text-balance">
           Saber qué falla está bien. Saber qué hacer después, mejor.
         </h2>

@@ -1,0 +1,44 @@
+---
+interface Props { slug:string }
+const {slug} = Astro.props;
+const examples: Record<string, [string,string,string,string]> = {
+  "crm-renovaciones":["Renovación de contrato","Aviso con 30 días de margen","Propuesta enviada","Confirmar la renovación"],
+  "automatizar-excel":["Pedido recibido","Datos importados de la hoja","Existencias comprobadas","Preparar el pedido"],
+  "software-administradores-fincas":["Avería en el ascensor","Aviso registrado en la finca","Técnico asignado","Confirmar la reparación"],
+  "crm-asesoria-energetica":["Cambio de tarifa","Suministro identificado","Ofertas comparadas","Revisar la propuesta"],
+  "automatizacion-empresas-servicios":["Visita de mantenimiento","Cita confirmada","Parte firmado en el móvil","Emitir la factura"],
+  "crm-a-medida":["Nueva oportunidad","Solicitud registrada","Presupuesto enviado","Programar seguimiento"],
+  "software-a-medida-para-empresas":["Pedido de cliente","Albarán recibido","Entrega verificada","Generar factura en el ERP"],
+  "migracion-excel-access":["Migración de datos","Columnas identificadas","Duplicados agrupados","Validar los registros"],
+  "software-empresas-de-servicios":["Instalación terminada","Parte firmado","Material contabilizado","Enviar factura al cliente"],
+  "revision-app-ia":["Prueba de permisos","Consulta de otro usuario","Acceso denegado","Revisar el registro"],
+};
+const [title,...steps]=examples[slug] ?? ["Nuevo trabajo","Solicitud recibida","Responsable asignado","Validar la entrega"];
+---
+<figure class="scene" aria-label="Ejemplo de flujo de trabajo">
+  <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {Array.from({length:36},(_,i)=><path d={`M-50 ${70+i*6} C230 ${55-i*5},280 ${425-i*5},600 ${165+i*4} S970 ${30+i*10},1250 ${100+i*6}`}/>)}
+  </svg>
+  <div class="paper">
+    <strong>{title}</strong>
+    <ol>
+      {steps.map(step=><li><span aria-hidden="true">✓</span>{step}</li>)}
+    </ol>
+  </div>
+</figure>
+<style>
+  .scene{isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;padding:clamp(2rem,4vw,4rem) 1rem;border-radius:26px;background:linear-gradient(115deg,#edf4df,#d2eae0 60%,#dfe9f8)}
+  svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;stroke:#37724f;opacity:.38;fill:none;stroke-width:.7}
+  .paper{width:min(100%,370px);padding:clamp(1rem,3vw,1.8rem);border-radius:20px;background:white;box-shadow:0 12px 40px #13321c18,0 1px 3px #16281712}
+  strong{display:block;font-size:1.32rem;font-weight:520;letter-spacing:-.04em;margin-bottom:1rem}
+  li{display:flex;align-items:center;gap:.8rem;border-top:1px solid #e8eee8;padding:.77rem 0;font-size:.95rem}
+  li:last-child{padding-bottom:0}
+  span{display:grid;place-items:center;background:#dcf3d9;color:#25583b;width:22px;height:22px;flex-shrink:0;border-radius:50%}
+  li:last-child span{color:transparent;border:1px dashed #7c907f;background:transparent}
+  @media(prefers-reduced-motion:no-preference){
+    li{animation:arrive .5s .15s backwards}
+    li:nth-child(2){animation-delay:.45s}
+    li:nth-child(3){animation-delay:.75s}
+    @keyframes arrive{from{opacity:0;transform:translateY(8px)}}
+  }
+</style>
