@@ -20,6 +20,30 @@ describe('ContactForm', () => {
     vi.unstubAllGlobals()
   })
 
+  it.each(['phone', 'email'])(
+    'solo pide un canal y omite el otro al enviar por %s',
+    async (channel) => {
+      const mock = vi.fn().mockResolvedValue({ ok: false, status: 502 })
+      vi.stubGlobal('fetch', mock)
+      render(<ContactForm />)
+      fireEvent.change(screen.getByLabelText('Tu nombre'), { target: { value: 'Ana' } })
+      fireEvent.change(screen.getByLabelText('Teléfono'), { target: { value: '600000000' } })
+      if (channel === 'email') {
+        fireEvent.click(screen.getByRole('radio', { name: 'Email' }))
+        expect(screen.queryByLabelText('Teléfono')).toBeNull()
+        fireEvent.change(screen.getByRole('textbox', { name: 'Email' }), {
+          target: { value: 'ana@example.test' },
+        })
+      }
+      fireEvent.click(screen.getByRole('button'))
+      await screen.findByRole('alert')
+      expect(JSON.parse(mock.mock.calls[0][1].body)).toMatchObject({
+        phone: channel === 'phone' ? '600000000' : '',
+        email: channel === 'email' ? 'ana@example.test' : '',
+      })
+    },
+  )
+
   it('muestra los cuatro campos y valida todos antes de enviar', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn()

@@ -1,5 +1,6 @@
 import { createRandomId } from './random-id'
 
+const CAMPAIGN_KEY = 'doscientos:session-campaign'
 const FIRST_TOUCH_KEY = 'doscientos:first-touch'
 const EVENT_ID_KEY = 'doscientos:event-id'
 const VISITOR_ID_KEY = 'doscientos:visitor-id'
@@ -100,20 +101,70 @@ export function isInternalTraffic(): boolean {
   }
 }
 
+function referral(raw: string) {
+  try {
+    const url = new URL(raw)
+    if (!['https:', 'http:'].includes(url.protocol)) return ''
+    return (url.origin + (url.origin === window.location.origin ? url.pathname : '/')).slice(0, 500)
+  } catch {
+    return ''
+  }
+}
+
+// Keep the campaign through internal navigation. Only store approved campaign
+// fields, never search strings, fragments, form text or advertising identifiers.
+function sessionCampaign(touch: Touch): Touch {
+  if (!hasAnalyticsConsent()) return touch
+  const { utm_source, utm_medium, utm_campaign, utm_content, utm_term } = touch
+  try {
+    if (
+      utm_source ||
+      utm_medium ||
+      utm_campaign ||
+      utm_content ||
+      utm_term ||
+      touch.gclid ||
+      touch.fbclid
+    ) {
+      window.sessionStorage.setItem(
+        CAMPAIGN_KEY,
+        JSON.stringify({ utm_source, utm_medium, utm_campaign, utm_content, utm_term }),
+      )
+    } else if (touch.referrer && new URL(touch.referrer).origin !== window.location.origin) {
+      window.sessionStorage.removeItem(CAMPAIGN_KEY)
+    } else {
+      const cached = JSON.parse(window.sessionStorage.getItem(CAMPAIGN_KEY) || '{}')
+      for (const field of [
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_content',
+        'utm_term',
+      ] as const) {
+        if (typeof cached[field] === 'string') touch[field] = cached[field].slice(0, 200)
+      }
+    }
+  } catch {
+    /* Storage can be blocked. */
+  }
+  return touch
+}
+let previousPage = ''
 function currentTouch(): Touch {
   const p = params()
-  const referrer = typeof document === 'undefined' ? '' : document.referrer
+  const referrer =
+    typeof document === 'undefined' ? '' : referral(previousPage || document.referrer)
   const chatGptReferral = !p.get('utm_source') && isChatGptReferrer(referrer)
   return {
     landing_path: typeof window === 'undefined' ? '' : window.location.pathname,
     referrer,
-    utm_source: p.get('utm_source') || (chatGptReferral ? 'chatgpt' : ''),
-    utm_medium: p.get('utm_medium') || (chatGptReferral ? 'referral' : ''),
-    utm_campaign: p.get('utm_campaign') || '',
-    utm_term: p.get('utm_term') || '',
-    utm_content: p.get('utm_content') || '',
-    gclid: p.get('gclid') || '',
-    fbclid: p.get('fbclid') || '',
+    utm_source: p.get('utm_source')?.slice(0, 200) || (chatGptReferral ? 'chatgpt' : ''),
+    utm_medium: p.get('utm_medium')?.slice(0, 200) || (chatGptReferral ? 'referral' : ''),
+    utm_campaign: p.get('utm_campaign')?.slice(0, 200) || '',
+    utm_term: p.get('utm_term')?.slice(0, 200) || '',
+    utm_content: p.get('utm_content')?.slice(0, 200) || '',
+    gclid: p.get('gclid')?.slice(0, 200) || '',
+    fbclid: p.get('fbclid')?.slice(0, 200) || '',
     captured_at: new Date().toISOString(),
   }
 }
@@ -188,14 +239,14 @@ export function buildAttributionPayload(
   conversionStep = inferConversionStep(),
 ): AttributionPayload {
   const consented = hasAnalyticsConsent()
-  const last = consented ? currentTouch() : emptyTouch()
+  const last = consented ? sessionCampaign(currentTouch()) : emptyTouch()
   const first = consented ? readFirstTouch(last) : last
   return {
     event_id: consented ? getOrCreateEventId() : '',
     visitor_id: consented ? getOrCreateVisitorId() : '',
     conversion_step: consented ? conversionStep : '',
     first_landing_path: first.landing_path,
-    first_referrer: first.referrer,
+    first_referrer: first.referrer ? referral(first.referrer) : '',
     first_utm_source: first.utm_source,
     first_utm_medium: first.utm_medium,
     first_utm_campaign: first.utm_campaign,
@@ -492,7 +543,13 @@ export function trackEvent(
   if (typeof window === 'undefined' || !hasAnalyticsConsent()) return
   if (isInternalTraffic()) return
 
-  const dedupeKey = `${eventName}:${options.conversionStep ?? ''}`
+  const dedupeKey = [
+    window.location.pathname,
+    eventName,
+    options.conversionStep,
+    options.payload?.field,
+    options.payload?.target,
+  ].join(':')
   const now = Date.now()
   if (now - (lastSentAt.get(dedupeKey) ?? 0) < TRACK_DEDUPE_MS) return
   lastSentAt.set(dedupeKey, now)
@@ -504,7 +561,7 @@ export function trackEvent(
     event_name: eventName,
     conversion_step: options.conversionStep ?? inferConversionStep(),
     landing_path: touch.landing_path,
-    landing_ref: params().get('ref') || null,
+    landing_ref: params().get('ref')?.slice(0, 200) || null,
     referrer: touch.referrer || null,
     utm_source: touch.utm_source || null,
     utm_medium: touch.utm_medium || null,
@@ -517,7 +574,12 @@ export function trackEvent(
     },
   })
 
-  const endpoint = new URL('/api/public/track-event', TRACKING_ENDPOINT).toString()
+  let endpoint: string
+  try {
+    endpoint = new URL('/api/public/track-event', TRACKING_ENDPOINT).toString()
+  } catch {
+    return
+  }
   // text/plain a propósito: es un content-type de la lista segura de CORS, así
   // que el navegador manda la petición directa, sin preflight OPTIONS. El
   // endpoint parsea el cuerpo como JSON igualmente.
@@ -541,25 +603,70 @@ export function trackEvent(
   })
 }
 
-/**
- * Registra la visita a la página en cuanto el navegador está ocioso, nunca
- * durante la carga: el evento no aporta nada al usuario y no debe competir
- * con el render. Reintenta antes la captura de Clarity porque su script es
- * async y raramente está listo en el DOMContentLoaded.
- */
+let visitedPath: string | undefined
+let stopObserving: (() => void) | undefined
+
 export function trackPageView(): void {
-  if (typeof window === 'undefined') return
-  const send = () => {
-    captureClarityPlayback()
-    trackEvent('page_view')
+  if (!hasAnalyticsConsent() || isInternalTraffic()) return
+  const path = window.location.pathname
+  if (visitedPath === path) return
+  visitedPath = path
+  buildAttributionPayload()
+  trackEvent('page_view', {
+    payload: { device: window.matchMedia?.('(max-width:767px)').matches ? 'mobile' : 'desktop' },
+  })
+}
+
+function observeJourney() {
+  stopObserving?.()
+  if (!hasAnalyticsConsent() || isInternalTraffic()) return
+  const controller = new AbortController()
+  const { signal } = controller
+  document.addEventListener(
+    'click',
+    (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href]') : null
+      if (
+        !(link instanceof HTMLAnchorElement) ||
+        link.hasAttribute('data-cal-booking') ||
+        event.defaultPrevented
+      )
+        return
+      if (
+        link.origin !== window.location.origin ||
+        !/^\/(contact|diagnostico|projects|automatizacion-procesos|open-source|recursos|sobre-nosotros|packs)(\/|$)/.test(
+          link.pathname,
+        )
+      )
+        return
+      const placement = link.closest('.site-nav,#mobile-menu')
+        ? 'menu'
+        : link.closest('#hero')
+          ? 'hero'
+          : link.closest('main')
+            ? 'content'
+            : 'footer'
+      trackEvent('cta_click', { payload: { target: link.pathname.slice(0, 180), placement } })
+    },
+    { signal },
+  )
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          observer.unobserve(entry.target)
+          trackEvent('section_view', { payload: { target: entry.target.id } })
+        }
+      },
+      { rootMargin: '-72px 0px -15% 0px' },
+    )
+    document
+      .querySelectorAll('main :is(#cases,#services,#method,#open-source,#faq,#precio,#procesos)')
+      .forEach((section) => observer.observe(section))
+    signal.addEventListener('abort', () => observer.disconnect())
   }
-  const idle = (
-    window as unknown as {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void
-    }
-  ).requestIdleCallback
-  if (typeof idle === 'function') idle(send, { timeout: 3000 })
-  else window.setTimeout(send, 1200)
+  stopObserving = () => controller.abort()
 }
 
 export function initAttribution(): void {
@@ -567,12 +674,26 @@ export function initAttribution(): void {
   hydrateCalendarBookingLinks()
   captureClarityPlayback()
   trackPageView()
+  observeJourney()
   if (typeof window !== 'undefined' && !window.__DOS_ATTRIBUTION_CONSENT_LISTENER) {
     window.__DOS_ATTRIBUTION_CONSENT_LISTENER = true
+    document.addEventListener('astro:before-swap', () => {
+      previousPage = hasAnalyticsConsent() ? window.location.href.split(/[?#]/)[0] : ''
+      visitedPath = undefined
+      stopObserving?.()
+    })
     window.addEventListener('doscientos:consent-updated', () => {
-      hydrateWhatsappLinks()
-      hydrateCalendarBookingLinks()
-      if (hasAnalyticsConsent()) trackPageView()
+      if (!hasAnalyticsConsent()) {
+        visitedPath = undefined
+        clarityPlaybackUrl = null
+        previousPage = ''
+        try {
+          window.sessionStorage.removeItem(CAMPAIGN_KEY)
+        } catch {
+          /* Private mode */
+        }
+      }
+      initAttribution()
     })
   }
 }

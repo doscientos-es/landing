@@ -51,6 +51,7 @@
       if (stored && !valid) localStorage.removeItem("doscientos-consent");
       if (!valid) {
         localStorage.removeItem("doscientos:first-touch");
+        sessionStorage.removeItem("doscientos:session-campaign");
         localStorage.removeItem("doscientos:visitor-id");
         sessionStorage.removeItem("doscientos:event-id");
       }

@@ -1,13 +1,25 @@
-import { useState } from 'react'
 import { Mail, Phone, ArrowRight, CircleAlert, Loader2, Lock } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 import { CalEmbed } from './contact/CalEmbed'
 import { Field } from './contact/Field'
 import { useContactForm } from './contact/useContactForm'
 
 export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boolean }) {
-  const [channel, setChannel] = useState<'phone'|'email'>('phone')
-  const submitLabel = stayOnPage ? 'Continuar para elegir hora' : channel === 'phone' ? 'Quiero que me llaméis' : 'Contactadme por email'
+  const [channel, setChannel] = useState<'phone' | 'email'>('phone')
+  useEffect(() => {
+    try {
+      if (!stayOnPage && window.sessionStorage.getItem('doscientos:contact-channel') === 'email')
+        setChannel('email')
+    } catch {
+      /* Storage disabled */
+    }
+  }, [stayOnPage])
+  const submitLabel = stayOnPage
+    ? 'Continuar para elegir hora'
+    : channel === 'phone'
+      ? 'Quiero que me llaméis'
+      : 'Contactadme por email'
   const {
     status,
     errorMessage,
@@ -50,23 +62,42 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
         <div className="grid gap-4">
           {!stayOnPage && (
             <fieldset>
-              <legend className="mb-2 text-sm font-medium">¿Cómo prefieres que te respondamos?</legend>
-              <div className="grid grid-cols-2 rounded-full bg-muted/60 p-1">
-                {(['phone','email'] as const).map(method=>{
+              <legend className="mb-2 text-sm font-medium">
+                ¿Cómo prefieres que te respondamos?
+              </legend>
+              <div className="bg-muted/60 grid grid-cols-2 rounded-full p-1">
+                {(['phone', 'email'] as const).map((method) => {
                   const Icon = method === 'phone' ? Phone : Mail
-                  return <label key={method} className="relative cursor-pointer">
-                    <input type="radio" name="channel" className="peer sr-only" value={method} checked={channel===method} onChange={()=>setChannel(method)}/>
-                    <span className="flex min-h-11 items-center justify-center gap-2 rounded-full text-sm font-medium text-muted-foreground peer-checked:bg-white peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-primary">
-                      <Icon className="size-4" aria-hidden="true"/>{method==='phone'?'Llamada':'Email'}
-                    </span>
-                  </label>
+                  return (
+                    <label key={method} className="relative cursor-pointer">
+                      <input
+                        type="radio"
+                        name="channel"
+                        className="peer sr-only"
+                        value={method}
+                        checked={channel === method}
+                        onChange={() => {
+                          setChannel(method)
+                          try {
+                            window.sessionStorage.setItem('doscientos:contact-channel', method)
+                          } catch {
+                            /* Storage disabled */
+                          }
+                        }}
+                      />
+                      <span className="text-muted-foreground peer-checked:text-foreground peer-focus-visible:outline-primary flex min-h-11 items-center justify-center gap-2 rounded-full text-sm font-medium peer-checked:bg-white peer-checked:shadow-sm peer-focus-visible:outline-2">
+                        <Icon className="size-4" aria-hidden="true" />
+                        {method === 'phone' ? 'Llamada' : 'Email'}
+                      </span>
+                    </label>
+                  )
                 })}
               </div>
             </fieldset>
           )}
           <Field
             id="name"
-            label={stayOnPage?'Nombre completo':'Tu nombre'}
+            label={stayOnPage ? 'Nombre completo' : 'Tu nombre'}
             value={formData.name}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -78,69 +109,90 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
             touched={touched.name}
           />
 
-          {(stayOnPage || channel==='email') && <Field
-            id="email"
-            type="email"
-            label="Email"
-            value={formData.email}
-            onChange={handleChange}
-            onBlur={handleBlur}
-            onFocus={handleFieldFocus}
-            placeholder="nombre@empresa.es…"
-            autoComplete="email"
-            inputMode="email"
-            enterKeyHint={stayOnPage?"next":"send"}
-            error={fieldErrors.email}
-            touched={touched.email}
-          />}
-          {(stayOnPage || channel==='phone') && <Field
-            id="phone"
-            type="tel"
-            label="Teléfono"
-            value={formData.phone}
-            onChange={handleChange}
-            onBlur={handleBlur}
-            onFocus={handleFieldFocus}
-            placeholder="600 000 000…"
-            autoComplete="tel"
-            inputMode="tel"
-            enterKeyHint={stayOnPage?"next":"send"}
-            error={fieldErrors.phone}
-            touched={touched.phone}
-          />}
+          {(stayOnPage || channel === 'email') && (
+            <Field
+              id="email"
+              type="email"
+              label="Email"
+              value={formData.email}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              onFocus={handleFieldFocus}
+              placeholder="nombre@empresa.es…"
+              autoComplete="email"
+              inputMode="email"
+              enterKeyHint={stayOnPage ? 'next' : 'send'}
+              error={fieldErrors.email}
+              touched={touched.email}
+            />
+          )}
+          {(stayOnPage || channel === 'phone') && (
+            <Field
+              id="phone"
+              type="tel"
+              label="Teléfono"
+              value={formData.phone}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              onFocus={handleFieldFocus}
+              placeholder="600 000 000…"
+              autoComplete="tel"
+              inputMode="tel"
+              enterKeyHint={stayOnPage ? 'next' : 'send'}
+              error={fieldErrors.phone}
+              touched={touched.phone}
+            />
+          )}
 
-{stayOnPage ? (          <Field
-            id="company"
-            label="Empresa o sector"
-            value={formData.company}
-            onChange={handleChange}
-            onBlur={handleBlur}
-            onFocus={handleFieldFocus}
-            placeholder="Ej. Logística…"
-            autoComplete="organization"
-            enterKeyHint="send"
-            optional
-          />) : (
-            <details className="group">
+          {stayOnPage ? (
+            <Field
+              id="company"
+              label="Empresa o sector"
+              value={formData.company}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              onFocus={handleFieldFocus}
+              placeholder="Ej. Logística…"
+              autoComplete="organization"
+              enterKeyHint="send"
+              optional
+            />
+          ) : (
+            <details className="group" open={!!(formData.message || formData.company) || undefined}>
               <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
-                <span aria-hidden="true" className="text-xl group-open:rotate-45">+</span> Añadir detalles <span className="text-muted-foreground font-normal">(opcional)</span>
+                <span aria-hidden="true" className="text-xl group-open:rotate-45">
+                  +
+                </span>{' '}
+                Añadir detalles{' '}
+                <span className="text-muted-foreground font-normal">(opcional)</span>
               </summary>
               <div className="space-y-4 pb-2">
-                          <Field
-            id="company"
-            label="Empresa o sector"
-            value={formData.company}
-            onChange={handleChange}
-            onBlur={handleBlur}
-            onFocus={handleFieldFocus}
-            placeholder="Ej. Logística…"
-            autoComplete="organization"
-            enterKeyHint="send"
-            optional
-          />
-                <Field id="message" label="¿Qué necesitas resolver?" value={formData.message} onChange={handleChange} onFocus={handleFieldFocus} onBlur={handleBlur} placeholder="Ej. Coordinar las rutas de reparto…" autoComplete="off" optional/>
+                <Field
+                  id="company"
+                  label="Empresa o sector"
+                  value={formData.company}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  onFocus={handleFieldFocus}
+                  placeholder="Ej. Logística…"
+                  autoComplete="organization"
+                  enterKeyHint="send"
+                  optional
+                />
+                <Field
+                  id="message"
+                  label="¿Qué necesitas resolver?"
+                  value={formData.message}
+                  onChange={handleChange}
+                  onFocus={handleFieldFocus}
+                  onBlur={handleBlur}
+                  placeholder="Ej. Coordinar las rutas de reparto…"
+                  autoComplete="off"
+                  optional
+                />
               </div>
-            </details>)}
+            </details>
+          )}
         </div>
         <div className="flex pt-2">
           <button
@@ -170,7 +222,12 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
 
         <p className="text-muted-foreground flex items-center justify-center gap-1.5 pt-1 text-xs">
           <Lock className="size-3" aria-hidden="true" />
-          <span>Solo para esta consulta. <a className="underline underline-offset-2" href="/privacy">Privacidad</a></span>
+          <span>
+            Solo para esta consulta.{' '}
+            <a className="underline underline-offset-2" href="/privacy">
+              Privacidad
+            </a>
+          </span>
         </p>
       </form>
     </div>

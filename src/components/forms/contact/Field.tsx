@@ -56,7 +56,7 @@ export function Field({
           type={type}
           id={id}
           name={id}
-          maxLength={{name:160,phone:40,company:160,email:254,message:600}[id]}
+          maxLength={{ name: 160, phone: 40, company: 160, email: 254, message: 600 }[id]}
           value={value}
           onChange={onChange}
           onBlur={onBlur}
@@ -74,7 +74,7 @@ export function Field({
           aria-required={!optional}
           aria-invalid={hasError}
           aria-describedby={hasError ? `${id}-error` : undefined}
-          className={`scroll-mt-24 bg-white text-foreground placeholder:text-muted-foreground/80 h-13 w-full rounded-xl border px-4 text-base transition-colors ${
+          className={`text-foreground placeholder:text-muted-foreground/80 h-13 w-full scroll-mt-24 rounded-xl border bg-white px-4 text-base transition-colors ${
             hasError ? 'border-destructive-text' : 'border-muted-foreground/30 focus:border-primary'
           }`}
         />

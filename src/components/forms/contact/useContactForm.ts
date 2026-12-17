@@ -32,21 +32,25 @@ function validate(name: string, value: string): string {
       return ''
     case 'phone':
       if (!value.trim()) return 'El teléfono es obligatorio'
-      if (!PHONE_RE.test(value) || !/^\d{9,15}$/.test(value.replace(/\D/g,''))) return 'Escribe entre 9 y 15 dígitos, con prefijo si es internacional.'
+      if (!PHONE_RE.test(value) || !/^\d{9,15}$/.test(value.replace(/\D/g, '')))
+        return 'Escribe entre 9 y 15 dígitos, con prefijo si es internacional.'
       return ''
     default:
       return ''
   }
 }
 
-export function useContactForm({ stayOnPage = false, channel = 'both' }: { stayOnPage?: boolean; channel?: 'both'|'phone'|'email' } = {}) {
+export function useContactForm({
+  stayOnPage = false,
+  channel = 'both',
+}: { stayOnPage?: boolean; channel?: 'both' | 'phone' | 'email' } = {}) {
   const [status, setStatus] = useState<FormStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   const [submittedLeadId, setSubmittedLeadId] = useState<string | null>(null)
-  const submitted=useRef(false)
-  const lastField=useRef('')
+  const submitted = useRef(false)
+  const lastField = useRef('')
   const pendingRequest = useRef(false)
   const focusedFields = useRef(new Set<string>())
   const [dedupeKey] = useState(() => {
@@ -74,7 +78,7 @@ export function useContactForm({ stayOnPage = false, channel = 'both' }: { stayO
         email: parsed.email ?? '',
         phone: parsed.phone ?? '',
         company: parsed.company ?? '',
-        message:parsed.message ?? '',
+        message: parsed.message ?? '',
       }
     } catch {
       return EMPTY_FORM
@@ -98,40 +102,43 @@ export function useContactForm({ stayOnPage = false, channel = 'both' }: { stayO
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     contextParams.current = {
-      utm_source: params.get('utm_source') || '',
-      utm_medium: params.get('utm_medium') || '',
-      utm_campaign: params.get('utm_campaign') || '',
-      utm_term: params.get('utm_term') || '',
-      utm_content: params.get('utm_content') || '',
-      ref: params.get('ref') || '',
-      subject: params.get('subject') || '',
-      resource: params.get('resource') || '',
-      coste: params.get('coste') || '',
-      horas: params.get('horas') || '',
+      utm_source: params.get('utm_source')?.slice(0, 200) || '',
+      utm_medium: params.get('utm_medium')?.slice(0, 200) || '',
+      utm_campaign: params.get('utm_campaign')?.slice(0, 200) || '',
+      utm_term: params.get('utm_term')?.slice(0, 200) || '',
+      utm_content: params.get('utm_content')?.slice(0, 200) || '',
+      ref: params.get('ref')?.slice(0, 200) || '',
+      subject: params.get('subject')?.slice(0, 300) || '',
+      resource: params.get('resource')?.slice(0, 200) || '',
+      coste: params.get('coste')?.slice(0, 80) || '',
+      horas: params.get('horas')?.slice(0, 80) || '',
       page_path: window.location.pathname,
     }
   }, [])
 
   useEffect(() => {
-    let reported=false
-    const view=()=>{
-      if(reported || !window.__DOS_CONSENT?.analytics) return
-      reported=true
-      trackEvent('form_view',{conversionStep:'contact_form'})
+    let reported = false
+    const view = () => {
+      if (reported || !window.__DOS_CONSENT?.analytics) return
+      reported = true
+      trackEvent('form_view', { conversionStep: 'contact_form' })
     }
-    const leave=()=>{
-      if(!pendingRequest.current && focusedFields.current.size && !submitted.current){
-        trackEvent('form_exit',{conversionStep:'contact_form',payload:{field:lastField.current}})
+    const leave = () => {
+      if (!pendingRequest.current && focusedFields.current.size && !submitted.current) {
+        trackEvent('form_exit', {
+          conversionStep: 'contact_form',
+          payload: { field: lastField.current },
+        })
       }
     }
     view()
-    window.addEventListener('doscientos:consent-updated',view)
-    window.addEventListener('pagehide',leave)
-    document.addEventListener('astro:before-swap',leave)
-    return ()=>{
-      window.removeEventListener('doscientos:consent-updated',view)
-      window.removeEventListener('pagehide',leave)
-      document.removeEventListener('astro:before-swap',leave)
+    window.addEventListener('doscientos:consent-updated', view)
+    window.addEventListener('pagehide', leave)
+    document.addEventListener('astro:before-swap', leave)
+    return () => {
+      window.removeEventListener('doscientos:consent-updated', view)
+      window.removeEventListener('pagehide', leave)
+      document.removeEventListener('astro:before-swap', leave)
     }
   }, [])
 
@@ -168,7 +175,7 @@ export function useContactForm({ stayOnPage = false, channel = 'both' }: { stayO
 
   const handleFieldFocus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => {
     const field = e.currentTarget.name
-    lastField.current=field
+    lastField.current = field
     if (!field || focusedFields.current.has(field)) return
     if (focusedFields.current.size === 0) {
       trackEvent('form_started', { conversionStep: 'contact_form' })
@@ -200,7 +207,8 @@ export function useContactForm({ stayOnPage = false, channel = 'both' }: { stayO
       return
     }
 
-    const fields = channel==='both' ? ['name','email','phone'] as const : ['name',channel] as const
+    const fields =
+      channel === 'both' ? (['name', 'email', 'phone'] as const) : (['name', channel] as const)
     const invalidFields = fields.filter((field) => !validateField(field, formData[field]))
     setTouched((prev) => ({ ...prev, name: true, email: true, phone: true }))
     if (invalidFields.length) {
@@ -234,11 +242,11 @@ export function useContactForm({ stayOnPage = false, channel = 'both' }: { stayO
       contextParams.current.horas && `Horas calculadas: ${contextParams.current.horas}`,
     ].filter(Boolean)
 
-    trackEvent('form_submit_attempted', { conversionStep: 'contact_form', payload:{channel} })
+    trackEvent('form_submit_attempted', { conversionStep: 'contact_form', payload: { channel } })
 
     const attribution = buildAttributionPayload()
     const analyticsConsent = window.__DOS_CONSENT?.analytics === true
-    const permittedAttribution = analyticsConsent ? contextParams.current : null
+    const permittedAttribution = analyticsConsent ? attribution : null
     const firstTouch = {
       utm_source: attribution.first_utm_source,
       utm_medium: attribution.first_utm_medium,
@@ -252,19 +260,19 @@ export function useContactForm({ stayOnPage = false, channel = 'both' }: { stayO
       ...attribution,
       ...metaAttribution,
       name: formData.name.trim(),
-      email: channel==='phone'?'':formData.email.trim(),
-      phone: channel==='email'?'':formData.phone.trim(),
+      email: channel === 'phone' ? '' : formData.email.trim(),
+      phone: channel === 'email' ? '' : formData.phone.trim(),
       company: formData.company.trim(),
       message: contextLines.length
         ? `Lead desde formulario de contacto\n${contextLines.join('\n')}`
         : 'Lead desde formulario de contacto',
       dedupeKey,
       website, // honeypot — debe quedar vacío
-      utm_source: permittedAttribution?.utm_source || firstTouch.utm_source,
-      utm_medium: permittedAttribution?.utm_medium || firstTouch.utm_medium,
-      utm_campaign: permittedAttribution?.utm_campaign || firstTouch.utm_campaign,
-      utm_term: permittedAttribution?.utm_term || firstTouch.utm_term,
-      utm_content: permittedAttribution?.utm_content || firstTouch.utm_content,
+      utm_source: permittedAttribution?.last_utm_source || firstTouch.utm_source,
+      utm_medium: permittedAttribution?.last_utm_medium || firstTouch.utm_medium,
+      utm_campaign: permittedAttribution?.last_utm_campaign || firstTouch.utm_campaign,
+      utm_term: permittedAttribution?.last_utm_term || firstTouch.utm_term,
+      utm_content: permittedAttribution?.last_utm_content || firstTouch.utm_content,
       gclid: analyticsConsent ? firstTouch.gclid : '',
       referrer: attribution.last_referrer,
       landing_path: contextParams.current.page_path,
@@ -284,7 +292,10 @@ export function useContactForm({ stayOnPage = false, channel = 'both' }: { stayO
       })
 
       if (!response.ok) {
-        trackEvent('form_submit_failed',{conversionStep:'contact_form',payload:{channel,reason:String(response.status)}})
+        trackEvent('form_submit_failed', {
+          conversionStep: 'contact_form',
+          payload: { channel, reason: String(response.status) },
+        })
         setStatus('error')
         setErrorMessage(ERROR_MESSAGES[response.status] ?? FALLBACK_ERROR)
         return
@@ -298,10 +309,11 @@ export function useContactForm({ stayOnPage = false, channel = 'both' }: { stayO
           : null
 
       setStatus('success')
-      submitted.current=true
+      submitted.current = true
       setSubmittedLeadId(payload?.leadId ?? null)
       try {
         window.sessionStorage.removeItem(STORAGE_KEY)
+        window.sessionStorage.removeItem('doscientos:contact-channel')
         window.sessionStorage.removeItem(DEDUPE_STORAGE_KEY)
       } catch {
         // localStorage no disponible
@@ -364,7 +376,10 @@ export function useContactForm({ stayOnPage = false, channel = 'both' }: { stayO
             : '/contact/gracias',
       )
     } catch (err) {
-      trackEvent('form_submit_failed',{conversionStep:'contact_form',payload:{channel,reason:'network'}})
+      trackEvent('form_submit_failed', {
+        conversionStep: 'contact_form',
+        payload: { channel, reason: 'network' },
+      })
       setStatus('error')
       setErrorMessage(
         'No se pudo enviar. Tus datos siguen aquí; comprueba la conexión e inténtalo de nuevo.',
