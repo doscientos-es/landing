@@ -648,7 +648,7 @@ function observeJourney() {
             : 'footer'
       trackEvent('cta_click', { payload: { target: link.pathname.slice(0, 180), placement } })
     },
-    { signal },
+    { signal, capture: true },
   )
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(

@@ -34,6 +34,17 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
     handleSubmit,
   } = useContactForm({ stayOnPage, channel: stayOnPage ? 'both' : channel })
 
+  if (status === 'success' && !stayOnPage) {
+    return (
+      <p role="status" className="p-4 text-center">
+        Solicitud recibida.{' '}
+        <a className="underline" href="/contact/gracias">
+          Ver confirmación
+        </a>
+      </p>
+    )
+  }
+
   if (status === 'success') {
     return (
       <CalEmbed
