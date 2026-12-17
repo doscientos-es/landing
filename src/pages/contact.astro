@@ -20,20 +20,15 @@ const whatsappHref = buildTrackedWhatsappUrl({
 });
 ---
 
-<MainLayout
+<MainLayout showFooterCta={false}
   title="Contacto - Agenda una llamada gratuita | doscientos"
   description="Contacta con doscientos, agencia de software a medida en Premià de Mar. Atendemos empresas del Maresme y Barcelona; reuniones presenciales en nuestra oficina con cita previa."
 >
-  <section class="px-6 mx-auto pt-20 lg:pt-36 pb-20 w-full">
-    <div class="space-y-12 w-full" data-stagger="150">
-      <header class="mx-auto max-w-2xl space-y-3 text-center">
-        <h1 class="text-4xl font-bold text-balance md:text-5xl">
-          Cuéntanos qué quieres mejorar
-        </h1>
-        <p class="text-base leading-relaxed text-pretty text-muted-foreground md:text-lg">
-          Hablamos de cómo trabajas ahora y vemos qué merece la pena cambiar primero.
-          La primera llamada es gratuita y sin compromiso.
-        </p>
+  <section class="px-5 mx-auto w-full">
+    <div class="w-full">
+      <header class="studio-intro">
+        <h1>Cuéntanos qué quieres mejorar</h1>
+        <p>En una primera llamada gratuita repasamos cómo trabaja tu equipo y qué tareas os quitan más tiempo.</p>
       </header>
 
       <div class="mx-auto grid w-full max-w-5xl items-start gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">

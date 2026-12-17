@@ -41,13 +41,13 @@
   --site-nav-height: 2.5rem;
   --site-nav-clearance: calc(var(--site-nav-top) + var(--site-nav-height) + 2rem);
   --radius: 0.625rem;
-  --background: #f6f7f9;
-  --foreground: #232323;
+  --background: #fff;
+  --foreground: #181a18;
   --primary: #2a4227;
   --primary-foreground: oklch(0.984 0.003 247.858);
   --secondary: oklch(0.968 0.007 247.896);
-  --muted: #e3e5e7;
-  --muted-foreground: #52525b;
+  --muted: #e7e9e5;
+  --muted-foreground: #575c57;
   /* Accent is a surface tint. Keep the vivid lime for intentional highlights. */
   --accent: oklch(0.965 0.035 131.11);
   --brand-lime: oklch(0.93 0.18 131.11);
@@ -246,6 +246,6 @@ strong {
 @layer base {
   body {
     @apply bg-background text-foreground;
-    background: color-mix(in srgb, var(--foreground) 6%, var(--background));
+    background: var(--background);
   }
 }

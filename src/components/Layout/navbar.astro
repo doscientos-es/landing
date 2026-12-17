@@ -10,23 +10,22 @@ const isActive = (href: string) =>
 ---
 
 <header
-  data-reveal="top"
-  class="site-nav fixed left-1/2 z-50 flex w-[calc(100vw-2rem)] max-w-[90vw] -translate-x-1/2 items-center justify-between gap-2 lg:w-fit lg:justify-center lg:gap-3"
+  class="site-nav fixed inset-x-0 z-50 flex items-center justify-between"
 >
   <a
     id="nav-home-link"
     href="/"
     aria-label={branding.name}
-    class="nav-pill flex h-full w-auto shrink-0 items-center justify-center gap-2 px-3 transition-opacity hover:opacity-80"
+    class="nav-pill flex h-full w-auto shrink-0 items-center justify-center gap-2 transition-opacity hover:opacity-80"
   >
     <div id="nav-logo-iso" class="flex size-7 items-center justify-center">
       <img src={branding.assets.isotype} alt="" class="h-full w-auto object-contain" />
     </div>
-    <span class="text-md font-semibold text-primary">{branding.name}</span>
+    <span class="text-xl tracking-tight font-semibold">{branding.name}</span>
   </a>
 
   <nav
-    class="hidden h-full items-center rounded-full bg-white shadow-sm lg:flex"
+    class="hidden h-11 items-center lg:flex"
     aria-label="Navegación principal"
   >
     {
@@ -57,10 +56,10 @@ const isActive = (href: string) =>
     <Menu class="size-6" aria-hidden="true" />
   </button>
 
-  <div id="nav-cta" class="hidden h-full items-center lg:flex">
+  <div id="nav-cta" class="hidden h-10 items-center lg:flex">
     <a
       href="/contact?ref=nav-cta"
-      class="flex h-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium leading-none text-background shadow-md transition-colors hover:bg-foreground/90"
+      class="flex h-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium leading-none text-background transition-colors hover:bg-foreground/90"
     >
       Hablemos
       <ArrowRight class="size-4" aria-hidden="true" />
@@ -151,17 +150,15 @@ const isActive = (href: string) =>
 
 <style>
   .site-nav {
-    top: var(--site-nav-top);
-    height: var(--site-nav-height);
-    background: transparent;
+    top:0;
+    padding: env(safe-area-inset-top,0px) max(5vw, (100vw - 1200px)/2) 0;
+    height: calc(4.5rem + env(safe-area-inset-top,0px));
+    background: rgb(255 255 255 / 94%);
+    border-bottom:1px solid rgb(20 30 20 / 7%);
+    backdrop-filter: blur(14px);
   }
-
-  .nav-pill {
-    background: #fff;
-    border-radius: 9999px;
-    box-shadow: var(--shadow-pastel-sm);
-  }
-
+  .site-nav nav a {letter-spacing:-.02em;color:var(--foreground)}
+  .site-nav nav a:hover {background:#f4f5f2}
   .mobile-menu {
     position: fixed;
     inset: 0;
