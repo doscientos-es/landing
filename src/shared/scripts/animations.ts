@@ -24,32 +24,24 @@ const revealHeroStatic = () => {
   }
 }
 
+const desktop = window.matchMedia(
+  '(min-width: 768px) and (min-height: 561px) and (prefers-reduced-motion: no-preference)',
+)
+let stop: (() => void) | undefined
+let generation = 0
+
 const initAnimations = async () => {
-  const isDesktop = window.matchMedia('(min-width: 768px)').matches
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  if (prefersReduced) {
-    // Reveal everything at once — matches previous behaviour.
-    for (const el of document.querySelectorAll<HTMLElement>('[data-reveal]')) {
-      el.style.opacity = '1'
-    }
+  const request = ++generation
+  stop?.()
+  if (!desktop.matches) {
     revealHeroStatic()
     return
   }
-
-  if (!isDesktop) {
-    // Mobile: only reveal hero elements; let astro-reveal handle the rest
-    // via IntersectionObserver so section scroll-reveals still work.
-    revealHeroStatic()
-    return
-  }
-
-  // Desktop only — dynamic import keeps GSAP out of the mobile critical path.
-  // The module is cached by the browser after the first load, so subsequent
-  // astro:page-load calls (View Transitions) resolve instantly.
-  const { initDesktopAnimations } = await import('./gsap-animations')
-  initDesktopAnimations()
+  const animations = await import('./gsap-animations')
+  if (request !== generation) return
+  stop = animations.stopDesktopAnimations
+  animations.initDesktopAnimations()
 }
 
-// Fires on first load AND after every View Transitions navigation.
+desktop.addEventListener('change', initAnimations)
 document.addEventListener('astro:page-load', initAnimations)

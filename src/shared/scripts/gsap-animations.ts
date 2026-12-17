@@ -278,9 +278,14 @@ const setupCounters = () => {
 // Tracks every tween/ScrollTrigger of the current page.
 let ctx: ReturnType<typeof gsap.context> | undefined
 
-export const initDesktopAnimations = () => {
+export const stopDesktopAnimations = () => {
   killHeroStage()
   ctx?.revert()
+  ctx = undefined
+}
+
+export const initDesktopAnimations = () => {
+  stopDesktopAnimations()
 
   // Hero must be set up FIRST: it creates a pinned ScrollTrigger ("+=180%")
   // that inserts a pin-spacer above every later section. GSAP's

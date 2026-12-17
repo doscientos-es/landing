@@ -1,18 +1,8 @@
-// Pain-forward: el target (clínica, empresa con Excel+SaaS+procesos manuales) se reconoce al instante.
-// "No al revés" es el differentiator - apunta directamente al SAP, Salesforce, HubSpot que los obliga a adaptarse.
-// Shared between `hero.title` and the stage's closing payoff headline (see
-// below) so the line only has to be written once.
-const heroTitle = 'Deja de trabajar entre Excel y WhatsApp'
-
 export const copy = {
   hero: {
-    title: heroTitle,
+    title: 'Software a medida para tu forma de trabajar',
     subtitle:
-      'Software interno y automatizaciones a medida para que tu equipo deje de copiar datos y perseguir tareas.',
-    // Línea visible bajo el H1 con la keyword y la zona (SEO local y de
-    // sector). El H1 emocional no se toca; esta línea solo aclara la oferta.
-    seoLine:
-      'Para empresas de servicios del Maresme y Barcelona. Proyectos desde 5.000 €, con precio y alcance acordados antes de empezar.',
+      'Diseñamos herramientas que conectan pedidos, facturas y clientes para que tu equipo deje de copiar datos de un sitio a otro.',
     brand: 'doscientos.',
     cta: 'Pedir diagnóstico gratis',
     ctaNote: 'En 30 min identificamos qué proceso merece la pena automatizar primero.',
@@ -21,50 +11,13 @@ export const copy = {
       'MVPs acotados en 6 semanas',
       'El código es 100 % tuyo',
     ],
-    // Scroll-driven storyboard rendered above the stage (desktop-only GSAP
-    // pin, see setupHeroStage in hero-stage.ts). Captions crossfade as the
-    // scattered tools converge into the software window; the payoff line
-    // (heroTitle) is NOT part of this crossfade — it's the big headline
-    // that replaces the software window itself once it fades out (see
-    // #hero-payoff in Hero.astro), so it reads as the story's conclusion
-    // rather than one more small caption.
     stage: {
-      captions: [
-        'Renovaciones, facturas y pedidos se pierden entre mil sitios',
-        'Conectamos tus datos y quitamos el trabajo repetido',
-        'Tu equipo recupera el control con menos trabajo manual',
-      ],
       chaos: [
-        {
-          icon: 'file-spreadsheet',
-          label: 'Renovación olvidada',
-          color: '#16a34a',
-        },
-        { icon: 'folder', label: 'Datos duplicados', color: '#2563eb' },
-        {
-          icon: 'notebook-pen',
-          label: 'Pedido copiado a mano',
-          color: '#7c3aed',
-        },
-        { icon: 'pen-line', label: 'Apuntado en papel', color: '#d97706' },
-        { icon: 'mail', label: 'Factura pendiente', color: '#dc2626' },
-        {
-          icon: 'message-circle',
-          label: 'Cliente esperando respuesta',
-          color: '#059669',
-        },
-        { icon: 'calendar', label: 'Recordatorio manual', color: '#0891b2' },
-        { icon: 'receipt', label: 'Ticket sin registrar', color: '#ca8a04' },
-        {
-          icon: 'file-text',
-          label: 'Contrato sin seguimiento',
-          color: '#4f46e5',
-        },
-        {
-          icon: 'sticky-note',
-          label: 'Tarea que depende de una persona',
-          color: '#db2777',
-        },
+        { icon: 'file-spreadsheet', label: 'Pedidos.xlsx', color: '#30815b' },
+        { icon: 'mail', label: 'Correo', color: '#5175bc' },
+        { icon: 'receipt', label: 'Factura.pdf', color: '#cc6046' },
+        { icon: 'calendar', label: 'Agenda', color: '#ad7633' },
+        { icon: 'message-circle', label: 'Mensajes', color: '#258565' },
       ],
       window: {
         label: 'Tu software · doscientos',
@@ -73,9 +26,9 @@ export const copy = {
           'Factura enviada automáticamente',
           'Cliente notificado al instante',
         ],
-        metricValue: 20,
-        metricSuffix: 'h',
-        metricLabel: 'menos de trabajo manual cada semana',
+        metricValue: 3,
+        metricSuffix: '',
+        metricLabel: 'tareas completadas con un clic',
       },
     },
   },

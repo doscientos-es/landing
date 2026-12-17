@@ -44,24 +44,13 @@ const KINDS = {
 // Which cells light up in the "grid" preview — purely decorative.
 const GRID_ACTIVE = new Set([1, 4, 7]);
 
-// Art-directed scatter positions (% within #hero-stage) for the chaos chips.
-// Kept clear-ish of the centre and inset from the stage edges — these cards
-// are bigger than the old icon pills — so nothing clips against the
-// overflow-hidden hero, and so the software window reads cleanly once it
-// forms there. Vertically compressed towards the middle (20%-78%) so the
-// cloud sits centred in the stage instead of stretching close to its top/
-// bottom edges. Cycles if more/fewer chaos items are ever added in copy.ts.
+// Follow the crest of the illustration, keeping the centre free for the merge.
 const POSITIONS = [
-  { left: "10%", top: "25%" },
-  { left: "23%", top: "67%" },
-  { left: "46%", top: "20%" },
-  { left: "74%", top: "25%" },
-  { left: "89%", top: "55%" },
-  { left: "14%", top: "45%" },
-  { left: "58%", top: "75%" },
-  { left: "82%", top: "77%" },
-  { left: "36%", top: "78%" },
-  { left: "90%", top: "34%" },
+  {left:"9%", top:"40%", tilt:-10},
+  {left:"29%", top:"59%", tilt:7},
+  {left:"50%", top:"36%", tilt:-4},
+  {left:"71%", top:"56%", tilt:9},
+  {left:"91%", top:"33%", tilt:-8},
 ];
 
 const chaos = hero.stage.chaos.map((item, i) => ({
@@ -85,11 +74,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     >
       {hero.subtitle}
     </p>
-    <p
-      class="hero-seo-line mt-3 max-w-xl mx-auto text-sm text-muted-foreground text-balance"
-    >
-      {hero.seoLine}
-    </p>
+
   </div>
 
   <div
@@ -98,7 +83,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
   >
     <div id="hero-scroll-reveal" class="flex flex-col items-center w-full">
       <div
-        class="flex flex-col sm:flex-row gap-1 sm:gap-4 justify-center items-center w-full max-w-xs sm:max-w-none"
+        class="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center items-center w-full max-w-xs sm:max-w-none"
       >
         <HeroActions
           diagnosticHref="/diagnostico?ref=home-hero"
@@ -106,7 +91,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
           home
         />
       </div>
-      <p class="hero-cta-note">{hero.ctaNote}</p>
+      
 
       <script is:inline>
         ["hero-cta-primary", "hero-cta-secondary"].forEach((id) => {
@@ -134,6 +119,25 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     class="relative z-10 w-full max-w-5xl mx-auto flex items-center justify-center min-h-[230px] md:min-h-[300px]"
     aria-hidden="true"
   >
+    <svg class="tide" viewBox="0 0 1440 410" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="tide-ink">
+          <stop stop-color="#457960" />
+          <stop offset=".45" stop-color="#86a147"/>
+          <stop offset="1" stop-color="#317269"/>
+        </linearGradient>
+      </defs>
+      {[0,1].map(layer=>(
+        <g class="tide-layer" stroke="url(#tide-ink)" stroke-width=".85" opacity={layer ? .48 : .32}>
+          {Array.from({length:58},(_,i)=>{
+            const d = layer
+              ? `M0 ${88+i*5} C310 ${-58+i*9} 410 ${415-i*2} 765 ${240+i*2} S1150 ${-60+i*10} 1440 ${125+i*4}`
+              : `M0 ${195+i*4} C300 ${455-i*5} 535 ${-40+i*7} 840 ${188+i*3} S1210 ${370-i*4} 1440 ${35+i*6}`;
+            return <path d={d}/>;
+          })}
+        </g>
+      ))}
+    </svg>
     <div id="hero-lines" class="absolute inset-0"></div>
 
     <div id="hero-chaos" class="absolute inset-0">
@@ -141,10 +145,10 @@ const chaos = hero.stage.chaos.map((item, i) => ({
         chaos.map(({ Icon, label, pos, color, kind }) => (
           <div
             class="hero-chaos-item"
-            style={`left:${pos.left};top:${pos.top};--chip-color:${color}`}
+            style={`left:${pos.left};top:${pos.top};--chip-color:${color};--tilt:${pos.tilt}deg`}
           >
             <div class="hero-chaos-inner">
-              <div class="hero-chaos-preview">
+              <div class="hero-chaos-preview"><Icon class="paper-icon" />
                 {kind === "mail" && (
                   <div class="hero-chaos-mail">
                     <span class="hero-chaos-mail-row">
@@ -269,27 +273,24 @@ const chaos = hero.stage.chaos.map((item, i) => ({
 </section>
 
 <style>
+  #hero {
+    min-height: 100svh;
+    padding:clamp(7.5rem,16svh,12rem) 1.25rem 0;
+    gap:clamp(1.25rem,3.5vh,2rem);
+  }
+  .hero-intro {max-width:62rem}
   .hero-title {
-    max-width: 36rem;
-    margin: 0 auto;
-    font-size: clamp(2.2rem, 3.4vw, 3.2rem);
-    font-weight: 750;
-    line-height: 1.04;
-    letter-spacing: -0.045em;
-    color: var(--foreground);
+    margin:auto;
+    font-size:clamp(3.4rem,min(6.2vw,9.5vh),6.2rem);
+    font-weight:480;
+    line-height:1.02;
+    letter-spacing:-.067em;
+    max-width:12em;
   }
-
-  .hero-cta-note {
-    margin-top: 0.85rem;
-    color: var(--muted-foreground);
-    font-size: 0.78rem;
-  }
-
-  .hero-seo-line {
-    animation: hero-content-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: 0.2s;
-  }
-
+  .hero-subtitle {max-width:36rem;line-height:1.5;margin-top:1.4rem;letter-spacing:-.018em}
+  #hero-stage {flex:1;min-height:290px}
+  .tide {position:absolute;width:110vw;height:108%;bottom:-4%;mask-image:linear-gradient(black 55%,transparent 98%)}
+  .tide-layer {transform-box:fill-box;transform-origin:center}
   .hero-title,
   .hero-subtitle,
   #hero-content {
@@ -335,11 +336,11 @@ const chaos = hero.stage.chaos.map((item, i) => ({
   }
 
   .hero-chaos-inner {
-    opacity: 0;
+    opacity: 1;
     display: flex;
     flex-direction: column;
     gap: 0;
-    width: 140px;
+    width:clamp(116px,11vw,148px); rotate:var(--tilt);
   }
 
   /*
@@ -352,38 +353,17 @@ const chaos = hero.stage.chaos.map((item, i) => ({
   .hero-chaos-preview {
     position: relative;
     width: 100%;
-    aspect-ratio: 1 / 1;
-    border-radius: var(--radius-lg, 0.85rem);
+    aspect-ratio: .94;
+    border-radius: 15px;
     overflow: hidden;
-    background: color-mix(in srgb, var(--chip-color) 10%, var(--background));
-    border: 1px solid color-mix(in srgb, var(--chip-color) 18%, var(--muted));
-    box-shadow:
-      0 12px 28px rgb(12 17 11 / 0.1),
-      inset 0 1px rgb(255 255 255 / 0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.5rem;
+    background:white;
+    border:1px solid #16291316;
+    box-shadow:0 2px 4px #172b1710, 0 16px 38px #2432221f,inset 0 -12px 24px #172b1705;
+    display:flex;align-items:center;justify-content:center;
+    padding:1.55rem .85rem 1.85rem;
   }
-
-  .hero-chaos-preview::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: 0.22;
-    pointer-events: none;
-    background-image:
-      linear-gradient(
-        color-mix(in srgb, var(--chip-color) 35%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--chip-color) 35%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 18px 18px;
-    mask-image: linear-gradient(to bottom right, black, transparent 70%);
+  .hero-chaos-preview :global(.paper-icon) {
+    position:absolute;top:10px;left:12px;width:19px;height:19px;color:var(--chip-color)
   }
 
   /* "lines" preview: generic document — a few text bars plus a large, faint
@@ -532,12 +512,12 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    height: 62%;
+    height: 29%;
     z-index: 2;
     pointer-events: none;
     background: linear-gradient(
       to top,
-      color-mix(in srgb, var(--background) 88%, var(--chip-color) 12%) 30%,
+      white 65%,
       transparent 100%
     );
   }
@@ -548,7 +528,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     left: 0.5rem;
     right: 0.5rem;
     bottom: 0.45rem;
-    font-size: 0.68rem;
+    font-size: .82rem;
     font-weight: 600;
     color: var(--foreground);
     overflow: hidden;
@@ -561,7 +541,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     pointer-events: none;
   }
 
-  .hero-chaos-line {
+  #hero-lines :global(.hero-chaos-line) {
     position: absolute;
     height: 3px;
     border-radius: 9999px;
@@ -755,82 +735,26 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     color: var(--muted-foreground);
   }
 
-  /* Short desktop windows (for example 1024 × 512) have ample horizontal
-   * space but cannot fit the full editorial stack plus the product scene.
-   * Prioritize the value proposition, CTA, and a complete software window. */
-  @media (min-width: 768px) and (max-height: 680px) {
-    #hero {
-      padding-top: 7rem;
-      padding-bottom: 1rem;
-      gap: 0.75rem;
-    }
-
-    .hero-cta-note {
-      display: none;
-    }
-
-    .hero-title {
-      font-size: clamp(2.15rem, 4vw, 3.2rem);
-      line-height: 1.04;
-    }
-
-    .hero-subtitle {
-      margin-top: 0.6rem;
-      max-width: 34rem;
-      font-size: 0.95rem;
-    }
-
-    #hero-stage {
-      min-height: 252px;
-    }
-
-    .hero-chaos-inner {
-      width: 112px;
-    }
-
-    #hero-window {
-      width: min(360px, 90%);
-    }
+  .hero-window-row {background:#f6f7f5;box-shadow:none}
+  #hero-window {background:white;border-radius:18px;box-shadow:0 18px 54px #18372420}
+  @media(min-width:768px) and (max-height:730px){
+    #hero {padding-top:5.75rem;gap:.9rem}
+    .hero-title {font-size:clamp(2.5rem,7.5vh,3.5rem)}
+    .hero-subtitle{margin-top:.75rem;font-size:1rem}
+    #hero-stage {min-height:268px}
   }
-
-  /*
-   * Mobile never pins/scrubs the stage, and prefers-reduced-motion skips
-   * hero-stage.ts entirely (see animations.ts) — in both cases the GSAP
-   * timeline that would normally converge the chaos into the window and
-   * then swap it for the payoff headline never runs. Force the finished
-   * state here: chaos hidden, window hidden, payoff headline shown — it's
-   * the single most important line, so it's what mobile visitors see
-   * immediately rather than a static software mockup.
-   */
-  @media (max-width: 767px), (prefers-reduced-motion: reduce) {
-    /* On touch screens the Hero is a normal document section: no pinned
-       storyboard and no empty stage reserved for desktop artwork. This lets
-       the next proof block arrive as soon as the user continues scrolling. */
-    #hero {
-      min-height: auto;
-      min-height: 0;
-      padding-top: 5rem;
-      padding-bottom: 1.5rem;
-      gap: 1.25rem;
-    }
-
-    #hero-stage {
-      min-height: 0;
-      height: 0;
-      margin-top: -0.5rem;
-    }
-
-    #hero-chaos,
-    #hero-lines,
-    #hero-window {
-      display: none;
-    }
-
-    /*
-     * The CTA remains visible on mobile and reduced-motion paths too.
-     */
-    #hero-scroll-reveal {
-      opacity: 1;
-    }
+  @media(max-width:767px){
+    #hero{min-height:0;padding:7rem 1.15rem 0;gap:1.5rem}
+    .hero-title{font-size:clamp(2.55rem,10vw,3.7rem);line-height:1.05}
+    .hero-subtitle{margin-top:1rem}
+    .tide{width:170vw}
+    #hero-window {width:min(380px,100%)}
+    .hero-window-body {padding:.8rem}
+    .hero-window-row {font-size:.75rem;padding:.55rem}
+  }
+  @media(max-width:767px),(prefers-reduced-motion:reduce),(max-height:560px){
+    #hero-chaos,#hero-lines,#hero-cursor {display:none}
+    #hero-window,.hero-window-row,.hero-window-row-check,.hero-window-metric {opacity:1;transform:none}
+    #hero-stage {min-height:310px}
   }
 </style>

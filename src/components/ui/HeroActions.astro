@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Calendar } from "@lucide/astro";
+import { ArrowUpRight } from "@lucide/astro";
 
 interface Props {
   diagnosticHref: string;
@@ -21,9 +21,9 @@ const {
 <a
   href={diagnosticHref}
   id={home ? "hero-cta-primary" : undefined}
-  class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
+  class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary sm:w-auto"
 >
-  <Calendar class="size-4 shrink-0" aria-hidden="true" />
+
   Pedir diagnóstico gratis
 </a>
 <a
@@ -32,7 +32,7 @@ const {
   data-cal-booking={bookingPlacement ? true : undefined}
   data-cal-booking-placement={bookingPlacement}
   data-cal-booking-ref={bookingRef}
-  class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
+  class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-muted px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted/50"
   target="_blank"
   rel="noopener noreferrer"
 >

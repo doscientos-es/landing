@@ -3,19 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/**
- * Hero storyboard: a single pinned, scroll-scrubbed timeline that turns a
- * scattered cloud of "chaos" tool chips into one finished software window.
- * The promise and CTA remain visible; the scroll earns the click by showing
- * the operational change instead of hiding the message until the end.
- * Replaces the old orbital-ring hero — the subtitle/CTA stay static below
- * the stage for the whole scroll, only the stage and caption above are
- * choreographed.
- *
- * Mobile: never runs (chaos + window are CSS-hidden, the payoff headline is
- * shown statically instead, first caption is shown). Reduced motion:
- * skipped entirely, see revealHeroStatic() in animations.ts.
- */
+/** One reversible sequence, from scattered files to a completed order. */
 
 let tl: gsap.core.Timeline | undefined
 
@@ -122,7 +110,7 @@ export const setupHeroStage = () => {
   // scrolls, rather than the old approach of growing the whole card to a
   // large peak scale (which looked bad and started overlapping neighbours
   // once the previews got bigger than the old icon pills).
-  gsap.set(chaosBars, { scaleX: 0, transformOrigin: '0% 50%' })
+  gsap.set(chaosBars, { scaleX: 0.55, transformOrigin: '0% 50%' })
   gsap.set(chaosActiveCells, { autoAlpha: 0, scale: 0.6 })
   gsap.set(chaosChatPhotos, { autoAlpha: 0, scale: 0.7 })
   gsap.set(chaosChatMeta, { autoAlpha: 0, y: 4 })
@@ -140,60 +128,8 @@ export const setupHeroStage = () => {
   const heroOffset = Math.round(hero.getBoundingClientRect().top + window.scrollY)
   const startOffset = heroOffset > 0 ? `${heroOffset}px` : 'top'
 
-  // The chaos cloud must already be on screen the instant the page loads —
-  // it's the very first thing a visitor sees, before they've scrolled at
-  // all. A scrubbed tween can't provide that: at scroll position 0 the
-  // timeline renders its progress-0 ("from") state, which would be
-  // invisible until the user starts scrolling, reading as a blank hero.
-  // So the appearance itself is a plain, non-scrubbed entrance that plays
-  // once on load (to a small "rest" scale), and the scrubbed timeline below
-  // grows/converges/absorbs the chips as the user actually scrolls.
-  //
-  // This has to be deferred a frame: the caller (initDesktopAnimations)
-  // calls ScrollTrigger.refresh() synchronously right after this function
-  // returns, and refreshing a pinned/scrubbed ScrollTrigger forces its
-  // timeline to render at the current scroll progress (0 here) — which
-  // re-applies phase 1's `fromTo` start value (autoAlpha:1) to every chip
-  // in one shot, instantly, regardless of immediateRender:false (that flag
-  // only skips the render at THIS tween's own creation time, not a later
-  // explicit refresh/render of the timeline). Left alone, that refresh
-  // stomps the staggered entrance a moment after it starts, so all chips
-  // end up visible almost immediately instead of appearing one by one.
-  // Creating the entrance tween on the next animation frame guarantees it
-  // runs after that synchronous refresh instead of before it, so its own
-  // immediateRender snaps every chip back to invisible right before the
-  // first real paint, and the stagger plays out untouched from there.
-  requestAnimationFrame(() => {
-    gsap.set(chaosInners, { autoAlpha: 1, scale: REST_SCALE, y: 0 })
-    gsap.from(chaosInners, {
-      autoAlpha: 0,
-      scale: 0.5,
-      y: 10,
-      // "Poco a poco": each chip pops in ~0.16s after the previous one, in
-      // randomized order, so the cloud visibly builds note-by-note instead
-      // of materializing as a single block.
-      stagger: { each: 0.16, from: 'random' },
-      ease: 'power2.out',
-      duration: 0.6,
-      delay: 0.15,
-      // The scrubbed timeline also tweens autoAlpha/scale on these same
-      // elements (phase 1 growth, phase 2 convergence). GSAP's default
-      // overwrite:"auto" would kill whichever tween last touched those
-      // properties the moment this one starts; overwrite:false keeps this
-      // entrance safe from that.
-      overwrite: false,
-    })
-
-    // The first caption's entrance is handled by a pure-CSS keyframe
-    // animation (see .hero-caption:first-child in Hero.astro), not GSAP —
-    // it needs to appear immediately on paint regardless of when this
-    // dynamically-imported chunk finishes loading. Animating it here too
-    // (via gsap.from + immediateRender) would snap it back to hidden the
-    // instant this code runs, undoing the CSS entrance that may already be
-    // mid-flight or finished, and reading as a jarring "pop, vanish,
-    // replay" whenever the import lagged behind first paint.
-  })
-
+  // Paint complete paper silhouettes immediately, even before the first scroll.
+  gsap.set(chaosInners, { autoAlpha: 1, scale: REST_SCALE })
   tl = gsap.timeline({
     scrollTrigger: {
       trigger: hero,
@@ -201,61 +137,34 @@ export const setupHeroStage = () => {
       pin: true,
       // The closing automation sequence earns a little extra scroll space so
       // the user can read the causal chain instead of seeing it flash by.
-      end: '+=125%',
+      end: '+=108%',
       // Lower smoothing than the default scrub:1 so the very first wheel
       // tick visibly moves the timeline right away instead of spending its
       // first fraction of a second catching up (which read as a dead
       // scroll).
-      scrub: 0.35,
+      scrub: 0.22,
     },
   })
 
-  // Phase 1 (0 → P1_END): "el problema se reconoce" — each
-  // chip's card is already visible (poco a poco entrance above) but starts
-  // as an empty shell; as the visitor scrolls, its content fills in — draft
-  // text/spreadsheet cells/chat photo — so the chaos reads as "stuff is
-  // actively happening in a dozen scattered places" instead of the old
-  // effect of the whole card growing to a large peak scale (which looked odd
-  // and started overlapping neighbours once the previews got bigger than
-  // the old icon pills).
-  //
-  // autoAlpha is held at 1 throughout even though the entrance tween already
-  // sets it — this is a scrubbed timeline, and the convergence tween further
-  // down is a one-directional autoAlpha:0 tween. Without an explicit tween
-  // holding autoAlpha:1 across this whole phase, scrubbing back past the
-  // convergence tween's start point would leave opacity/visibility stuck at
-  // their converged (0/hidden) values forever, since nothing else in
-  // [0, P1_END] would ever re-assert autoAlpha:1.
-  tl.fromTo(
-    chaosInners,
-    { scale: REST_SCALE, autoAlpha: 1 },
+  // Move the two contour layers in opposite directions as the files merge.
+  tl.to(
+    stage.querySelectorAll('.tide-layer'),
     {
-      scale: REST_SCALE,
-      autoAlpha: 1,
-      duration: P1_END,
-      overwrite: false,
-      // This tween starts at time 0, exactly where the scrubbed timeline's
-      // playhead sits when it's first created. By default GSAP immediately
-      // renders a fromTo's "from" values the instant it's added at the
-      // current playhead position — which would force autoAlpha:1 on every
-      // chip right away, stomping the staggered entrance fade-in above
-      // before it gets to play "poco a poco". immediateRender:false skips
-      // that one-off creation-time snap; normal scrubbed rendering (e.g.
-      // scrolling back to the very top) still re-applies autoAlpha:1 here
-      // exactly as before.
-      immediateRender: false,
+      xPercent: (i) => (i ? 4 : -4),
+      scaleY: 0.72,
+      duration: P3_END,
+      ease: 'sine.inOut',
     },
     0,
   )
-
   const fillDuration = P1_END * 0.85
   if (chaosBars.length > 0) {
     tl.fromTo(
       chaosBars,
-      { scaleX: 0 },
+      { scaleX: 0.55 },
       {
         scaleX: 1,
-        stagger: { each: 0.02, from: 'random' },
+        stagger: { each: 0.02, from: 'center' },
         ease: 'power2.out',
         duration: fillDuration,
         overwrite: false,
@@ -270,7 +179,7 @@ export const setupHeroStage = () => {
       {
         autoAlpha: 1,
         scale: 1,
-        stagger: { each: 0.03, from: 'random' },
+        stagger: { each: 0.03, from: 'center' },
         ease: 'back.out(2)',
         duration: fillDuration,
         overwrite: false,
@@ -285,7 +194,7 @@ export const setupHeroStage = () => {
       {
         autoAlpha: 1,
         scale: 1,
-        stagger: { each: 0.05, from: 'random' },
+        stagger: { each: 0.05, from: 'center' },
         ease: 'back.out(2)',
         duration: fillDuration,
         overwrite: false,
@@ -297,7 +206,7 @@ export const setupHeroStage = () => {
       {
         autoAlpha: 1,
         y: 0,
-        stagger: { each: 0.05, from: 'random' },
+        stagger: { each: 0.05, from: 'center' },
         ease: 'power2.out',
         duration: fillDuration * 0.6,
         overwrite: false,
@@ -311,7 +220,7 @@ export const setupHeroStage = () => {
       { autoAlpha: 0 },
       {
         autoAlpha: 0.22,
-        stagger: { each: 0.03, from: 'random' },
+        stagger: { each: 0.03, from: 'center' },
         ease: 'power1.out',
         duration: fillDuration,
         overwrite: false,
@@ -342,7 +251,7 @@ export const setupHeroStage = () => {
       {
         scaleX: 1,
         autoAlpha: 0.9,
-        stagger: { each: 0.02, from: 'random' },
+        stagger: { each: 0.02, from: 'center' },
         ease: 'power2.out',
         duration: fusionSpan * 0.35,
         overwrite: false,
@@ -353,7 +262,7 @@ export const setupHeroStage = () => {
       { autoAlpha: 0.9 },
       {
         autoAlpha: 0,
-        stagger: { each: 0.02, from: 'random' },
+        stagger: { each: 0.02, from: 'center' },
         ease: 'power1.in',
         duration: fusionSpan * 0.2,
         overwrite: false,
@@ -362,18 +271,15 @@ export const setupHeroStage = () => {
     )
   }
 
-  // Chips: a chaotic, snappy collapse into the centre — `back.in` gives each
-  // chip a little wind-up (drifting slightly away/rotating) before it gets
-  // yanked to the exact centre point, and the random per-chip stagger +
-  // rotation keeps the whole cloud from moving in lockstep.
+  // Synchronise position and scale so each sheet folds into the same point.
   tl.fromTo(
     chaosWraps,
     { x: 0, y: 0, rotation: 0 },
     {
       x: (_i, target: HTMLElement) => Number(target.dataset.dx),
       y: (_i, target: HTMLElement) => Number(target.dataset.dy),
-      rotation: () => gsap.utils.random(-14, 14),
-      stagger: { each: 0.035, from: 'random' },
+      rotation: (i) => (i - 2) * 5,
+      stagger: { each: 0.02, from: 'edges' },
       ease: 'power2.inOut',
       duration: fusionSpan * 0.7,
       overwrite: false,
@@ -385,7 +291,7 @@ export const setupHeroStage = () => {
     { scale: REST_SCALE },
     {
       scale: CONVERGE_SCALE,
-      stagger: { each: 0.035, from: 'random' },
+      stagger: { each: 0.02, from: 'edges' },
       ease: 'power2.in',
       duration: fusionSpan * 0.7,
       overwrite: false,
@@ -402,7 +308,7 @@ export const setupHeroStage = () => {
     { autoAlpha: 1 },
     {
       autoAlpha: 0,
-      stagger: { each: 0.02, from: 'random' },
+      stagger: { each: 0.02, from: 'center' },
       ease: 'power1.in',
       duration: fusionSpan * 0.15,
       overwrite: false,

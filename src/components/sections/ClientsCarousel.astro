@@ -32,25 +32,17 @@ const LOGO_FRAME = { width: 96, height: 34 };
 
 <section class="clients-section w-full">
   <div class="max-w-5xl mx-auto px-6 py-8 md:py-10">
-    <p
-      class="text-center text-xs font-bold text-foreground mb-5"
-      data-reveal="top"
-      data-speed="fast"
-      data-easing="smooth"
-      data-distance="small"
-    >
-      Una selección de proyectos reales
-    </p>
+
 
     <ul
-      class="mx-auto flex max-w-[32rem] flex-wrap items-center justify-center gap-[0.9rem] [&_.client-logo-wrapper]:opacity-60 max-[639px]:gap-x-[0.55rem] max-[639px]:gap-y-[0.8rem]"
+      class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-[0.9rem] [&_.client-logo-wrapper]:opacity-60 max-[639px]:gap-x-[0.55rem] max-[639px]:gap-y-[0.8rem]"
       aria-label="Clientes de doscientos"
       data-reveal="scale"
       data-speed="normal"
       data-easing="smooth"
     >
       {
-        logos.map(({ id, name, logo }) => {
+        logos.slice(0,6).map(({ id, name, logo }) => {
           return (
             <li class="flex items-center justify-center">
               <ClientLogo

@@ -1,6 +1,5 @@
 ---
 import { serializeJsonLd } from "~/shared/lib/schema/jsonLd";
-import SectionHeader from "../ui/SectionHeader.astro";
 
 const faqs = [
   {
@@ -52,11 +51,7 @@ const faqs = [
 ---
 
 <section id="faq" class="landing-section">
-  <SectionHeader
-    title="Preguntas frecuentes"
-    description="Precio, plazos y cómo trabajamos contigo."
-    align="center"
-  />
+  <h2>Preguntas frecuentes</h2>
 
   <div class="max-w-2xl w-full mx-auto" data-stagger="80">
     {
@@ -68,8 +63,8 @@ const faqs = [
           data-easing="smooth"
           data-distance="small"
         >
-          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-md px-3 py-3 transition-colors hover:bg-accent-surface [&::-webkit-details-marker]:hidden">
-            <span class="text-base font-semibold text-foreground">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-md px-1 py-5 transition-colors hover:bg-accent-surface [&::-webkit-details-marker]:hidden">
+            <span class="text-lg tracking-tight font-medium text-foreground">
               {faq.question}
             </span>
             <svg
