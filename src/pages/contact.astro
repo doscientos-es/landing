@@ -26,33 +26,25 @@ const whatsappHref = buildTrackedWhatsappUrl({
 >
   <section class="px-5 mx-auto w-full">
     <div class="w-full">
-      <header class="studio-intro">
-        <h1>Cuéntanos qué quieres mejorar</h1>
-        <p>En una primera llamada gratuita repasamos cómo trabaja tu equipo y qué tareas os quitan más tiempo.</p>
-      </header>
-
-      <div class="mx-auto grid w-full max-w-5xl items-start gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <section
-          aria-labelledby="contact-form-title"
-          class="w-full rounded-2xl border border-muted bg-white p-4 sm:p-6"
-        >
-          <div class="mb-5 space-y-1">
-            <h2 id="contact-form-title" class="text-xl font-semibold">Solicita una llamada</h2>
-            <p class="text-sm text-muted-foreground">Deja tus datos. Te contactaremos para concretar la llamada.</p>
-          </div>
+      <div class="mx-auto max-w-5xl pt-24 md:pt-36 grid items-start gap-8 lg:gap-x-20 lg:grid-cols-2">
+        <header class="space-y-4">
+          <h1 class="text-[clamp(2.4rem,5vw,4.4rem)] font-medium tracking-[-.058em] leading-[1.04] text-balance">Hablemos de tu proyecto</h1>
+          <p class="text-muted-foreground text-pretty leading-relaxed md:text-lg">Te responderemos Pol o Gerard. La primera conversación es gratuita y sin compromiso.</p>
+        </header>
+        <section aria-label="Solicitud de contacto" class="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:rounded-2xl lg:border lg:border-muted lg:p-7 lg:bg-white">
           <ContactForm client:load />
         </section>
 
-        <section aria-labelledby="contact-options-title" class="w-full space-y-3">
+        <section aria-labelledby="contact-options-title" class="w-full space-y-3 lg:col-start-1">
           <h2 id="contact-options-title" class="px-1 text-base font-semibold">Otras formas de empezar</h2>
           <article
-            class="flex flex-col gap-2 rounded-xl border border-muted bg-background p-4"
+            class="flex flex-col gap-2 border-t border-muted py-4"
           >
             <div class="flex items-center gap-4">
               <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
                 <MessageSquare class="size-5" aria-hidden="true" />
               </span>
-              <h3 class="text-base font-bold text-foreground">
+              <h3 class="text-base font-medium text-foreground">
                 WhatsApp
               </h3>
             </div>
@@ -68,7 +60,7 @@ const whatsappHref = buildTrackedWhatsappUrl({
           </article>
 
           <article
-            class="flex flex-col gap-2 rounded-xl border border-muted bg-background p-4"
+            class="flex flex-col gap-2 border-t border-muted py-4"
           >
             <div class="flex items-center gap-4">
               <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
@@ -98,7 +90,7 @@ const whatsappHref = buildTrackedWhatsappUrl({
           </article>
 
           <article
-            class="flex flex-col gap-2 rounded-xl border border-muted bg-background p-4"
+            class="flex flex-col gap-2 border-t border-muted py-4"
           >
             <div class="flex items-center gap-4">
               <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">

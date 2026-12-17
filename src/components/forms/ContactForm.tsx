@@ -1,11 +1,13 @@
-import { ArrowRight, CircleAlert, Loader2, Lock } from 'lucide-react'
+import { useState } from 'react'
+import { Mail, Phone, ArrowRight, CircleAlert, Loader2, Lock } from 'lucide-react'
 
 import { CalEmbed } from './contact/CalEmbed'
 import { Field } from './contact/Field'
 import { useContactForm } from './contact/useContactForm'
 
 export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boolean }) {
-  const submitLabel = stayOnPage ? 'Continuar para elegir hora' : 'Enviar solicitud'
+  const [channel, setChannel] = useState<'phone'|'email'>('phone')
+  const submitLabel = stayOnPage ? 'Continuar para elegir hora' : channel === 'phone' ? 'Quiero que me llaméis' : 'Contactadme por email'
   const {
     status,
     errorMessage,
@@ -18,7 +20,7 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
     handleBlur,
     handleFieldFocus,
     handleSubmit,
-  } = useContactForm({ stayOnPage })
+  } = useContactForm({ stayOnPage, channel: stayOnPage ? 'both' : channel })
 
   if (status === 'success') {
     return (
@@ -34,7 +36,7 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
 
   return (
     <div className="relative w-full p-1">
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <form data-contact-form onSubmit={handleSubmit} noValidate className="space-y-4">
         {/* Honeypot anti-spam — off-screen, no display:none para que los bots lo rellenen */}
         <input
           type="text"
@@ -46,9 +48,25 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
         />
 
         <div className="grid gap-4">
+          {!stayOnPage && (
+            <fieldset>
+              <legend className="mb-2 text-sm font-medium">¿Cómo prefieres que te respondamos?</legend>
+              <div className="grid grid-cols-2 rounded-full bg-muted/60 p-1">
+                {(['phone','email'] as const).map(method=>{
+                  const Icon = method === 'phone' ? Phone : Mail
+                  return <label key={method} className="relative cursor-pointer">
+                    <input type="radio" name="channel" className="peer sr-only" value={method} checked={channel===method} onChange={()=>setChannel(method)}/>
+                    <span className="flex min-h-11 items-center justify-center gap-2 rounded-full text-sm font-medium text-muted-foreground peer-checked:bg-white peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-primary">
+                      <Icon className="size-4" aria-hidden="true"/>{method==='phone'?'Llamada':'Email'}
+                    </span>
+                  </label>
+                })}
+              </div>
+            </fieldset>
+          )}
           <Field
             id="name"
-            label="Nombre completo"
+            label={stayOnPage?'Nombre completo':'Tu nombre'}
             value={formData.name}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -60,7 +78,7 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
             touched={touched.name}
           />
 
-          <Field
+          {(stayOnPage || channel==='email') && <Field
             id="email"
             type="email"
             label="Email"
@@ -71,11 +89,11 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
             placeholder="nombre@empresa.es…"
             autoComplete="email"
             inputMode="email"
-            enterKeyHint="next"
+            enterKeyHint={stayOnPage?"next":"send"}
             error={fieldErrors.email}
             touched={touched.email}
-          />
-          <Field
+          />}
+          {(stayOnPage || channel==='phone') && <Field
             id="phone"
             type="tel"
             label="Teléfono"
@@ -86,12 +104,29 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
             placeholder="600 000 000…"
             autoComplete="tel"
             inputMode="tel"
-            enterKeyHint="next"
+            enterKeyHint={stayOnPage?"next":"send"}
             error={fieldErrors.phone}
             touched={touched.phone}
-          />
+          />}
 
-          <Field
+{stayOnPage ? (          <Field
+            id="company"
+            label="Empresa o sector"
+            value={formData.company}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            onFocus={handleFieldFocus}
+            placeholder="Ej. Logística…"
+            autoComplete="organization"
+            enterKeyHint="send"
+            optional
+          />) : (
+            <details className="group">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                <span aria-hidden="true" className="text-xl group-open:rotate-45">+</span> Añadir detalles <span className="text-muted-foreground font-normal">(opcional)</span>
+              </summary>
+              <div className="space-y-4 pb-2">
+                          <Field
             id="company"
             label="Empresa o sector"
             value={formData.company}
@@ -103,13 +138,16 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
             enterKeyHint="send"
             optional
           />
+                <Field id="message" label="¿Qué necesitas resolver?" value={formData.message} onChange={handleChange} onFocus={handleFieldFocus} onBlur={handleBlur} placeholder="Ej. Coordinar las rutas de reparto…" autoComplete="off" optional/>
+              </div>
+            </details>)}
         </div>
         <div className="flex pt-2">
           <button
             type="submit"
             disabled={status === 'loading'}
             aria-busy={status === 'loading'}
-            className="bg-primary text-primary-foreground focus-visible:outline-primary flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-4 py-2 text-center font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50"
+            className="bg-foreground text-background focus-visible:outline-primary flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-4 py-2 text-center font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50"
           >
             {status === 'loading' ? (
               <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />
@@ -132,7 +170,7 @@ export default function ContactForm({ stayOnPage = false }: { stayOnPage?: boole
 
         <p className="text-muted-foreground flex items-center justify-center gap-1.5 pt-1 text-xs">
           <Lock className="size-3" aria-hidden="true" />
-          Usaremos tus datos para gestionar esta consulta.
+          <span>Solo para esta consulta. <a className="underline underline-offset-2" href="/privacy">Privacidad</a></span>
         </p>
       </form>
     </div>

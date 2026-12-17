@@ -133,6 +133,16 @@ h6 {
   @apply font-heading tracking-tighter;
 }
 
+@media(max-width:767px){
+  html {scroll-padding-top:5rem;scroll-padding-bottom:calc(1.25rem + env(safe-area-inset-bottom))}
+  html:has(#cookie-banner:not(.hidden)){scroll-padding-bottom:14rem}
+  body:has(#cookie-banner:not(.hidden)){padding-bottom:12rem}
+  #cookie-banner{bottom:max(.75rem,env(safe-area-inset-bottom))}
+  #main-content :is(a,button,summary){touch-action:manipulation}
+  #main-content :is(a,button):active{opacity:.78}
+  #main-content :is(input,textarea,select){font-size:1rem}
+}
+
 button {
   @apply cursor-pointer;
   touch-action: manipulation;

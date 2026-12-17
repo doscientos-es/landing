@@ -44,6 +44,7 @@ const isActive = (href: string) =>
     }
   </nav>
 
+  <a href="/contact?ref=mobile-header" class="lg:hidden ml-auto inline-flex min-h-11 items-center gap-1 rounded-full bg-foreground px-4 text-sm font-medium text-background">Hablemos</a>
   <button
     id="mobile-menu-button"
     type="button"
@@ -157,6 +158,12 @@ const isActive = (href: string) =>
     border-bottom:1px solid rgb(20 30 20 / 7%);
     backdrop-filter: blur(14px);
   }
+  @media(max-width:63.99rem){
+    .site-nav {height:calc(4rem + env(safe-area-inset-top,0px));padding-inline:1rem .5rem}
+    .site-nav #nav-home-link{letter-spacing:-.04em}
+    .mobile-menu nav a {border-bottom:1px solid var(--muted);border-radius:0;font-size:1.55rem;letter-spacing:-.04em;padding:1rem 0}
+  }
+  @media(max-width:359px){#nav-home-link span{font-size:1rem}.site-nav{gap:.25rem}}
   .site-nav nav a {letter-spacing:-.02em;color:var(--foreground)}
   .site-nav nav a:hover {background:#f4f5f2}
   .mobile-menu {

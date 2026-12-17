@@ -48,6 +48,7 @@ export const EMPTY_FORM = {
   email: '',
   phone: '',
   company: '',
+  message: '',
 }
 
 export type ContactValues = typeof EMPTY_FORM
