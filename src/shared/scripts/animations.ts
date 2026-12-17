@@ -27,19 +27,19 @@ const revealHeroStatic = () => {
 const desktop = window.matchMedia(
   '(min-width: 768px) and (min-height: 561px) and (prefers-reduced-motion: no-preference)',
 )
-let stop: (() => void) | undefined
+let disposeAnimations: (() => void) | undefined
 let generation = 0
 
 const initAnimations = async () => {
   const request = ++generation
-  stop?.()
+  disposeAnimations?.()
   if (!desktop.matches) {
     revealHeroStatic()
     return
   }
   const animations = await import('./gsap-animations')
   if (request !== generation) return
-  stop = animations.stopDesktopAnimations
+  disposeAnimations = animations.stopDesktopAnimations
   animations.initDesktopAnimations()
 }
 

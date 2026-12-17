@@ -105,14 +105,14 @@ export const setupHeroStage = () => {
     }
   }
 
-  // Each chip's preview starts as an empty shell — its content (draft text,
+  // Each preview starts partially filled — its content (draft text,
   // spreadsheet cells, chat photo) is filled in during phase 1 as the user
   // scrolls, rather than the old approach of growing the whole card to a
   // large peak scale (which looked bad and started overlapping neighbours
   // once the previews got bigger than the old icon pills).
   gsap.set(chaosBars, { scaleX: 0.55, transformOrigin: '0% 50%' })
-  gsap.set(chaosActiveCells, { autoAlpha: 0, scale: 0.6 })
-  gsap.set(chaosChatPhotos, { autoAlpha: 0, scale: 0.7 })
+  gsap.set(chaosActiveCells, { autoAlpha: 0.45, scale: 0.9 })
+  gsap.set(chaosChatPhotos, { autoAlpha: 0.5, scale: 0.88 })
   gsap.set(chaosChatMeta, { autoAlpha: 0, y: 4 })
   gsap.set(chaosWatermarks, { autoAlpha: 0 })
 
@@ -175,7 +175,7 @@ export const setupHeroStage = () => {
   if (chaosActiveCells.length > 0) {
     tl.fromTo(
       chaosActiveCells,
-      { autoAlpha: 0, scale: 0.6 },
+      { autoAlpha: 0.45, scale: 0.9 },
       {
         autoAlpha: 1,
         scale: 1,
@@ -190,7 +190,7 @@ export const setupHeroStage = () => {
   if (chaosChatPhotos.length > 0) {
     tl.fromTo(
       chaosChatPhotos,
-      { autoAlpha: 0, scale: 0.7 },
+      { autoAlpha: 0.5, scale: 0.88 },
       {
         autoAlpha: 1,
         scale: 1,

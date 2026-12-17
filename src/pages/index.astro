@@ -8,8 +8,10 @@ import ClientsCarousel from "~/components/sections/ClientsCarousel.astro";
 import FAQ from "~/components/sections/FAQ.astro";
 import { getProjects } from "~/shared/lib/collections";
 import { testimonials } from "~/data/testimonials";
+import npmDownloads from "~/data/npm-downloads.json";
 import team from "~/assets/media/branding/team/team1.webp";
 
+const downloads = new Intl.NumberFormat("es-ES").format(npmDownloads.totals.downloads);
 const projects = await getProjects();
 const selection = ["kache-envios", "lex-crm"].flatMap(id => projects.filter(p=>p.id === id));
 const services = [
@@ -52,7 +54,7 @@ const description =
       ))}</div>
     </section>
     <figure class="quote">
-      <blockquote>«{review.quote}»</blockquote>
+      <blockquote>«{review.highlight}»</blockquote>
       <figcaption>{review.author} · {review.attribution}</figcaption>
       <a class="more" href="/opiniones">Más opiniones <ArrowUpRight aria-hidden="true"/></a>
     </figure>
@@ -63,6 +65,26 @@ const description =
         <p>Somos Pol y Gerard. Antes de escribir código, nos sentamos contigo y seguimos un encargo real de principio a fin. Así vemos qué se repite y dónde se pierde tiempo.</p>
         <p>Trabajamos con empresas del Maresme y Barcelona. Acordamos el alcance y el precio antes de empezar, desde 5.000 €. Cada semana te enseñamos los avances.</p>
         <a class="more" href="/sobre-nosotros">Conoce el estudio <ArrowUpRight aria-hidden="true"/></a>
+      </div>
+    </section>
+    <section class="spread split" id="open-source">
+      <div>
+        <h2>Herramientas del estudio</h2>
+        <p>No empezamos de cero donde no aporta valor. Usamos en los proyectos las mismas herramientas que desarrollamos y mantenemos.</p>
+      </div>
+      <div>
+        <a class="service" href="/projects/menos-lios">
+          <h3>Menos Líos <ArrowUpRight aria-hidden="true"/></h3>
+          <p>Del presupuesto al cobro en una sola aplicación para empresas de servicios.</p>
+        </a>
+        <a class="service" href="/open-source#deca">
+          <h3>DeCA <ArrowUpRight aria-hidden="true"/></h3>
+          <p>El documento de control del transporte, en formato digital.</p>
+        </a>
+        <a class="service" href="/open-source">
+          <h3>Código abierto <ArrowUpRight aria-hidden="true"/></h3>
+          <p>{downloads} descargas acumuladas de nuestras herramientas abiertas.</p>
+        </a>
       </div>
     </section>
     <FAQ />
@@ -87,7 +109,7 @@ const description =
   .service:first-child{padding-top:.4rem}
   .service p{max-width:29rem}
   .quote{padding:clamp(4rem,8vw,8rem) 6%;background:#eef3eb;text-align:center;color:var(--primary)}
-  blockquote{margin:auto;max-width:42em;font-size:clamp(1.45rem,2.4vw,2.15rem);line-height:1.32;letter-spacing:-.04em;text-wrap:balance}
+  blockquote{margin:auto;max-width:20em;font-size:clamp(2rem,4vw,3.8rem);line-height:1.32;letter-spacing:-.04em;text-wrap:balance}
   figcaption,#method p,#method .more{margin-top:1.45rem}
   #method p{max-width:31rem;font-size:1.08rem}
   @media(max-width:767px){.split,.home :global(#faq){grid-template-columns:1fr;gap:2rem}}

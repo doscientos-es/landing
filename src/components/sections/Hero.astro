@@ -47,9 +47,9 @@ const GRID_ACTIVE = new Set([1, 4, 7]);
 // Follow the crest of the illustration, keeping the centre free for the merge.
 const POSITIONS = [
   {left:"9%", top:"40%", tilt:-10},
-  {left:"29%", top:"59%", tilt:7},
+  {left:"29%", top:"52%", tilt:7},
   {left:"50%", top:"36%", tilt:-4},
-  {left:"71%", top:"56%", tilt:9},
+  {left:"71%", top:"51%", tilt:9},
   {left:"91%", top:"33%", tilt:-8},
 ];
 
@@ -284,7 +284,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     font-weight:480;
     line-height:1.02;
     letter-spacing:-.067em;
-    max-width:12em;
+    max-width:10.4em;
   }
   .hero-subtitle {max-width:36rem;line-height:1.5;margin-top:1.4rem;letter-spacing:-.018em}
   #hero-stage {flex:1;min-height:290px}
@@ -326,9 +326,6 @@ const chaos = hero.stage.chaos.map((item, i) => ({
       animation: none;
     }
   }
-</style>
-
-<style>
   .hero-chaos-item {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -359,7 +356,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     border:1px solid #16291316;
     box-shadow:0 2px 4px #172b1710, 0 16px 38px #2432221f,inset 0 -12px 24px #172b1705;
     display:flex;align-items:center;justify-content:center;
-    padding:1.55rem .85rem 1.85rem;
+    padding:2.2rem .85rem 1.85rem;
   }
   .hero-chaos-preview :global(.paper-icon) {
     position:absolute;top:10px;left:12px;width:19px;height:19px;color:var(--chip-color)
@@ -434,7 +431,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     width: 2px;
     height: 10px;
     background: var(--chip-color);
-    animation: hero-chaos-caret 1s step-end infinite;
+    animation: hero-chaos-caret 1s step-end 4;
   }
 
   @keyframes hero-chaos-caret {
@@ -542,7 +539,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
 
   #hero-lines :global(.hero-chaos-line) {
     position: absolute;
-    height: 3px;
+    height: 1px;
     border-radius: 9999px;
     background: linear-gradient(
       to right,
@@ -744,7 +741,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
   }
   @media(max-width:767px){
     #hero{min-height:0;padding:7rem 1.15rem 0;gap:1.5rem}
-    .hero-title{font-size:clamp(2.55rem,10vw,3.7rem);line-height:1.05}
+    .hero-title{max-width:12em;font-size:clamp(2.15rem,10vw,3.7rem);line-height:1.05}
     .hero-subtitle{margin-top:1rem}
     .tide{width:170vw}
     #hero-window {width:min(380px,100%)}
