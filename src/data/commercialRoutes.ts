@@ -1,4 +1,4 @@
-﻿import { specificLandings } from './specificLandings'
+import { specificLandings } from './specificLandings'
 
 export type BlogCtaVariant =
   | 'contact'

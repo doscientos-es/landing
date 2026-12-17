@@ -18,6 +18,7 @@ import {
   Store,
   Utensils,
 } from "@lucide/astro";
+import AppLogo from "~/components/ui/AppLogo.astro";
 import { Image } from "astro:assets";
 import imgArnau from "~/assets/media/landing/examples-landings/arnaumartinez.avif";
 import imgCyber from "~/assets/media/landing/examples-landings/cyberimpulsa.avif";
@@ -82,13 +83,13 @@ const included = [
     title: "WhatsApp directo",
     description:
       "Tus clientes pueden iniciar una conversación contigo en un solo toque.",
-    icon: Headphones,
+    app: "whatsapp" as const,
   },
   {
     title: "Google Maps",
     description:
       "Ubicación, indicaciones y acceso rápido para llegar a tu negocio.",
-    icon: Globe,
+    app: "maps" as const,
   },
   {
     title: "Formulario de contacto",
@@ -770,7 +771,7 @@ const faqs = [
               data-easing="smooth"
             >
               <div class="size-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
-                <Icon class="size-5" />
+                {item.app ? <AppLogo app={item.app}/> : Icon && <Icon class="size-5" />}
               </div>
               <div class="space-y-3">
                 <h3 class="text-xl font-bold text-pretty">{item.title}</h3>
