@@ -9,7 +9,7 @@ import MainLayout from "~/layouts/MainLayout.astro";
 
 const title = "Automatización de procesos para pymes en Cataluña | Doscientos";
 const description =
-  "Guía práctica para automatizar procesos en pymes: qué tareas priorizar, cuándo no construir software y cómo calcular si una automatización compensa.";
+  "Automatizamos citas, facturas y renovaciones para pymes en Cataluña. Prueba tres ejemplos, consulta precios y plazos y pide un diagnóstico gratuito.";
 
 const flows = [
   { title:"Citas", color:"#c9e8cf", steps:[
@@ -100,7 +100,7 @@ const faqs = [
       {flows.map(({steps,color})=>(
         <ol style={{"--tint":color}}>
           {steps.map(([app,name,action],i)=>(
-            <li style={{"--delay":i*0.42+"s"}}>
+            <li style={{"--delay":i*0.24+"s"}}>
               <div><AppLogo app={app} size={24}/>{name}</div>
               <strong>{action}</strong>
             </li>
@@ -129,7 +129,7 @@ const faqs = [
       <Image src={team} alt="El equipo de Doscientos" widths={[480,800,1200]} sizes="(max-width:760px) 90vw, 48vw"/>
     </section>
     <section class="pair questions" id="precio">
-      <h2>Precio, plazos y primeros pasos</h2>
+      <div><h2>Precio, plazos y primeros pasos</h2><p>Desde 5.000 € y unas seis semanas para un primer proceso. Acordamos el alcance y el precio antes de empezar.</p></div>
       <div>
         {faqs.map(faq=><details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
         <details>
@@ -143,6 +143,7 @@ const faqs = [
 
 <style>
   .automation{width:min(90%,1180px);margin:auto}
+  .automation .studio-intro{padding-block:clamp(7rem,9vw,9rem) clamp(2rem,4vw,3rem)}
   .actions{display:flex;align-items:center;justify-content:center;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
   a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:500}
   a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -152,7 +153,7 @@ const faqs = [
   label span{cursor:pointer;display:inline-grid;place-items:center;min-height:44px;padding:0 clamp(12px,2vw,24px);border-radius:50px;font-size:.9rem}
   input:checked+span{background:#e8ede8;color:#183522}
   input:focus-visible+span{outline:2px solid currentColor;outline-offset:3px}
-  ol{display:none;isolation:isolate;position:relative;grid-template-columns:repeat(3,1fr);gap:9%;padding:clamp(60px,8vw,112px) 8%;border-radius:28px;margin-top:18px;background:radial-gradient(#16332918 .9px, transparent 1px) center/16px 16px,linear-gradient(125deg,#f6f7f4,var(--tint))}
+  ol{display:none;isolation:isolate;position:relative;grid-template-columns:repeat(3,1fr);gap:9%;padding:clamp(48px,6vw,88px) 8%;border-radius:28px;margin-top:18px;background:radial-gradient(#16332918 .9px, transparent 1px) center/16px 16px,linear-gradient(125deg,#f6f7f4,var(--tint))}
   fieldset:has(label:nth-of-type(1) :checked) ol:nth-of-type(1),
   fieldset:has(label:nth-of-type(2) :checked) ol:nth-of-type(2),
   fieldset:has(label:nth-of-type(3) :checked) ol:nth-of-type(3){display:grid}
@@ -177,11 +178,12 @@ const faqs = [
   details p{margin-top:0!important}
   nav{display:grid}
   @media(prefers-reduced-motion:no-preference){
-    li{animation:appear .55s var(--delay) ease-out backwards}
+    li{animation:appear .42s var(--delay) ease-out backwards}
     ol:after{animation:pass 1.5s ease-in-out 3}
     @keyframes appear{from{transform:translateY(12px);opacity:0}}
     @keyframes pass{from{transform:translateX(-22%)}to{transform:translateX(22%)}}
   }
+  @media(prefers-reduced-motion:reduce){li,ol:after{animation:none!important}}
   @media(max-width:760px){
     .pair{grid-template-columns:1fr;gap:28px}
     .team img{grid-row:1}

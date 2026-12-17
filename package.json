@@ -30,7 +30,7 @@
     "npm:downloads": "node scripts/npm-downloads-report.mjs",
     "npm:downloads:sync": "node scripts/sync-npm-downloads.mjs",
     "quality": "pnpm changelog:check && pnpm format:check && pnpm lint && pnpm check && pnpm test",
-    "test:build": "pnpm quality && pnpm seo:check && pnpm build && pnpm changelog:smoke",
+    "test:build": "pnpm quality && pnpm seo:check && pnpm build && node scripts/seo-rendered.mjs && pnpm changelog:smoke",
     "astro": "astro",
     "quality:quick": "pnpm format:check && pnpm lint",
     "hooks:install": "node .githooks/install.mjs"

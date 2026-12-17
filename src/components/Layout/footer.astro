@@ -1,5 +1,5 @@
 ---
-import { ArrowUp, Mail, ContactRound } from "@lucide/astro";
+import { ArrowUp, Mail, UserRound } from "@lucide/astro";
 import { Icon } from "astro-icon/components";
 import { branding } from "~/config/branding";
 import { company } from "~/config/company";
@@ -66,7 +66,7 @@ const socialLinks = [
         <a href={`mailto:${branding.contact.email}`}><Mail size={17} aria-hidden="true"/>{branding.contact.email}</a>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer"><AppLogo app="whatsapp"/>{branding.contact.whatsapp.displayNumber}</a>
         <a href="https://www.google.com/maps/search/?api=1&query=Carrer+Joan+XXIII%2C+8%2C+08330+Premi%C3%A0+de+Mar%2C+Barcelona" target="_blank" rel="noopener noreferrer"><AppLogo app="maps" size={18}/>{company.officeAddress.streetAddress}, {company.officeAddress.addressLocality}</a>
-        <a href="/doscientos.vcf"><ContactRound size={17} aria-hidden="true"/>Guardar contactos</a>
+        <a href="/doscientos.vcf"><UserRound size={17} aria-hidden="true"/>Guardar contactos</a>
       </div>
       {linkColumns.map(column=>(
         <nav aria-label={column.title}>
@@ -97,7 +97,7 @@ const socialLinks = [
       <defs>
         <linearGradient id="shore-sun" x2="0" y2="1"><stop stop-color="#b2ec70"/><stop offset="1" stop-color="#ecf1b1"/></linearGradient>
       </defs>
-      <g class="sun"><circle cx="850" cy="169" r="118" fill="url(#shore-sun)"/></g>
+      <g class="sun"><circle cx="850" cy="146" r="118" fill="url(#shore-sun)"/></g>
       {ridges.map(([fill,d],i)=>(
         <g class="ridge">
           <path fill={fill} d={d+" V280 H-200Z"}/>
@@ -140,6 +140,7 @@ const socialLinks = [
     }
   }
   @keyframes drift{from{transform:translate(var(--x,0px),var(--y,0px))}to{transform:translate(0,0)}}
+  @media(prefers-reduced-motion:reduce){.socials a:hover{transform:none}}
   @media(max-width:900px){.directory{grid-template-columns:repeat(3,1fr)}.contact{grid-column:1/-1}.socials{margin-left:0}}
   @media(max-width:650px){.directory{grid-template-columns:1fr 1fr;gap:1.4rem 1rem;padding:2rem 0}.directory nav:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}.directory nav:last-child h2{grid-column:1/-1}a,button,summary{min-height:44px}h2{margin-bottom:0}.legal>span{width:100%}.extras{display:grid;gap:.6rem}.socials{justify-content:space-between}.up{margin-left:0}.horizon svg{width:120%;margin-left:-17%}}
 </style>
