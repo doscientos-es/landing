@@ -32,8 +32,8 @@ const aligns = {
 const alignClass = aligns[align] || "";
 ---
 
-<header class:list={["flex justify-between gap-6 w-full"]}>
-  <div class={`flex flex-col gap-4 max-w-2xl ${alignClass}`} data-stagger="80">
+<header class:list={["flex justify-between flex-wrap gap-6 w-full"]}>
+  <div class={`flex flex-col gap-5 max-w-3xl ${alignClass}`} data-stagger="80">
     <div
       class:list={[
         "max-w-2xl flex-col text-3xl md:text-5xl font-bold tracking-tight",
@@ -43,11 +43,11 @@ const alignClass = aligns[align] || "";
       data-speed="normal"
       data-easing="smooth"
     >
-      <Heading class="text-balance flex flex-col">
+      <Heading class="section-title text-balance">
         <span>{title}</span>
         {
           subtitle && (
-            <span class="text-primary/70 text-pretty">{subtitle}</span>
+            <span class="text-primary">{" "}{subtitle}</span>
           )
         }
       </Heading>
@@ -56,7 +56,7 @@ const alignClass = aligns[align] || "";
       description && (
         <p
           class={cn(
-            "text-base text-muted-foreground max-w-md text-pretty leading-relaxed",
+            "text-base text-muted-foreground max-w-xl text-pretty leading-relaxed",
             descriptionClass,
           )}
           data-reveal="bottom"

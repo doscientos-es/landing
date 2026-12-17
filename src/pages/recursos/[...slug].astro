@@ -2,7 +2,7 @@
 import { ArrowUpRight } from "@lucide/astro";
 import { getCollection, render } from "astro:content";
 import BlogCTA from "~/components/blog/BlogCTA.astro";
-import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
+
 import {
   commercialBlogCtaBySlug,
   commercialBlogLinks,
@@ -87,13 +87,13 @@ random = random < allPosts.length - 3 ? random : allPosts.length - 4;
     
     <div class="max-w-6xl mx-auto space-y-12">
 
-      <div class="grid gap-10 lg:grid-cols-2 w-full justify-between">
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20 w-full">
 
-        <div class="bg-[#f6f7f9] box-border min-w-0 w-full px-6 py-10 sm:p-15 lg:px-20 lg:py-20 md:w-180 rounded-xl mt-10 sm:mt-0">
-          <header class="space-y-6">
+        <div class="min-w-0 w-full">
+          <header class="article-heading">
             <div class="space-y-4">
-              <div class="flex justify-between items-center mb-4">
-                <a href="/recursos" class="flex gap-2 text-sm items-center group"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-arrow-up-right size-4 -rotate-90 group-hover:-rotate-135 duration-200"  data-astro-source-file="E:/doscientos/landig/landing/node_modules/.pnpm/@lucide+astro@0.576.0_astro_1392932c5b1eb35e5a0a13ed2b95aa23/node_modules/@lucide/astro/src/Icon.astro" data-astro-source-loc="29:2"> <path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>  </svg> Volver atras</a>
+              <div class="flex flex-wrap gap-3 justify-between items-center mb-7">
+                <a href="/recursos" class="flex gap-2 text-sm items-center group">← Recursos</a>
                 <div class="flex gap-3 items-center">
                   <span
                     class="text-xs px-3 py-1 rounded-full bg-primary text-background font-semibold"
@@ -115,7 +115,7 @@ random = random < allPosts.length - 3 ? random : allPosts.length - 4;
               </h1>
 
               <div
-                class="flex items-center gap-4 text-neutral-600 dark:text-neutral-400"
+                class="flex flex-wrap items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400"
               >
                 <time datetime={post.data.publishDate.toISOString()}>
                   {
@@ -148,8 +148,7 @@ random = random < allPosts.length - 3 ? random : allPosts.length - 4;
           </header>
 
           <div
-            class="px-2
-          prose prose-neutral prose-sm w-full
+            class="article-copy prose prose-neutral w-full
             prose-headings:font-bold prose-headings:text-foreground
             prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6
             prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4
@@ -173,8 +172,8 @@ random = random < allPosts.length - 3 ? random : allPosts.length - 4;
             <Content />
           </div>
         </div>
-        <div class="hidden lg:block w-80 ml-auto">
-          <div class="top-28 rounded-xl border border-muted bg-secondary p-6 mt-80 space-y-10">
+        <div class="min-w-0">
+          <div class="rounded-3xl bg-accent p-6 lg:mt-16 space-y-10">
             <PostList posts={displayPosts} title="Relacionados"/>
             <PostList posts={commercialBlogLinks} title="Siguientes pasos"/>
             <PostList posts={allPosts.slice(random ,random + 3)} title="Otros recursos"/>
