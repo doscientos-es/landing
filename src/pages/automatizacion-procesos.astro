@@ -1,72 +1,33 @@
 ---
 import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
-import Button from "~/components/ui/Button.astro";
-import SectionHeader from "~/components/ui/SectionHeader.astro";
-import SectionTag from "~/components/ui/SectionTag.astro";
-import { commercialRoutes, diagnosticRoute } from "~/data/commercialRoutes";
+import { Image } from "astro:assets";
+import crm from "~/assets/media/projects/bitacora/crm.webp";
+import team from "~/assets/media/branding/team/team1.webp";
+import AppLogo from "~/components/ui/AppLogo.astro";
+import { commercialRoutes } from "~/data/commercialRoutes";
 import MainLayout from "~/layouts/MainLayout.astro";
 
 const title = "Automatización de procesos para pymes en Cataluña | Doscientos";
 const description =
   "Guía práctica para automatizar procesos en pymes: qué tareas priorizar, cuándo no construir software y cómo calcular si una automatización compensa.";
 
-const automationCandidates = [
-  {
-    title: "Excel crítico",
-    description:
-      "Hojas que deciden ventas, operaciones, cobros o reporting y que solo entiende una persona.",
-  },
-  {
-    title: "Renovaciones y contratos",
-    description:
-      "Vencimientos, responsables, estados y seguimiento comercial que hoy se revisan tarde.",
-  },
-  {
-    title: "Incidencias y tareas",
-    description:
-      "Peticiones que entran por email o WhatsApp y pierden contexto antes de cerrarse.",
-  },
-  {
-    title: "Documentos repetidos",
-    description:
-      "Presupuestos, partes de trabajo, informes o avisos que se generan con pasos manuales.",
-  },
-  {
-    title: "Reporting operativo",
-    description:
-      "Informes que se rehacen cada semana copiando datos entre herramientas.",
-  },
-  {
-    title: "Portales internos",
-    description:
-      "Equipos que necesitan una fuente de verdad para clientes, estados, documentos y acciones.",
-  },
-];
-
-const prioritizationRules = [
-  "Frecuencia alta: ocurre varias veces por semana o afecta a varias personas.",
-  "Reglas claras: se puede explicar cuándo cambia de estado o qué aviso se dispara.",
-  "Coste visible: consume horas, genera errores o retrasa ventas/cobros.",
-  "Datos disponibles: ya existe una hoja, CRM, email o herramienta con parte del proceso.",
-];
-
-const avoidAutomation = [
-  {
-    title: "El proceso cambia cada semana",
-    description:
-      "Primero conviene estabilizarlo. Automatizar caos solo lo hace más rápido.",
-  },
-  {
-    title: "No hay responsable claro",
-    description:
-      "Si nadie decide estados, prioridades o excepciones, el software no arreglará el bloqueo.",
-  },
-  {
-    title: "La herramienta actual ya lo cubre",
-    description:
-      "A veces basta con configurar mejor el CRM, ERP o SaaS existente antes de construir.",
-  },
-];
+const flows = [
+  { title:"Citas", color:"#c9e8cf", steps:[
+    ["whatsapp","WhatsApp","¿Tenéis hueco el jueves a las diez?"],
+    ["calendar","Google Calendar","Jueves, 10:00 · Cita reservada"],
+    ["gmail","Gmail","Confirmación enviada a Marta"],
+  ]},
+  { title:"Facturas", color:"#ffdfc8", steps:[
+    ["gmail","Gmail","Nueva factura de proveedor"],
+    ["drive","Google Drive","PDF guardado en la carpeta de abril"],
+    ["slack","Slack","Aviso a Finanzas para su revisión"],
+  ]},
+  { title:"Renovaciones", color:"#dcd8f7", steps:[
+    ["notion","Notion","El contrato vence en 30 días"],
+    ["calendar","Google Calendar","Seguimiento el lunes a las 9:00"],
+    ["slack","Slack","Recordatorio enviado a Ventas"],
+  ]},
+] as const;
 
 const faqs = [
   {
@@ -114,286 +75,122 @@ const faqs = [
   }}
   faqs={faqs}
 >
-  <section class="px-6 max-w-7xl mx-auto pt-24 pb-12 space-y-20 md:space-y-28">
+  <div class="automation">
     <Breadcrumbs
       items={[
         { name: "Automatización de procesos", url: "/automatizacion-procesos" },
       ]}
     />
 
-    <header class="mt-0">
-      <div class="studio-intro" style="padding-top:3rem">
-        <h1>¿Qué proceso merece la pena automatizar?</h1>
-        <p>Identificamos las tareas que más tiempo te quitan y calculamos contigo si compensa automatizarlas.</p>
-        <div class="flex flex-wrap justify-center gap-3 mt-8">
-          <a class="inline-flex items-center min-h-12 rounded-full bg-foreground text-background px-6 text-sm font-medium hover:bg-primary" href={`${diagnosticRoute.href}?ref=automatizacion-procesos-hero`}>Pedir diagnóstico gratis</a>
-          <a class="inline-flex items-center min-h-12 rounded-full border border-muted px-6 text-sm font-medium hover:bg-muted/50" href="#procesos">Ver ejemplos</a>
-        </div>
-        <a href="#precio" class="inline-flex items-center min-h-11 text-sm text-muted-foreground mt-3 underline underline-offset-4">Proyectos desde 5.000 €</a>
+    <header class="studio-intro">
+      <h1>Automatización de procesos para pymes</h1>
+      <p>Conectamos las herramientas que ya usas para que tu equipo deje de copiar datos, perseguir facturas y apuntar citas a mano.</p>
+      <div class="actions">
+        <a class="pill" href="/diagnostico?ref=automatizacion-procesos-hero">Pedir diagnóstico gratis</a>
+        <a href="#precio">Desde 5.000 € ↓</a>
       </div>
-      <aside
-        class="border-y border-muted py-10 space-y-6"
-      >
-        <p class="text-3xl tracking-tight">Cómo priorizamos</p>
-        <ol class="grid md:grid-cols-2 gap-6">
-          {
-            prioritizationRules.map((rule, index) => (
-              <li class="grid grid-cols-[2rem_1fr] gap-3">
-                <span class="size-8 rounded-full bg-background text-foreground flex items-center justify-center text-sm font-bold">
-                  {index + 1}
-                </span>
-                <span class="text-base text-muted-foreground leading-relaxed">
-                  {rule}
-                </span>
-              </li>
-            ))
-          }
-        </ol>
-      </aside>
     </header>
 
-    <section id="procesos" class="scroll-mt-28 space-y-10">
-      <SectionHeader
-        title="Procesos que suelen compensar"
-        subtitle="cuando ya hay coste oculto"
-        description="No buscamos automatizarlo todo. Buscamos el cuello de botella con mejor retorno y menor riesgo."
-        align="center"
-      />
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {
-          automationCandidates.map((item) => (
-            <article class="rounded-2xl border border-muted bg-background p-5 space-y-2">
-              <h2 class="text-lg font-bold text-foreground">{item.title}</h2>
-              <p class="text-sm text-muted-foreground leading-relaxed">
-                {item.description}
-              </p>
-            </article>
-          ))
-        }
-      </div>
-    </section>
+    <fieldset id="procesos">
+      <legend class="sr-only">Elige un ejemplo de automatización</legend>
+      {flows.map(({title},i)=><label>
+        <input type="radio" name="flow" class="sr-only" checked={i===0} value={title}/>
+        <span>{title}</span>
+      </label>)}
+      {flows.map(({steps,color})=>(
+        <ol style={{"--tint":color}}>
+          {steps.map(([app,name,action],i)=>(
+            <li style={{"--delay":i*0.42+"s"}}>
+              <div><AppLogo app={app} size={24}/>{name}</div>
+              <strong>{action}</strong>
+            </li>
+          ))}
+        </ol>
+      ))}
+    </fieldset>
 
-    <section class="grid lg:grid-cols-[0.9fr_1fr] gap-10 items-start">
-      <div class="space-y-5">
-        <SectionTag>Evitar mal gasto</SectionTag>
-        <h2
-          class="text-3xl md:text-5xl font-bold tracking-tight text-foreground"
-        >
-          Cuándo no conviene automatizar todavía.
-        </h2>
-        <p class="text-muted-foreground leading-relaxed">
-          Una buena automatización empieza por una decisión honesta. Si el
-          proceso no está listo, es mejor ordenar el flujo antes que pagar por
-          software que nadie adoptará.
-        </p>
+    <section class="pair">
+      <div class="screen">
+        <Image src={crm} alt="Panel de gestión de Bitácora" widths={[480,800,1200]} sizes="(max-width:760px) 90vw, 48vw"/>
       </div>
-      <div class="space-y-4">
-        {
-          avoidAutomation.map((item) => (
-            <article class="rounded-2xl border border-muted bg-accent/40 p-5">
-              <h3 class="font-bold text-foreground">{item.title}</h3>
-              <p class="text-sm text-muted-foreground leading-relaxed mt-2">
-                {item.description}
-              </p>
-            </article>
-          ))
-        }
+      <div>
+        <h2>De tres horas a quince minutos</h2>
+        <p>En Bitácora, el equipo de logística repasaba los albaranes uno a uno para facturar. Ahora su sistema los agrupa y prepara las facturas para que el equipo solo tenga que revisarlas.</p>
+        <a href="/projects/bitacora">Ver el proyecto de Bitácora ↗</a>
       </div>
     </section>
-
-    <section class="rounded-3xl bg-accent p-8 md:p-12 space-y-6">
-      <SectionTag>Caso real</SectionTag>
-      <h2
-        class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance max-w-3xl"
-      >
-        Bitácora: la facturación de 10.000 rutas al mes, sin errores ni cierres
-        de tarde.
-      </h2>
-      <p class="text-muted-foreground leading-relaxed max-w-3xl">
-        Bitácora gestiona la logística de más de 200 empresas de transporte,
-        con unas 10.000 rutas al mes entre España y Portugal. Su módulo de
-        facturación se integra con el ERP existente para recoger los albaranes
-        y generar las facturas sin reescribir nada. Desde su puesta en marcha
-        no ha habido errores fiscales, el 100 % de las facturas se contabiliza
-        automáticamente y el cierre de mes pasó de una tarde entera a unos
-        minutos. Lo que antes tardaba tres horas de trabajo manual ahora tarda
-        quince minutos.
-      </p>
-      <div class="grid sm:grid-cols-3 gap-4">
-        <div class="rounded-2xl bg-background border border-muted p-5">
-          <p class="text-3xl font-bold text-primary">0</p>
-          <p class="text-sm text-muted-foreground mt-1">
-            errores fiscales desde la puesta en marcha
-          </p>
-        </div>
-        <div class="rounded-2xl bg-background border border-muted p-5">
-          <p class="text-3xl font-bold text-primary">100 %</p>
-          <p class="text-sm text-muted-foreground mt-1">
-            de facturas contabilizadas automáticamente
-          </p>
-        </div>
-        <div class="rounded-2xl bg-background border border-muted p-5">
-          <p class="text-3xl font-bold text-primary">−90 %</p>
-          <p class="text-sm text-muted-foreground mt-1">
-            de tiempo en procesos manuales
-          </p>
-        </div>
+    <section class="pair team">
+      <div>
+        <h2>¿Qué merece la pena automatizar?</h2>
+        <p>Elige una tarea que se repita cada semana y tenga reglas claras. Multiplica los minutos que lleva por el número de veces que la hacéis. Esa es la primera medida del tiempo que podéis recuperar.</p>
+        <p>Si las reglas cambian cada semana, empezamos por aclararlas contigo.</p>
+        <a href="/diagnostico?ref=automatizacion-procesos">Analizar mi proceso ↗</a>
       </div>
-      <a
-        href="/projects/bitacora"
-        class="inline-flex font-semibold text-primary underline underline-offset-4 hover:no-underline"
-      >
-        Ver el caso Bitácora
-      </a>
+      <Image src={team} alt="El equipo de Doscientos" widths={[480,800,1200]} sizes="(max-width:760px) 90vw, 48vw"/>
     </section>
-
-    <section class="space-y-8">
-      <SectionHeader
-        title="De diagnóstico a primera versión en 6 semanas"
-        subtitle="el proceso, sin sorpresas"
-        description="Así trabajamos cuando la automatización compensa."
-        align="center"
-      />
-      <div class="max-w-3xl mx-auto space-y-5 text-muted-foreground leading-relaxed">
-        <p>
-          Todo empieza con un diagnóstico de 20 minutos en el que revisamos
-          cómo trabajas hoy y qué proceso pierde más dinero. Si compensa
-          construir, cerramos el alcance por escrito con un precio fijo: qué
-          se construye, qué queda fuera y cuánto cuesta. Sin esa hoja, no hay
-          presupuesto serio.
-        </p>
-        <p>
-          A partir de ahí, el trabajo se organiza por fases. Primero, una
-          semana de descubrimiento para mapear el proceso, confirmar las
-          reglas y acordar qué datos migran. Después, el equipo trabaja en
-          el primer módulo con demos semanales: cada semana ves el sistema
-          funcionando con datos reales y decides si la dirección es la
-          correcta. Un MVP —una primera pieza usable que resuelve un flujo
-          completo— suele estar listo en unas 6 semanas, y los proyectos
-          complejos entre 10 y 12 semanas.
-        </p>
-        <p>
-          La puesta en marcha se hace en paralelo a tu operativa actual: el
-          equipo piloto usa el sistema nuevo con trabajos reales antes de
-          extenderlo al resto, y la formación y el acompañamiento duran
-          hasta que el equipo trabaja cómodo. Incluye 30 días de soporte
-          tras el lanzamiento y el código es tuyo al 100 % desde el primer
-          día.
-        </p>
+    <section class="pair questions" id="precio">
+      <h2>Precio, plazos y primeros pasos</h2>
+      <div>
+        {faqs.map(faq=><details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+        <details>
+          <summary>Otros procesos y servicios</summary>
+          <nav>{commercialRoutes.filter(r=>r.priority==="secondary").map(r=><a href={r.href}>{r.label} ↗</a>)}</nav>
+        </details>
       </div>
     </section>
-
-    <section
-      id="precio"
-      class="rounded-3xl border border-muted p-8 md:p-12 space-y-5 scroll-mt-28"
-    >
-      <SectionTag>Precio</SectionTag>
-      <h2
-        class="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-balance max-w-3xl"
-      >
-        Cuánto cuesta automatizar un proceso
-      </h2>
-      <p class="text-muted-foreground leading-relaxed max-w-3xl">
-        Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 €
-        o más para plataformas complejas. El precio es fijo y se cierra antes
-        de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 %
-        al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye el
-        diagnóstico y el alcance cerrado, la construcción por etapas con demos
-        semanales, la migración de los datos acordados, la formación del
-        equipo y 30 días de soporte tras la puesta en marcha. El código es
-        tuyo al 100 %.
-      </p>
-      <p class="text-sm text-muted-foreground max-w-3xl">
-        La cifra exacta sale del diagnóstico: sin conocer tu proceso no hay
-        presupuesto serio que dar.
-      </p>
-      <a
-        href={`${diagnosticRoute.href}?ref=automatizacion-procesos-precio`}
-        class="inline-flex"
-      >
-        <Button size="lg" withArrow>Pedir diagnóstico gratuito</Button>
-      </a>
-    </section>
-
-    <section class="space-y-10">
-      <SectionHeader
-        title="Soluciones según el problema"
-        subtitle="rutas específicas para aterrizar"
-        description="Si ya reconoces el proceso, entra por la landing concreta. Si no, empieza por el diagnóstico."
-        align="center"
-      />
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {
-          commercialRoutes.map((route) => (
-            <a
-              href={`${route.href}?ref=automatizacion-procesos`}
-              class="group rounded-2xl border border-muted p-5 hover:border-primary hover:bg-accent transition-colors"
-            >
-              <h2 class="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                {route.label}
-              </h2>
-              <p class="text-sm text-muted-foreground mt-2 leading-relaxed">
-                {route.description}
-              </p>
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="space-y-8">
-      <SectionHeader
-        title="Preguntas frecuentes"
-        subtitle="automatización de procesos"
-        align="center"
-      />
-      <div class="max-w-3xl mx-auto divide-y divide-muted border-y border-muted">
-        {
-          faqs.map((faq) => (
-            <details class="group py-5">
-              <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-foreground marker:hidden">
-                {faq.question}
-                <span
-                  class="shrink-0 text-primary transition-transform group-open:rotate-45 text-xl leading-none"
-                  aria-hidden="true"
-                >
-                  +
-                </span>
-              </summary>
-              <p class="text-sm text-muted-foreground leading-relaxed pt-3 pr-8">
-                {faq.answer}
-              </p>
-            </details>
-          ))
-        }
-      </div>
-    </section>
-
-    <section
-      class="rounded-3xl bg-foreground text-background p-8 md:p-10 flex flex-col md:flex-row gap-6 md:items-center md:justify-between"
-    >
-      <div class="space-y-2 max-w-2xl">
-        <h2 class="text-2xl md:text-4xl font-bold">
-          Decide qué automatizar esta semana.
-        </h2>
-        <p class="text-background/70">
-          En 20 minutos revisamos tu proceso y te decimos si compensa construir,
-          configurar mejor lo que tienes o no tocarlo todavía.
-        </p>
-      </div>
-      <a
-        href={`${diagnosticRoute.href}?ref=automatizacion-procesos-final`}
-        class="shrink-0"
-      >
-        <Button
-          size="lg"
-          withArrow
-          arrowInverted={false}
-          class="bg-background text-foreground hover:bg-background/90 shadow-none"
-        >
-          Pedir diagnóstico
-        </Button>
-      </a>
-    </section>
-  </section>
+  </div>
 </MainLayout>
+
+<style>
+  .automation{width:min(90%,1180px);margin:auto}
+  .actions{display:flex;align-items:center;justify-content:center;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+  a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:500}
+  a:hover{text-decoration:underline;text-underline-offset:4px}
+  .pill{background:var(--foreground);color:var(--background);border-radius:100px;padding:0 24px;min-height:50px}
+  .pill:hover{background:#27513b;text-decoration:none}
+  fieldset{text-align:center;min-width:0;scroll-margin-top:100px}
+  label span{cursor:pointer;display:inline-grid;place-items:center;min-height:44px;padding:0 clamp(12px,2vw,24px);border-radius:50px;font-size:.9rem}
+  input:checked+span{background:#e8ede8;color:#183522}
+  input:focus-visible+span{outline:2px solid currentColor;outline-offset:3px}
+  ol{display:none;isolation:isolate;position:relative;grid-template-columns:repeat(3,1fr);gap:9%;padding:clamp(60px,8vw,112px) 8%;border-radius:28px;margin-top:18px;background:radial-gradient(#16332918 .9px, transparent 1px) center/16px 16px,linear-gradient(125deg,#f6f7f4,var(--tint))}
+  fieldset:has(label:nth-of-type(1) :checked) ol:nth-of-type(1),
+  fieldset:has(label:nth-of-type(2) :checked) ol:nth-of-type(2),
+  fieldset:has(label:nth-of-type(3) :checked) ol:nth-of-type(3){display:grid}
+  ol:before,ol:after{content:"";position:absolute;z-index:-1;top:50%;left:18%;right:18%;height:1px;background:#658474}
+  ol:after{height:9px;margin-top:-4px;background:radial-gradient(circle,#286549 4px,transparent 5px) left center/50% 100% repeat-x}
+  li{padding:clamp(16px,2vw,28px);border:1px solid #16332915;background:white;box-shadow:0 14px 30px #213c3020,0 3px 4px #213c3008;border-radius:20px;text-align:left;align-content:center}
+  li div{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:#515852}
+  strong{display:block;font-weight:500;font-size:clamp(1.05rem,1.55vw,1.32rem);letter-spacing:-.035em;margin-top:1.25rem;line-height:1.3}
+  .pair{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:9%;margin-top:clamp(72px,10vw,144px)}
+  h2{font-size:clamp(2.1rem,3.8vw,3.5rem);line-height:1.07;font-weight:480;letter-spacing:-.055em;text-wrap:balance}
+  .pair p{color:var(--muted-foreground);line-height:1.65;margin:1.25rem 0}
+  .screen,.team img{width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:24px;overflow:hidden}
+  .screen{background:linear-gradient(140deg,#e1eafc,#b3bde5);display:grid;align-items:center;padding:8% 0 0 9%}
+  .screen img{width:125%;max-width:none;box-shadow:0 14px 45px #18204435;border-radius:12px}
+  .team,.questions{grid-template-columns:1fr 1.16fr}
+  .questions{align-items:start;scroll-margin-top:110px}
+  details{border-top:1px solid #182a1c24}
+  summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0;cursor:pointer;font-size:1.08rem;letter-spacing:-.02em}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:1.35rem}
+  details[open] summary:after{content:"−"}
+  details p{margin-top:0!important}
+  nav{display:grid}
+  @media(prefers-reduced-motion:no-preference){
+    li{animation:appear .55s var(--delay) ease-out backwards}
+    ol:after{animation:pass 1.5s ease-in-out 3}
+    @keyframes appear{from{transform:translateY(12px);opacity:0}}
+    @keyframes pass{from{transform:translateX(-22%)}to{transform:translateX(22%)}}
+  }
+  @media(max-width:760px){
+    .pair{grid-template-columns:1fr;gap:28px}
+    .team img{grid-row:1}
+    .actions{gap:.4rem 1rem}
+    ol{grid-template-columns:1fr;gap:28px;padding:28px 8%}
+    ol:before,ol:after{top:15%;bottom:15%;left:50%;width:1px;height:auto}
+    ol:after{width:9px;margin:0 0 0 -4px;background-size:100% 50%;background-repeat:repeat-y;animation-name:vertical}
+    @keyframes vertical{from{transform:translateY(-22%)}to{transform:translateY(22%)}}
+    strong{margin-top:.55rem}
+    li{padding:16px 20px}
+  }
+</style>
