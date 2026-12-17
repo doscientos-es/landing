@@ -22,9 +22,9 @@ const Tag = href ? "a" : "div";
 <Tag
   href={href}
   class:list={[
-    "p-7 md:p-9 rounded-3xl bg-accent border border-primary/10 flex flex-col gap-4 h-full min-h-[19rem] shadow-pastel-sm",
+    "py-6 border-t border-muted flex flex-col gap-3 h-full",
     href &&
-      "group transition-all duration-300 hover:-translate-y-1 hover:shadow-pastel",
+      "group hover:border-primary",
   ]}
   data-reveal="scale"
   data-speed="normal"
@@ -33,7 +33,7 @@ const Tag = href ? "a" : "div";
 >
   <!-- Number -->
   <div
-    class="text-6xl md:text-7xl font-black tracking-[-0.08em] text-primary"
+    class="text-5xl md:text-6xl font-medium tracking-[-0.06em] text-primary"
     data-count={numericValue}
     data-count-prefix={prefix}
     data-count-suffix={suffix}

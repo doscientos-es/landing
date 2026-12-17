@@ -11,7 +11,7 @@ import {
 import MainLayout from "~/layouts/MainLayout.astro";
 import { getResourceCategories } from "~/shared/lib/resourceCategories";
 import { getBuyerStageLabel, getResourceLabel } from "~/shared/lib/resources";
-import PostList from "~/components/blog/PostList.astro"
+
 
 export async function getStaticPaths() {
   const resources = await getCollection("blog", ({ data }) => !data.draft);
@@ -22,7 +22,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const sections = headings.filter(heading => heading.depth === 2);
 const postCategories = getResourceCategories(post.data.tags);
 
 const allPosts = await getCollection("blog", ({ data }) => !data.draft);
@@ -57,11 +58,6 @@ const modifiedTime = post.data.updatedDate
 
 const ctaVariant: BlogCtaVariant =
   commercialBlogCtaBySlug[post.id] ?? "diagnostic";
-
-
-let random = Math.floor(Math.random() * allPosts.length);
-random = random < allPosts.length - 3 ? random : allPosts.length - 4;
-
 ---
 
 <MainLayout
@@ -76,13 +72,7 @@ random = random < allPosts.length - 3 ? random : allPosts.length - 4;
   }}
   faqs={post.data.faqs}
 >
-
-
-  <section class="w-[100vw] h-70 overflow-hidden absolute top-0 -z-10 bg-(--primary)"></section>
-
-
-
-  <article class="min-h-screen py-10 px-4 sm:px-6 sm:py-20 flex mt-10 relative z-10">
+  <article class="min-h-screen pt-28 sm:pt-36 px-5 sm:px-6">
 
     
     <div class="max-w-6xl mx-auto space-y-12">
@@ -172,13 +162,16 @@ random = random < allPosts.length - 3 ? random : allPosts.length - 4;
             <Content />
           </div>
         </div>
-        <div class="min-w-0">
-          <div class="rounded-3xl bg-accent p-6 lg:mt-16 space-y-10">
-            <PostList posts={displayPosts} title="Relacionados"/>
-            <PostList posts={commercialBlogLinks} title="Siguientes pasos"/>
-            <PostList posts={allPosts.slice(random ,random + 3)} title="Otros recursos"/>
-          </div>
-        </div>
+        {sections.length>1 && (
+          <aside class="min-w-0 hidden lg:block">
+            <nav aria-label="En este artículo" class="sticky top-28 max-h-[calc(100dvh-9rem)] overflow-y-auto rounded-3xl bg-accent px-6 py-7">
+              <h2 class="text-xl mb-4">En este artículo</h2>
+              {sections.map(section=>(
+                <a class="flex items-center min-h-11 py-2 text-sm leading-snug text-muted-foreground hover:text-foreground hover:underline underline-offset-4" href={`#${section.slug}`}>{section.text}</a>
+              ))}
+            </nav>
+          </aside>
+        )}
       </div>
               
 
