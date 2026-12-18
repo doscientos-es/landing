@@ -1,3 +1,4 @@
+import {locales,spanish} from "~/shared/i18n/routes"
 import { execFileSync } from 'node:child_process'
 
 import type { APIRoute } from 'astro'
@@ -290,6 +291,10 @@ export const GET: APIRoute = async ({ site }) => {
   // Combinar todas las URLs
   const allUrls = [
     ...staticPages,
+ ...locales.filter(l=>l!==spanish).flatMap(l=>(['home','diagnostic'] as const).map(key=>({
+ url:l.routes[key].slice(1),priority:key==='home'?'1.0':'0.9',changefreq:'weekly',
+ lastmod:gitLastmod('src/shared/i18n/'+l.code+'/'+key+'.ts')
+ }))),
     ...commercialRouteUrls,
     ...projectUrls,
     ...blogUrls,

@@ -12,7 +12,7 @@ import rehypeExternalLinks from 'rehype-external-links'
 export default defineConfig({
   site: 'https://doscientos.es',
   output: 'static',
-  trailingSlash: 'never',
+  trailingSlash: 'ignore',
   prefetch: { defaultStrategy: 'hover' },
 
   redirects: {

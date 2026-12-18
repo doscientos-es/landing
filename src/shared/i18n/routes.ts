@@ -1,0 +1,35 @@
+export const pages = ['home','diagnostic','thanks'] as const
+export type Page = typeof pages[number]
+type Entry = {code:string; label:string; prefix:string} & (
+ | {status:'draft'}
+ | {status:'public'; lead:'es'|'ca'|'en'; routes:Record<Page,string>})
+export const registry = [
+ { code:'ca',label:'Català',prefix:'/ca',status:'public',lead:'ca',routes:{home:'/ca/',diagnostic:'/ca/diagnosi',thanks:'/ca/contacte/gracies'} },
+ { code:'es',label:'Español',prefix:'',status:'public',lead:'es',routes:{home:'/',diagnostic:'/diagnostico',thanks:'/contact/gracias'} },
+ { code:'en',label:'English',prefix:'/en',status:'draft' }
+] as const satisfies readonly Entry[]
+
+export function published<T extends Entry>(entries:readonly T[]){
+ const paths=new Set<string>()
+ return entries.filter((item):item is Extract<T,{status:'public'}>=>{
+ if(item.status==='draft') return false
+ if(item.code!==item.lead || item.routes.home!==item.prefix+'/') throw Error(item.code)
+ for(const key of pages){
+ const path=item.routes[key]
+ if(!path?.startsWith(item.prefix+'/') || paths.has(path)) throw Error(item.code+' '+key)
+ paths.add(path)
+ }
+ return true
+ })
+}
+export const locales=published(registry)
+export type Locale=typeof locales[number]
+export const spanish=locales.find(l=>l.code==='es')!
+export function route(url:URL){
+ const path=url.pathname.replace(/\/$/,'')
+ for(const locale of locales){
+ const page=pages.find(key=>locale.routes[key].replace(/\/$/,'')===path)
+ if(page)return {locale,page,path:locale.routes[page]}
+ }
+ return {locale:spanish,page:undefined,path:url.pathname}
+}
