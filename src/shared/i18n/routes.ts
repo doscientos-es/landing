@@ -33,3 +33,8 @@ export function route(url:URL){
  }
  return {locale:spanish,page:undefined,path:url.pathname}
 }
+
+export function contactPath(locale:Locale,ref?:string){
+ const query=ref?'?ref='+ref:''
+ return locale===spanish?'/contact'+query:locale.routes.diagnostic+query+'#formulario'
+}
