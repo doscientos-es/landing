@@ -7,7 +7,7 @@
     }
   ],
   "redirects": [
-    { "source": "/ca/projects", "destination": "/projects", "permanent": false },
+    { "source": "/ca/projects", "destination": "/ca/projectes", "permanent": false },
     { "source": "/ca/automatizar-excel", "destination": "/diagnostico", "permanent": false },
     { "source": "/:path((?!ca/$).+)/", "destination": "/:path", "permanent": true },
     {

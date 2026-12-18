@@ -1,0 +1,74 @@
+---
+import ProjectCard from "~/components/ui/ProjectCard.astro";
+import MainLayout from "~/layouts/MainLayout.astro";
+import "~/features/projects/ui/project-transitions.css";
+import { getProjects } from "~/shared/lib/collections";
+
+import { getProjectsCopy } from "~/shared/i18n/content";
+import { localizedPath, route } from "~/shared/i18n/routes";
+const { locale } = route(Astro.url);
+const t = await getProjectsCopy(locale.code);
+const cards = locale.code === "ca" ? (await import("~/shared/i18n/ca/project-cards")).default : undefined;
+const projects = (await getProjects()).flatMap(project => {
+  const availableCopy = cards?.[project.id];
+  if (cards && !availableCopy) return [];
+  const originalHref = `/projects/${project.id}`;
+  const href = localizedPath(originalHref, locale);
+  const localized = cards ? href !== originalHref : true;
+  const { timeline, timelineUnit } = project.data;
+  const units = timelineUnit === "semana" ? t.week : t.month;
+  return [{ project, availableCopy, href, localized, displayTimeline:
+    cards ? (timeline ? `${timeline} ${units[timeline === 1 ? 0 : 1]}` : "") : undefined }];
+});
+if (cards) projects.sort((a, b) => Number(b.localized) - Number(a.localized));
+---
+
+<MainLayout
+  nativeNavigation
+  title={t.title}
+  description={t.description}
+>
+  <div class="px-5">
+    <div class="max-w-[1200px] mx-auto">
+      <header class="studio-intro">
+        <h1>{t.heading}</h1>
+        <p>{t.intro}</p>
+      </header>
+      <h2 id="todos-los-proyectos" class="sr-only">{t.list}</h2>
+      <section
+        class="grid grid-cols-1 gap-x-6 gap-y-12 lg:grid-cols-2"
+        data-stagger="150"
+      >
+        {
+          projects.map(({ project, availableCopy, href, localized, displayTimeline }) => (
+            <article
+              class="h-full"
+              data-reveal="bottom"
+              data-speed="normal"
+              data-easing="smooth"
+              data-distance="small"
+            >
+              <ProjectCard
+                id={project.id}
+                title={availableCopy?.title ?? project.data.title}
+                href={href}
+                contentLanguage={localized ? locale.code : "es"}
+                languageHint={localized ? undefined : t.otherLanguage}
+                previewLabel={t.preview}
+                displayTimeline={displayTimeline}
+                client={project.data.client}
+                timeline={project.data.timeline}
+                timelineUnit={project.data.timelineUnit}
+                summary={availableCopy?.summary ?? project.data.summary}
+                services_provided={availableCopy?.services ?? project.data.services_provided}
+                color={project.data.color}
+                cover={project.data.cover}
+              />
+            </article>
+          ))
+        }
+      </section>
+      {cards && <a class="inline-flex min-h-11 items-center underline underline-offset-4 mt-8" href="/projects" hreflang="es">{t.more}</a>}
+    </div>
+  </div>
+</MainLayout>

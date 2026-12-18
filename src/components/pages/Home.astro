@@ -1,5 +1,5 @@
 ---
-import {route} from "~/shared/i18n/routes";
+import {route, localizedPath} from "~/shared/i18n/routes";
 import {getHome} from "~/shared/i18n/content";
 const {locale}=route(Astro.url);
 const t=await getHome(locale.code);
@@ -36,11 +36,11 @@ const description =
     <section class="spread" id="cases">
       <header class="flex flex-wrap gap-4 items-center justify-between mb-10">
         <h2>{t.recent}</h2>
-        <a class="more" href="/projects">{t.all} <ArrowUpRight aria-hidden="true"/></a>
+        <a class="more" href={locale.routes.projects}>{t.all} <ArrowUpRight aria-hidden="true"/></a>
       </header>
       <div class="grid md:grid-cols-2 gap-x-7 gap-y-12">
         {selection.map(({id,data})=>(
-          <a class="work" href={`/projects/${id}`}>
+          <a class="work" href={localizedPath(`/projects/${id}`, locale)}>
             <div class="frame"><Image src={data.cover} widths={[480,800,1200]} sizes="(min-width:768px) 45vw, 100vw" alt="" loading="lazy"/></div>
             <h3>{data.client} <ArrowUpRight aria-hidden="true"/></h3>
             <p>{t.projects[projectIds.indexOf(id)]}</p>
@@ -51,7 +51,7 @@ const description =
     <section class="spread split" id="services">
       <h2>{t.work}</h2>
       <div>{services.map(({title,text,href})=>(
-        <a class="service" href={href}>
+        <a class="service" href={localizedPath(href, locale)}>
           <h3>{title}<ArrowUpRight aria-hidden="true"/></h3>
           <p>{text}</p>
         </a>
@@ -68,7 +68,7 @@ const description =
         <h2>{t.studio}</h2>
         <p>{t.intro}</p>
         <p>{t.terms}</p>
-        <a class="more" href="/sobre-nosotros">{t.meet} <ArrowUpRight aria-hidden="true"/></a>
+        <a class="more" href={locale.routes.about}>{t.meet} <ArrowUpRight aria-hidden="true"/></a>
       </div>
     </section>
     <section class="spread split" id="open-source">

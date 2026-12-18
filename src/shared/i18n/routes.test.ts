@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest'
 
 import * as copy from './content'
-import { locales, published, registry, route, pages, contactPath, switchRoutes } from './routes'
+import {
+  locales,
+  published,
+  registry,
+  route,
+  pages,
+  contactPath,
+  switchRoutes,
+  localizedPath,
+} from './routes'
 
 it('resolves equivalent pages by key and excludes drafts', () => {
   expect(locales.map((l) => l.code)).toEqual(['ca', 'es'])
@@ -9,12 +18,20 @@ it('resolves equivalent pages by key and excludes drafts', () => {
     for (const page of pages) {
       expect(route(new URL(locale.routes[page], 'https://example.test')).page).toBe(page)
     }
-  expect(route(new URL('https://example.test/projects')).page).toBeUndefined()
+  expect(route(new URL('https://example.test/recursos')).page).toBeUndefined()
   const en = {
     ...registry[2],
     status: 'public',
     lead: 'en',
-    routes: { home: '/en/', diagnostic: '/en/assessment', thanks: '/en/thanks' },
+    routes: {
+      home: '/en/',
+      diagnostic: '/en/assessment',
+      thanks: '/en/thanks',
+      projects: '/en/projects',
+      automation: '/en/automation',
+      about: '/en/about',
+      industrialCase: '/en/projects/gruas-del-valles',
+    },
   } as const
   expect(published([...locales, en])).toHaveLength(3)
   expect(() => published([en, { ...en, code: 'es', lead: 'es' }])).toThrow()
@@ -68,10 +85,20 @@ describe('localized landing paths', () => {
       ['/diagnostico', false],
     ])
     expect(switchRoutes(site('/ca/contacte/gracies'))[1]?.href).toBe('/contact/gracias')
-    expect(switchRoutes(site('/projects'))).toEqual([
+    expect(switchRoutes(site('/recursos'))).toEqual([
       { code: 'ca', label: 'Català', current: false, equivalent: false, href: '/ca/' },
-      { code: 'es', label: 'Español', current: true, equivalent: false, href: '/projects' },
+      { code: 'es', label: 'Español', current: true, equivalent: false, href: '/recursos' },
     ])
     expect(contactPath(route(site('/ca/')).locale, 'hero')).toBe('/ca/diagnosi?ref=hero#formulario')
   })
+})
+
+it('maps commercial links and the translated case without inventing unpublished equivalents', () => {
+  const { locale } = route(site('/ca/'))
+  expect(localizedPath('/projects?ref=home#showcase', locale)).toBe(
+    '/ca/projectes?ref=home#showcase',
+  )
+  expect(localizedPath('/projects/gruas-del-valles', locale)).toBe('/ca/projectes/gruas-del-valles')
+  expect(localizedPath('/projects/bitacora', locale)).toBe('/projects/bitacora')
+  expect(localizedPath('//another.test/projects', locale)).toBe('//another.test/projects')
 })

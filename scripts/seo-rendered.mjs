@@ -54,6 +54,10 @@ assert.deepEqual(urls.sort(), [...canonicalByRoute.values()].sort())
 for (const [es, ca] of [
   ['/', '/ca'],
   ['/diagnostico', '/ca/diagnosi'],
+  ['/projects', '/ca/projectes'],
+  ['/automatizacion-procesos', '/ca/automatitzacio-processos'],
+  ['/sobre-nosotros', '/ca/qui-som'],
+  ['/projects/gruas-del-valles', '/ca/projectes/gruas-del-valles'],
 ]) {
   for (const route of [es, ca]) {
     const alternates = alternatesByRoute.get(route)

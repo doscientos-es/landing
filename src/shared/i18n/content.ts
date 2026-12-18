@@ -1,6 +1,9 @@
 import type { Locale } from './routes'
 type Code = Locale['code']
 type Sections = {
+  automation: typeof import('./es/automation').default
+  about: typeof import('./es/about').default
+  projects: typeof import('./es/projects').default
   home: typeof import('./es/home').default
   diagnostic: typeof import('./es/diagnostic').default
   shell: typeof import('./es/shell').default
@@ -21,3 +24,7 @@ export const getShell = (code: Code) => load(code, 'shell')
 export const getForm = (code: Code) => load(code, 'form')
 export const getThanks = (code: Code) => load(code, 'thanks')
 export const getCalculator = (code: Code) => load(code, 'calculator')
+
+export const getAutomation = (code: Code) => load(code, 'automation')
+export const getAbout = (code: Code) => load(code, 'about')
+export const getProjectsCopy = (code: Code) => load(code, 'projects')

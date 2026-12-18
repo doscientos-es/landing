@@ -1,0 +1,159 @@
+---
+import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
+import { Image } from "astro:assets";
+import crm from "~/assets/media/projects/bitacora/crm.webp";
+import team from "~/assets/media/branding/team/team1.webp";
+import AppLogo from "~/components/ui/AppLogo.astro";
+import { commercialRoutes } from "~/data/commercialRoutes";
+import MainLayout from "~/layouts/MainLayout.astro";
+
+import { getAutomation } from "~/shared/i18n/content";
+import { localizedPath, route } from "~/shared/i18n/routes";
+
+const { locale } = route(Astro.url);
+const t = await getAutomation(locale.code);
+const { title, description, faqs } = t;
+const flowApps = [
+  [["whatsapp", "WhatsApp"], ["calendar", "Google Calendar"], ["gmail", "Gmail"]],
+  [["gmail", "Gmail"], ["drive", "Google Drive"], ["slack", "Slack"]],
+  [["notion", "Notion"], ["calendar", "Google Calendar"], ["slack", "Slack"]],
+] as const;
+const tints = ["#c9e8cf", "#ffdfc8", "#dcd8f7"];
+const diagnostic = (ref: string) => locale.routes.diagnostic + "?ref=" + ref;
+
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  type="service"
+  service={{
+    name: t.heading,
+    description,
+    serviceType: "Business Process Automation",
+    url: locale.routes.automation,
+  }}
+  faqs={faqs}
+>
+  <div class="automation">
+    <Breadcrumbs
+      items={[
+        { name: t.crumb, url: locale.routes.automation },
+      ]}
+    />
+
+    <header class="studio-intro">
+      <h1>{t.heading}</h1>
+      <p>{t.intro}</p>
+      <div class="actions">
+        <a class="pill" href={diagnostic("automatizacion-procesos-hero")}>{t.diagnose}</a>
+        <a href="#precio">{t.from}</a>
+      </div>
+    </header>
+
+    <fieldset id="procesos">
+      <legend class="sr-only">{t.example}</legend>
+      {t.flows.map(({title},i)=><label>
+        <input type="radio" name="flow" class="sr-only" checked={i===0} value={title}/>
+        <span>{title}</span>
+      </label>)}
+      {flowApps.map((apps, index)=>(
+        <ol style={{"--tint":tints[index]}}>
+          {apps.map(([app,name],i)=>(
+            <li style={{"--delay":i*0.24+"s"}}>
+              <div><AppLogo app={app} size={24}/>{name}</div>
+              <strong>{t.flows[index].actions[i]}</strong>
+            </li>
+          ))}
+        </ol>
+      ))}
+    </fieldset>
+
+    <section class="pair">
+      <div class="screen">
+        <Image src={crm} alt={t.crmAlt} widths={[480,800,1200]} sizes="(max-width:760px) 90vw, 48vw"/>
+      </div>
+      <div>
+        <h2>{t.fromTo}</h2>
+        <p>{t.caseText}</p>
+        <a href={localizedPath("/projects/bitacora", locale)} hreflang="es">{t.caseLink}</a>
+      </div>
+    </section>
+    <section class="pair team">
+      <div>
+        <h2>{t.what}</h2>
+        <p>{t.measure}</p>
+        <p>{t.rules}</p>
+        <a href={diagnostic("automatizacion-procesos")}>{t.analyze}</a>
+      </div>
+      <Image src={team} alt={t.teamAlt} widths={[480,800,1200]} sizes="(max-width:760px) 90vw, 48vw"/>
+    </section>
+    <section class="pair questions" id="precio">
+      <div><h2>{t.price}</h2><p>{t.priceText}</p></div>
+      <div>
+        {faqs.map(faq=><details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+        <details>
+          <summary>{t.other}</summary>
+          <nav>{commercialRoutes.filter(r=>r.priority==="secondary").map(r=><a href={r.href}>{r.label} ↗</a>)}</nav>
+        </details>
+      </div>
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  .automation{width:min(90%,1180px);margin:auto}
+  .automation .studio-intro{padding-block:clamp(7rem,9vw,9rem) clamp(2rem,4vw,3rem)}
+  .actions{display:flex;align-items:center;justify-content:center;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+  a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:500}
+  a:hover{text-decoration:underline;text-underline-offset:4px}
+  .pill{background:var(--foreground);color:var(--background);border-radius:100px;padding:0 24px;min-height:50px}
+  .pill:hover{background:#27513b;text-decoration:none}
+  fieldset{text-align:center;min-width:0;scroll-margin-top:100px}
+  label{display:inline-flex;position:relative;vertical-align:middle}
+  label span{cursor:pointer;display:inline-grid;place-items:center;min-height:44px;padding:0 clamp(12px,2vw,24px);border-radius:50px;font-size:.9rem}
+  input:checked+span{background:#e8ede8;color:#183522}
+  input:focus-visible+span{outline:2px solid currentColor;outline-offset:3px}
+  ol{display:none;isolation:isolate;position:relative;grid-template-columns:repeat(3,1fr);gap:9%;padding:clamp(48px,6vw,88px) 8%;border-radius:28px;margin-top:18px;background:radial-gradient(#16332918 .9px, transparent 1px) center/16px 16px,linear-gradient(125deg,#f6f7f4,var(--tint))}
+  fieldset:has(label:nth-of-type(1) :checked) ol:nth-of-type(1),
+  fieldset:has(label:nth-of-type(2) :checked) ol:nth-of-type(2),
+  fieldset:has(label:nth-of-type(3) :checked) ol:nth-of-type(3){display:grid}
+  ol:before,ol:after{content:"";position:absolute;z-index:-1;top:50%;left:18%;right:18%;height:1px;background:#658474}
+  ol:after{height:9px;margin-top:-4px;background:radial-gradient(circle,#286549 4px,transparent 5px) left center/50% 100% repeat-x}
+  li{padding:clamp(16px,2vw,28px);border:1px solid #16332915;background:white;box-shadow:0 14px 30px #213c3020,0 3px 4px #213c3008;border-radius:20px;text-align:left;align-content:center}
+  li div{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:#515852}
+  strong{display:block;font-weight:500;font-size:clamp(1.05rem,1.55vw,1.32rem);letter-spacing:-.035em;margin-top:1.25rem;line-height:1.3}
+  .pair{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:9%;margin-top:clamp(72px,10vw,144px)}
+  h2{font-size:clamp(2.1rem,3.8vw,3.5rem);line-height:1.07;font-weight:480;letter-spacing:-.055em;text-wrap:balance}
+  .pair p{color:var(--muted-foreground);line-height:1.65;margin:1.25rem 0}
+  .screen,.team img{width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:24px;overflow:hidden}
+  .screen{background:linear-gradient(140deg,#e1eafc,#b3bde5);display:grid;align-items:center;padding:8% 0 0 9%}
+  .screen img{width:125%;max-width:none;box-shadow:0 14px 45px #18204435;border-radius:12px}
+  .team,.questions{grid-template-columns:1fr 1.16fr}
+  .questions{align-items:start;scroll-margin-top:110px}
+  details{border-top:1px solid #182a1c24}
+  summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0;cursor:pointer;font-size:1.08rem;letter-spacing:-.02em}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:1.35rem}
+  details[open] summary:after{content:"−"}
+  details p{margin-top:0!important}
+  nav{display:grid}
+  @media(prefers-reduced-motion:no-preference){
+    li{animation:appear .42s var(--delay) ease-out backwards}
+    ol:after{animation:pass 1.5s ease-in-out 3}
+    @keyframes appear{from{transform:translateY(12px);opacity:0}}
+    @keyframes pass{from{transform:translateX(-22%)}to{transform:translateX(22%)}}
+  }
+  @media(prefers-reduced-motion:reduce){li,ol:after{animation:none!important}}
+  @media(max-width:760px){
+    .pair{grid-template-columns:1fr;gap:28px}
+    .team img{grid-row:1}
+    .actions{gap:.4rem 1rem}
+    ol{grid-template-columns:1fr;gap:28px;padding:28px 8%}
+    ol:before,ol:after{top:15%;bottom:15%;left:50%;width:1px;height:auto}
+    ol:after{width:9px;margin:0 0 0 -4px;background-size:100% 50%;background-repeat:repeat-y;animation-name:vertical}
+    @keyframes vertical{from{transform:translateY(-22%)}to{transform:translateY(22%)}}
+    strong{margin-top:.55rem}
+    li{padding:16px 20px}
+  }
+</style>

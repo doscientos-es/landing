@@ -57,6 +57,7 @@ it('tracks Catalan and Spanish diagnostic CTAs, not language selectors or extern
   click('https://example.test/ca/diagnosi')
   click('/ca/diagnosi?ref=hero#formulario')
   click('/diagnostico?ref=hero')
+  click('/ca/projectes/gruas-del-valles')
   Object.assign(window, { __DOS_CONSENT: null })
   click('/ca/diagnosi/')
 
@@ -73,5 +74,5 @@ it('tracks Catalan and Spanish diagnostic CTAs, not language selectors or extern
   )
   expect(
     events.filter((event) => event.event_name === 'cta_click').map((event) => event.payload.target),
-  ).toEqual(['/ca/diagnosi', '/diagnostico'])
+  ).toEqual(['/ca/diagnosi', '/diagnostico', '/ca/projectes/gruas-del-valles'])
 })

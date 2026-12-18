@@ -1,5 +1,5 @@
 ---
-import {contactPath, route} from "~/shared/i18n/routes";
+import {contactPath, localizedPath, route} from "~/shared/i18n/routes";
 import {getShell} from "~/shared/i18n/content";
 const {locale}=route(Astro.url);
 const contactHref=(ref:string)=>contactPath(locale,ref);
@@ -9,7 +9,7 @@ import { ArrowRight, Menu, X } from "@lucide/astro";
 import { branding } from "~/config/branding";
 import { headerNavItems as items } from "~/data/commercialRoutes";
 
-const headerNavItems=items.map((item,i)=>({...item,label:t.nav[i]}));
+const headerNavItems=items.map((item,i)=>({...item, href: localizedPath(item.href, locale),label:t.nav[i]}));
 const mobileNavItems = [{ href: locale.routes.home, label: t.home }, ...headerNavItems];
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isActive = (href: string) =>

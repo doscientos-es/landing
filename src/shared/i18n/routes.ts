@@ -1,6 +1,14 @@
 export const languagePreferenceKey = 'doscientos:language'
 
-export const pages = ['home', 'diagnostic', 'thanks'] as const
+export const pages = [
+  'home',
+  'diagnostic',
+  'thanks',
+  'projects',
+  'automation',
+  'about',
+  'industrialCase',
+] as const
 export type Page = (typeof pages)[number]
 type Entry = { code: string; label: string; prefix: string } & (
   | { status: 'draft' }
@@ -13,7 +21,15 @@ export const registry = [
     prefix: '/ca',
     status: 'public',
     lead: 'ca',
-    routes: { home: '/ca/', diagnostic: '/ca/diagnosi', thanks: '/ca/contacte/gracies' },
+    routes: {
+      home: '/ca/',
+      diagnostic: '/ca/diagnosi',
+      thanks: '/ca/contacte/gracies',
+      projects: '/ca/projectes',
+      automation: '/ca/automatitzacio-processos',
+      about: '/ca/qui-som',
+      industrialCase: '/ca/projectes/gruas-del-valles',
+    },
   },
   {
     code: 'es',
@@ -21,7 +37,15 @@ export const registry = [
     prefix: '',
     status: 'public',
     lead: 'es',
-    routes: { home: '/', diagnostic: '/diagnostico', thanks: '/contact/gracias' },
+    routes: {
+      home: '/',
+      diagnostic: '/diagnostico',
+      thanks: '/contact/gracias',
+      projects: '/projects',
+      automation: '/automatizacion-procesos',
+      about: '/sobre-nosotros',
+      industrialCase: '/projects/gruas-del-valles',
+    },
   },
   { code: 'en', label: 'English', prefix: '/en', status: 'draft' },
 ] as const satisfies readonly Entry[]
@@ -75,4 +99,11 @@ export function switchRoutes(url: URL) {
         ? url.pathname
         : target.routes.home,
   }))
+}
+
+export function localizedPath(href: string, locale: Locale) {
+  if (!href.startsWith('/') || href.startsWith('//')) return href
+  const path = new URL(href, 'https://doscientos.es')
+  const page = pages.find((key) => spanish.routes[key] === path.pathname)
+  return page ? locale.routes[page] + path.search + path.hash : href
 }

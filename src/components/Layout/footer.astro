@@ -1,5 +1,5 @@
 ---
-import {route} from "~/shared/i18n/routes";
+import {route, localizedPath} from "~/shared/i18n/routes";
 import {getShell} from "~/shared/i18n/content";
 const {locale}=route(Astro.url);
 const t=await getShell(locale.code);
@@ -23,7 +23,7 @@ const { showCta = true } = Astro.props;
 const currentYear = new Date().getFullYear();
 import {contactPath,spanish} from "~/shared/i18n/routes";
 const linkColumns=footerLinkColumns.map((column,i)=>({title:t.columns[i],links:column.links.map((link,j)=>({
-label:t.links[i][j],href:link.href===spanish.routes.diagnostic ? locale.routes.diagnostic : link.href==="/contact" ? contactPath(locale) : link.href
+label:t.links[i][j],href:link.href===spanish.routes.diagnostic ? locale.routes.diagnostic : link.href==="/contact" ? contactPath(locale) : localizedPath(link.href, locale)
 }))}));
 const whatsappHref = buildTrackedWhatsappUrl({
   phone: branding.contact.whatsapp.number,

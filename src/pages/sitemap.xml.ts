@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content'
 import changelog from '~/data/changelog.json'
 import { commercialRoutes } from '~/data/commercialRoutes'
 import { packs } from '~/data/packs'
-import { locales, spanish } from '~/shared/i18n/routes'
+import { locales, pages, spanish } from '~/shared/i18n/routes'
 import { getResourceCategories, resourceCategories } from '~/shared/lib/resourceCategories'
 
 // Fecha de fallback cuando no hay historial git disponible (clones superficiales)
@@ -294,12 +294,14 @@ export const GET: APIRoute = async ({ site }) => {
     ...locales
       .filter((l) => l !== spanish)
       .flatMap((l) =>
-        (['home', 'diagnostic'] as const).map((key) => ({
-          url: l.routes[key].slice(1),
-          priority: key === 'home' ? '1.0' : '0.9',
-          changefreq: 'weekly',
-          lastmod: gitLastmod('src/shared/i18n/' + l.code + '/' + key + '.ts'),
-        })),
+        pages
+          .filter((page) => page !== 'thanks')
+          .map((key) => ({
+            url: l.routes[key].slice(1),
+            priority: key === 'home' ? '1.0' : '0.9',
+            changefreq: 'weekly',
+            lastmod: gitLastmod('src/shared/i18n/' + l.code + '/' + key + '.ts'),
+          })),
       ),
     ...commercialRouteUrls,
     ...projectUrls,

@@ -167,7 +167,7 @@ const {
     </a>
     <ReadingProgress />
     {showNavigation && <Navbar />}
-    <main id="main-content" tabindex="-1" class:list={["flex flex-col w-full gap-20 pb-20", { "studio-page": showNavigation && page!=="home" && !["/", "/automatizacion-procesos", "/contact"].includes(Astro.url.pathname.replace(/\/$/, "") || "/") }]}>
+    <main id="main-content" tabindex="-1" class:list={["flex flex-col w-full gap-20 pb-20", { "studio-page": showNavigation && page!=="home" && page!=="automation" && !["/", "/contact"].includes(Astro.url.pathname.replace(/\/$/, "") || "/") }]}>
       <slot />
     </main>
     {showFooter && <Footer showCta={showFooterCta} />}
