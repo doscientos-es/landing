@@ -18,7 +18,7 @@ export default {
     'CRM per organitzar la feina d’un despatx de gestió patrimonial',
   ],
   quote: 'Professionalitat, proximitat i molt bona atenció',
-  source: 'Ressenya de Google traduïda del castellà',
+  source: 'Ressenya de Google',
   title: 'Programari a mida i automatització per a pimes | doscientos',
   description:
     'Fem programari a mida per a pimes de Barcelona i el Maresme des de Premià de Mar. CRM, ERP i automatitzacions amb preu i abast pactats.',
@@ -27,7 +27,7 @@ export default {
   work: 'Què fem',
   more: 'Més opinions',
   team: 'L’equip de doscientos a l’estudi',
-  studio: 'Un estudi de dues persones a Premià de Mar',
+  studio: 'Un estudi a Premià de Mar',
   intro:
     'Som en Pol i en Gerard. Abans d’escriure cap línia de codi, seiem amb tu i seguim un encàrrec real de cap a cap. Així veiem quins passos es repeteixen i on es perd temps.',
   terms:

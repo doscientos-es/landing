@@ -5,13 +5,19 @@ import { languagePreferenceKey, route, switchRoutes } from "~/shared/i18n/routes
 
 import { projectLanguageLinks } from "~/features/projects/model/project-translations";
 
+interface Props {
+  placement?: "footer" | "menu";
+}
+
+const { placement = "footer" } = Astro.props;
 const { locale } = route(Astro.url);
 const { language } = await getShell(locale.code);
 const options = switchRoutes(Astro.url, await projectLanguageLinks(Astro.url));
 ---
 
-<nav aria-label={language} class="languages" data-language-switch={languagePreferenceKey}>
+<nav aria-label={language} class:list={["languages", placement === "menu" && "menu-languages"]} data-language-switch={languagePreferenceKey}>
   <Globe size={16} aria-hidden="true" />
+  {placement === "menu" && <span class="label" aria-hidden="true">{language}</span>}
   {options.map((option) => (
     <a
       href={option.href}
@@ -78,6 +84,9 @@ const options = switchRoutes(Astro.url, await projectLanguageLinks(Astro.url));
     color: #425548;
     font-size: .77rem;
   }
+  .menu-languages { flex-wrap: wrap; gap: .45rem; }
+  .menu-languages .label { font-size: .875rem; margin-inline-end: .25rem; }
+  .menu-languages a { font-size: .875rem; padding-inline: .75rem; }
   .languages a[aria-current="page"] { color: #183324; font-weight: 650; background: #e5eee1; }
   .languages a:hover { text-decoration: underline; text-underline-offset: .2em; }
   .languages a:focus-visible { outline: 2px solid #335744; outline-offset: 2px; }

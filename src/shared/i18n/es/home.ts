@@ -27,7 +27,7 @@ export default {
   work: 'Qué hacemos',
   more: 'Más opiniones',
   team: 'El equipo de doscientos en el estudio',
-  studio: 'Un estudio de dos en Premià de Mar',
+  studio: 'Un estudio en Premià de Mar',
   intro:
     'Somos Pol y Gerard. Antes de escribir código, nos sentamos contigo y seguimos un encargo real de principio a fin. Así vemos qué se repite y dónde se pierde tiempo.',
   terms:
