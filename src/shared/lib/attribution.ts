@@ -1,4 +1,4 @@
-import { route } from '../i18n/routes'
+import { route, routePath } from '../i18n/routes'
 import { createRandomId } from './random-id'
 
 const CAMPAIGN_KEY = 'doscientos:session-campaign'
@@ -229,7 +229,7 @@ export function inferConversionStep(): string {
   if (ref.startsWith('blog-')) return 'blog_cta'
   if (ref.startsWith('recurso-')) return 'resource_cta'
   if (ref.includes('pack') || path.startsWith('/packs')) return 'pack_cta'
-  if (path === '/contact') return 'contact_form'
+  if (routePath(path).page === 'contact') return 'contact_form'
   if (path.startsWith('/blog')) return 'blog_cta'
   if (path.startsWith('/recursos')) return 'resource_cta'
   if (

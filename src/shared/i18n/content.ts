@@ -1,6 +1,10 @@
 import type { Locale } from './routes'
 type Code = Locale['code']
 type Sections = {
+  contact: typeof import('./es/contact').default
+  reviews: typeof import('./es/reviews').default
+  customSoftware: typeof import('./es/customSoftware').default
+  spreadsheetMigration: typeof import('./es/spreadsheetMigration').default
   automation: typeof import('./es/automation').default
   about: typeof import('./es/about').default
   projects: typeof import('./es/projects').default
@@ -18,6 +22,11 @@ async function load<K extends keyof Sections>(code: Code, key: K): Promise<Secti
   if (!loader) throw Error('Missing copy: ' + path)
   return (await loader()) as Sections[K]
 }
+export const getContact = (code: Code) => load(code, 'contact')
+export const getReviews = (code: Code) => load(code, 'reviews')
+export const getCustomSoftware = (code: Code) => load(code, 'customSoftware')
+export const getSpreadsheetMigration = (code: Code) => load(code, 'spreadsheetMigration')
+
 export const getHome = (code: Code) => load(code, 'home')
 export const getDiagnostic = (code: Code) => load(code, 'diagnostic')
 export const getShell = (code: Code) => load(code, 'shell')

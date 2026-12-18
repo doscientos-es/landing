@@ -31,6 +31,10 @@ it('resolves equivalent pages by key and excludes drafts', () => {
       automation: '/en/automation',
       about: '/en/about',
       industrialCase: '/en/projects/gruas-del-valles',
+      contact: '/en/contact',
+      reviews: '/en/opiniones',
+      customSoftware: '/en/software-a-medida-para-empresas',
+      spreadsheetMigration: '/en/migracion-excel-access',
     },
   } as const
   expect(published([...locales, en])).toHaveLength(3)
@@ -89,7 +93,7 @@ describe('localized landing paths', () => {
       { code: 'ca', label: 'Català', current: false, equivalent: false, href: '/ca/' },
       { code: 'es', label: 'Español', current: true, equivalent: false, href: '/recursos' },
     ])
-    expect(contactPath(route(site('/ca/')).locale, 'hero')).toBe('/ca/diagnosi?ref=hero#formulario')
+    expect(contactPath(route(site('/ca/')).locale, 'hero')).toBe('/ca/contacte?ref=hero')
   })
 })
 
@@ -99,6 +103,8 @@ it('maps commercial links and the translated case without inventing unpublished 
     '/ca/projectes?ref=home#showcase',
   )
   expect(localizedPath('/projects/gruas-del-valles', locale)).toBe('/ca/projectes/gruas-del-valles')
+  expect(localizedPath('/contact?ref=menu', locale)).toBe('/ca/contacte?ref=menu')
+  expect(contactPath(locale, 'opinions & contact')).toBe('/ca/contacte?ref=opinions+%26+contact')
   expect(localizedPath('/projects/bitacora', locale)).toBe('/projects/bitacora')
   expect(localizedPath('//another.test/projects', locale)).toBe('//another.test/projects')
 })

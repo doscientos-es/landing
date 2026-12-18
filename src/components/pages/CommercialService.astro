@@ -1,0 +1,64 @@
+---
+import WorkflowScene from "~/components/sections/WorkflowScene.astro";
+import MainLayout from "~/layouts/MainLayout.astro";
+import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
+import { getCustomSoftware, getSpreadsheetMigration } from "~/shared/i18n/content";
+import { localizedPath, route } from "~/shared/i18n/routes";
+
+const { locale, page, path } = route(Astro.url);
+if (page !== "customSoftware" && page !== "spreadsheetMigration") {
+  throw new Error("Unrecognized commercial service: " + path);
+}
+const isSoftware = page === "customSoftware";
+const t = await (isSoftware ? getCustomSoftware : getSpreadsheetMigration)(locale.code);
+const ref = isSoftware ? "software-a-medida" : "migracion-excel-access";
+const contact = new URLSearchParams({ subject: t.subject, ref });
+const targets = isSoftware
+  ? ["/projects/kache-envios", "/projects/bitacora", "/crm-a-medida", "/automatizacion-procesos"]
+  : ["/projects/ifco", "/recursos/excel-como-crm-cuando-cambiar", "/recursos/de-excel-a-crm-senales", "/automatizar-excel"];
+const links = t.links.map((link, index) => {
+  const target = !isSoftware && index === 3 && locale.code === "ca"
+    ? "/automatizacion-procesos"
+    : targets[index];
+  const href = localizedPath(target, locale);
+  return { ...link, href, inSpanish: locale.code !== "es" && href === target };
+});
+---
+
+<MainLayout
+  title={t.title}
+  description={t.description}
+  type="service"
+  service={{
+    name: t.name,
+    description: t.description,
+    serviceType: isSoftware ? "Custom software development" : "Legacy system modernization",
+    url: path,
+  }}
+>
+  <div class="mx-auto max-w-5xl space-y-16 px-6 pb-20 pt-32">
+    <Breadcrumbs items={[{ name: t.crumb, url: path }]} />
+    <header class="intro">
+      <h1 class="text-5xl font-bold tracking-tight md:text-7xl">{t.heading}</h1>
+      <p class="text-xl leading-relaxed text-muted-foreground">{t.intro}</p>
+      <a class="studio-link mt-7" href={locale.routes.contact + "?" + contact}>{t.cta}</a>
+    </header>
+    <WorkflowScene example={{ label: t.exampleLabel, title: t.exampleTitle, steps: t.exampleSteps }} />
+    <section class="article-copy prose prose-neutral mx-auto">
+      <h2>{t.problem}</h2>
+      <p>{t.problemText}</p>
+      <h2>{t.scope}</h2>
+      {"scopeItems" in t ? <ul>{t.scopeItems.map((item) => <li>{item}</li>)}</ul> : <p>{t.scopeText}</p>}
+      <h2>{t.examples}</h2>
+      <ul>
+        {links.map(({ label, text, href, inSpanish }) => (
+          <li><a href={href} hreflang={inSpanish ? "es" : undefined}>{label}{inSpanish && ` (${t.otherLanguage})`}</a>: {text}</li>
+        ))}
+      </ul>
+      <h2>{t.process}</h2>
+      <ol>{t.steps.map((step) => <li>{step}</li>)}</ol>
+      <h2>{t.faq}</h2>
+      {t.faqs.map(({ question, answer }) => <><h3>{question}</h3><p>{answer}</p></>)}
+    </section>
+  </div>
+</MainLayout>

@@ -48,7 +48,9 @@ Para no contaminar las métricas durante pruebas o navegación del equipo, abre 
 ### Idiomas de la landing
 
 La portada, la solicitud de diagnóstico y su confirmación, Proyectos, Automatización, Qui som y
-el caso de Grúas del Vallès se generan como HTML en castellano y catalán. El catálogo bilingüe
+el caso de Grúas del Vallès se generan como HTML en castellano y catalán. También se localizan
+Contacto, Opiniones, Software a medida y Migración de Excel y Access. En Opiniones las citas se
+mantienen en su lengua original. El catálogo bilingüe
 traduce las fichas; el resto de casos enlaza a su versión española con un aviso. El footer permite cambiar de idioma; solo «/» detecta la preferencia del navegador cuando
 no hay una elección explícita. Los enlaces a páginas sin equivalente siguen en su idioma original.
 El formulario envía el idioma efectivo al Backoffice; el informe automático de la calculadora

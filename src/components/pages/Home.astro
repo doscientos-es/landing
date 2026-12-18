@@ -70,7 +70,7 @@ const description =
     <figure class="quote">
       <blockquote>«{t.quote}»</blockquote>
       <figcaption>{review.author} · <AppLogo app="google" size={16}/> {t.source}</figcaption>
-      <a class="more" href="/opiniones">{t.more} <ArrowUpRight aria-hidden="true"/></a>
+      <a class="more" href={locale.routes.reviews}>{t.more} <ArrowUpRight aria-hidden="true"/></a>
     </figure>
     <section class="spread split items-center" id="method">
       <Image src={team} alt={t.team} widths={[480,820,1200]} sizes="(min-width:768px) 42vw, 100vw" loading="lazy" class="rounded-2xl w-full"/>

@@ -1,6 +1,8 @@
 ---
-interface Props { slug:string }
-const {slug} = Astro.props;
+type Props =
+  | { slug: string; example?: never }
+  | { slug?: never; example: { label: string; title: string; steps: string[] } };
+const { slug, example } = Astro.props;
 const examples: Record<string, [string,string,string,string]> = {
   "crm-renovaciones":["Renovación de contrato","Aviso con 30 días de margen","Propuesta enviada","Confirmar la renovación"],
   "automatizar-excel":["Pedido recibido","Datos importados de la hoja","Existencias comprobadas","Preparar el pedido"],
@@ -8,14 +10,14 @@ const examples: Record<string, [string,string,string,string]> = {
   "crm-asesoria-energetica":["Cambio de tarifa","Suministro identificado","Ofertas comparadas","Revisar la propuesta"],
   "automatizacion-empresas-servicios":["Visita de mantenimiento","Cita confirmada","Parte firmado en el móvil","Emitir la factura"],
   "crm-a-medida":["Nueva oportunidad","Solicitud registrada","Presupuesto enviado","Programar seguimiento"],
-  "software-a-medida-para-empresas":["Pedido de cliente","Albarán recibido","Entrega verificada","Generar factura en el ERP"],
-  "migracion-excel-access":["Migración de datos","Columnas identificadas","Duplicados agrupados","Validar los registros"],
   "software-empresas-de-servicios":["Instalación terminada","Parte firmado","Material contabilizado","Enviar factura al cliente"],
   "revision-app-ia":["Prueba de permisos","Consulta de otro usuario","Acceso denegado","Revisar el registro"],
 };
-const [title,...steps]=examples[slug] ?? ["Nuevo trabajo","Solicitud recibida","Responsable asignado","Validar la entrega"];
+const [title, ...steps] = example
+  ? [example.title, ...example.steps]
+  : examples[slug ?? ""] ?? ["Nuevo trabajo", "Solicitud recibida", "Responsable asignado", "Validar la entrega"];
 ---
-<figure class="scene" aria-label="Ejemplo de flujo de trabajo">
+<figure class="scene" aria-label={example?.label ?? "Ejemplo de flujo de trabajo"}>
   <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     {Array.from({length:36},(_,i)=><path d={`M-50 ${70+i*6} C230 ${55-i*5},280 ${425-i*5},600 ${165+i*4} S970 ${30+i*10},1250 ${100+i*6}`}/>)}
   </svg>

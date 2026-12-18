@@ -1,0 +1,121 @@
+---
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Sparkles,
+} from "@lucide/astro";
+import AppLogo from "~/components/ui/AppLogo.astro";
+import ContactForm from "~/components/forms/LocalizedForm";
+import { getContact, getForm, getShell } from "~/shared/i18n/content";
+import { route, spanish } from "~/shared/i18n/routes";
+import { branding } from "~/config/branding";
+import MainLayout from "~/layouts/MainLayout.astro";
+import { buildTrackedWhatsappUrl } from "~/shared/lib/attribution";
+import { company } from "~/config/company";
+
+const { locale } = route(Astro.url);
+const [t, form, shell] = await Promise.all([getContact(locale.code), getForm(locale.code), getShell(locale.code)]);
+const whatsappHref = buildTrackedWhatsappUrl({
+  phone: branding.contact.whatsapp.number,
+  text: locale === spanish ? branding.contact.whatsapp.defaultMessage : shell.whatsapp,
+  conversionStep: "whatsapp_contact",
+  landingRef: "contact",
+});
+---
+
+<MainLayout showFooterCta={false}
+  title={t.title}
+  description={t.description}
+>
+  <section class="px-5 mx-auto w-full">
+    <div class="w-full">
+      <div class="mx-auto max-w-5xl pt-24 md:pt-36 grid items-start gap-8 lg:gap-x-20 lg:grid-cols-2">
+        <header class="space-y-4">
+          <h1 class="text-[clamp(2.4rem,5vw,4.4rem)] font-medium tracking-[-.058em] leading-[1.04] text-balance">{t.heading}</h1>
+          <p class="text-muted-foreground text-pretty leading-relaxed md:text-lg">{t.intro}</p>
+        </header>
+        <section id="formulario" aria-label={t.formLabel} class="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:rounded-2xl lg:border lg:border-muted lg:p-7 lg:bg-white">
+          <ContactForm client:load text={form} language={locale.lead} thanks={locale.routes.thanks} />
+        </section>
+
+        <section aria-labelledby="contact-options-title" class="w-full space-y-3 lg:col-start-1">
+          <h2 id="contact-options-title" class="px-1 text-base font-semibold">{t.options}</h2>
+          <article
+            class="flex flex-col gap-2 border-t border-muted py-4"
+          >
+            <div class="flex items-center gap-4">
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
+                <AppLogo app="whatsapp" size={23}/>
+              </span>
+              <h3 class="text-base font-medium text-foreground">
+                WhatsApp
+              </h3>
+            </div>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-1 text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
+            >
+              {t.chat}
+              <ArrowUpRight class="size-4" aria-hidden="true" />
+            </a>
+          </article>
+
+          <article
+            class="flex flex-col gap-2 border-t border-muted py-4"
+          >
+            <div class="flex items-center gap-4">
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
+                <AppLogo app="maps" size={22}/>
+              </span>
+              <h3 class="text-base font-bold text-foreground">
+                {t.office}
+              </h3>
+            </div>
+            <address class="flex-1 break-words not-italic text-sm leading-relaxed text-muted-foreground">
+              <p class="font-medium text-foreground">
+                {company.officeAddress.streetAddress}, {company.officeAddress.postalCode} {company.officeAddress.addressLocality}, {company.officeAddress.addressRegion}
+              </p>
+              <p class="mt-2">
+                {t.appointment}
+              </p>
+            </address>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Carrer+Joan+XXIII%2C+8%2C+08330+Premi%C3%A0+de+Mar%2C+Barcelona"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-1 text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
+            >
+              {t.directions}
+              <ArrowUpRight class="size-4" aria-hidden="true" />
+            </a>
+          </article>
+
+          <article
+            class="flex flex-col gap-2 border-t border-muted py-4"
+          >
+            <div class="flex items-center gap-4">
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
+                <Sparkles class="size-5" aria-hidden="true" />
+              </span>
+              <h3 class="text-base font-bold text-foreground">
+                {t.diagnostic}
+              </h3>
+            </div>
+            <p class="flex-1 text-sm leading-relaxed text-muted-foreground">
+              {t.diagnosticIntro}
+            </p>
+            <a
+              href={locale.routes.diagnostic + "?ref=contact-alternative"}
+              class="inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-1 text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
+            >
+              {t.diagnosticCta}
+              <ArrowRight class="size-4" aria-hidden="true" />
+            </a>
+          </article>
+        </section>
+      </div>
+    </div>
+  </section>
+</MainLayout>

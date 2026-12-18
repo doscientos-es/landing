@@ -8,6 +8,10 @@ export const pages = [
   'automation',
   'about',
   'industrialCase',
+  'contact',
+  'reviews',
+  'customSoftware',
+  'spreadsheetMigration',
 ] as const
 export type Page = (typeof pages)[number]
 type Entry = { code: string; label: string; prefix: string } & (
@@ -29,6 +33,10 @@ export const registry = [
       automation: '/ca/automatitzacio-processos',
       about: '/ca/qui-som',
       industrialCase: '/ca/projectes/gruas-del-valles',
+      contact: '/ca/contacte',
+      reviews: '/ca/opinions',
+      customSoftware: '/ca/programari-a-mida',
+      spreadsheetMigration: '/ca/migracio-excel-access',
     },
   },
   {
@@ -45,6 +53,10 @@ export const registry = [
       automation: '/automatizacion-procesos',
       about: '/sobre-nosotros',
       industrialCase: '/projects/gruas-del-valles',
+      contact: '/contact',
+      reviews: '/opiniones',
+      customSoftware: '/software-a-medida-para-empresas',
+      spreadsheetMigration: '/migracion-excel-access',
     },
   },
   { code: 'en', label: 'English', prefix: '/en', status: 'draft' },
@@ -72,8 +84,8 @@ export function published<T extends Entry>(entries: readonly T[]) {
 export const locales = published(registry)
 export type Locale = (typeof locales)[number]
 export const spanish = locales.find((l) => l.code === 'es')!
-export function route(url: URL) {
-  const path = url.pathname.replace(/\/$/, '')
+export function routePath(pathname: string) {
+  const path = pathname.replace(/\/$/, '')
   for (const locale of locales) {
     const page = pages.find((key) => locale.routes[key].replace(/\/$/, '') === path)
     if (page) return { locale, page, path: locale.routes[page] }
@@ -81,9 +93,13 @@ export function route(url: URL) {
   return { locale: spanish, page: undefined, path: path || '/' }
 }
 
+export function route(url: URL) {
+  return routePath(url.pathname)
+}
+
 export function contactPath(locale: Locale, ref?: string) {
-  const query = ref ? '?ref=' + ref : ''
-  return locale === spanish ? '/contact' + query : locale.routes.diagnostic + query + '#formulario'
+  const query = ref ? '?' + new URLSearchParams({ ref }) : ''
+  return locale.routes.contact + query
 }
 
 export function switchRoutes(url: URL) {

@@ -7,6 +7,7 @@ import salvadisLogo from '~/assets/media/projects/salvadis/logo.webp'
 import naturastudioImg from '~/assets/media/testimonials/naturastudio.webp'
 
 export type Testimonial = {
+  language: 'es' | 'ca'
   quote: string
   highlight: string
   author: string
@@ -20,6 +21,7 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
+    language: 'es',
     quote:
       'Muy buena experiencia con Doscientos. Profesionalidad, cercanía y muy buena atención desde el primer momento. Nos ayudaron con la puesta en marcha de la web y con diferentes cuestiones técnicas, siempre de forma rápida y profesional. Muy satisfechos con el trato y el servicio. Totalmente recomendable.',
     highlight: 'Profesionalidad, cercanía y muy buena atención',
@@ -30,6 +32,7 @@ export const testimonials: Testimonial[] = [
     imageIsLogo: true,
   },
   {
+    language: 'es',
     quote:
       'Trabajar con Doscientos ha sido una muy buena decisión. Necesitábamos una página web que transmitiera profesionalidad nada más entrar y eso mismo es lo que han conseguido. Una empresa seria y muy buenos profesionales, gracias!',
     highlight: 'una página web que transmitiera profesionalidad nada más entrar',
@@ -40,6 +43,7 @@ export const testimonials: Testimonial[] = [
     imageIsLogo: true,
   },
   {
+    language: 'ca',
     quote:
       "Ràpids, clars i molt professionals. M'han ajudat a prioritzar bé i a no complicar el projecte innecessàriament. Han fet el disseny, m'han acompanyat en el proces i el producte m'ha encantat!",
     highlight: "el producte m'ha encantat!",
@@ -49,6 +53,7 @@ export const testimonials: Testimonial[] = [
     imageAlt: 'Retrat de la fotógrafa de Natura Studio',
   },
   {
+    language: 'es',
     quote:
       'Por primera vez tenemos visibilidad real de nuestro negocio. Sabemos qué vendemos, qué nos deja margen y qué le ha comprado cada cliente.',
     highlight: 'visibilidad real de nuestro negocio',
@@ -60,6 +65,7 @@ export const testimonials: Testimonial[] = [
     href: '/projects/cash-movil-canarias',
   },
   {
+    language: 'es',
     quote:
       'En menos de un mes ya teníamos la web en producción y las primeras llamadas agendadas desde ella. Exactamente lo que necesitábamos.',
     highlight: 'las primeras llamadas agendadas desde ella',
@@ -71,6 +77,7 @@ export const testimonials: Testimonial[] = [
     href: '/projects/cyberimpulsa',
   },
   {
+    language: 'es',
     quote:
       'Transformamos un proceso tedioso en una experiencia que los usuarios disfrutan. El resultado: más engagement, más conversiones, más crecimiento.',
     highlight: 'una experiencia que los usuarios disfrutan',

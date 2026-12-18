@@ -27,6 +27,13 @@ it('preserves campaign terms across navigation without storing arbitrary query s
   expect(contact.last_utm_term).toEqual('gestion')
   expect(JSON.stringify(contact)).not.toMatch(/privado|secreto/)
 })
+it('attributes both contact routes to the direct-contact form', () => {
+  for (const path of ['/contact', '/ca/contacte', '/ca/contacte/']) {
+    history.replaceState(null, '', path + '?ref=menu')
+    expect(buildAttributionPayload().conversion_step).toBe('contact_form')
+  }
+})
+
 it('keeps distinct fields and suppresses duplicate events and opt-out traffic', () => {
   const sendBeacon = vi.fn(() => true)
   vi.stubGlobal('navigator', { sendBeacon })
@@ -57,6 +64,7 @@ it('tracks Catalan and Spanish diagnostic CTAs, not language selectors or extern
   click('https://example.test/ca/diagnosi')
   click('/ca/diagnosi?ref=hero#formulario')
   click('/diagnostico?ref=hero')
+  click('/ca/contacte?ref=menu')
   click('/ca/projectes/gruas-del-valles')
   Object.assign(window, { __DOS_CONSENT: null })
   click('/ca/diagnosi/')
@@ -74,5 +82,5 @@ it('tracks Catalan and Spanish diagnostic CTAs, not language selectors or extern
   )
   expect(
     events.filter((event) => event.event_name === 'cta_click').map((event) => event.payload.target),
-  ).toEqual(['/ca/diagnosi', '/diagnostico', '/ca/projectes/gruas-del-valles'])
+  ).toEqual(['/ca/diagnosi', '/diagnostico', '/ca/contacte', '/ca/projectes/gruas-del-valles'])
 })
