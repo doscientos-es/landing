@@ -19,7 +19,8 @@ import team from "~/assets/media/branding/team/team1.webp";
 
 const downloads = new Intl.NumberFormat(locale.code+"-ES").format(npmDownloads.totals.downloads);
 const projects = await getProjects();
-const selection = ["kache-envios", "lex-crm"].flatMap(id => projects.filter(p=>p.id === id));
+const projectIds = ["kache-envios", "lex-crm"];
+const selection = projectIds.flatMap(id => projects.filter(p=>p.id === id));
 const destinations=["/software-a-medida-para-empresas","/automatizacion-procesos","/migracion-excel-access"];
 const services=t.services.map((service,i)=>({...service,href:destinations[i]}));
 const review = testimonials[0];
@@ -38,11 +39,11 @@ const description =
         <a class="more" href="/projects">{t.all} <ArrowUpRight aria-hidden="true"/></a>
       </header>
       <div class="grid md:grid-cols-2 gap-x-7 gap-y-12">
-        {selection.map(({id,data},i)=>(
+        {selection.map(({id,data})=>(
           <a class="work" href={`/projects/${id}`}>
             <div class="frame"><Image src={data.cover} widths={[480,800,1200]} sizes="(min-width:768px) 45vw, 100vw" alt="" loading="lazy"/></div>
             <h3>{data.client} <ArrowUpRight aria-hidden="true"/></h3>
-            <p>{t.projects[i]}</p>
+            <p>{t.projects[projectIds.indexOf(id)]}</p>
           </a>
         ))}
       </div>

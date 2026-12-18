@@ -1,9 +1,9 @@
 ---
 import {locales,contactPath} from "~/shared/i18n/routes";
-const contactHref=(ref:string)=>contactPath(locale,ref);
 import {route} from "~/shared/i18n/routes";
 import {getShell} from "~/shared/i18n/content";
 const {locale,page}=route(Astro.url);
+const contactHref=(ref:string)=>contactPath(locale,ref);
 const t=await getShell(locale.code);
 
 import { ArrowRight, Menu, X } from "@lucide/astro";

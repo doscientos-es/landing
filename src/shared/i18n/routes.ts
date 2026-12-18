@@ -13,7 +13,7 @@ export function published<T extends Entry>(entries:readonly T[]){
  const paths=new Set<string>()
  return entries.filter((item):item is Extract<T,{status:'public'}>=>{
  if(item.status==='draft') return false
- if(item.code!==item.lead || item.routes.home!==item.prefix+'/') throw Error(item.code)
+ if(!['ca','es','en'].includes(item.lead) || item.code!==item.lead || item.routes.home!==item.prefix+'/') throw Error(item.code)
  for(const key of pages){
  const path=item.routes[key]
  if(!path?.startsWith(item.prefix+'/') || paths.has(path)) throw Error(item.code+' '+key)
