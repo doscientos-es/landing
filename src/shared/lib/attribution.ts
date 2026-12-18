@@ -1,3 +1,4 @@
+import { route } from '../i18n/routes'
 import { createRandomId } from './random-id'
 
 const CAMPAIGN_KEY = 'doscientos:session-campaign'
@@ -633,11 +634,14 @@ function observeJourney() {
       if (
         !(link instanceof HTMLAnchorElement) ||
         link.hasAttribute('data-cal-booking') ||
+        link.hasAttribute('data-language-option') ||
         event.defaultPrevented
       )
         return
+      if (link.origin !== window.location.origin) return
+      const isDiagnostic = route(new URL(link.href)).page === 'diagnostic'
       if (
-        link.origin !== window.location.origin ||
+        !isDiagnostic &&
         !/^\/(contact|diagnostico|projects|automatizacion-procesos|open-source|recursos|sobre-nosotros|packs)(\/|$)/.test(
           link.pathname,
         )
