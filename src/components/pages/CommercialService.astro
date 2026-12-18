@@ -3,9 +3,11 @@ import WorkflowScene from "~/components/sections/WorkflowScene.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 import Breadcrumbs from "~/components/seo/Breadcrumbs.astro";
 import { getCustomSoftware, getSpreadsheetMigration } from "~/shared/i18n/content";
-import { localizedPath, route } from "~/shared/i18n/routes";
+import { route } from "~/shared/i18n/routes";
 
+import { localizeProjectLink, projectTranslationsFor } from "~/features/projects/model/project-translations";
 const { locale, page, path } = route(Astro.url);
+const translations = await projectTranslationsFor(locale);
 if (page !== "customSoftware" && page !== "spreadsheetMigration") {
   throw new Error("Unrecognized commercial service: " + path);
 }
@@ -20,7 +22,7 @@ const links = t.links.map((link, index) => {
   const target = !isSoftware && index === 3 && locale.code === "ca"
     ? "/automatizacion-procesos"
     : targets[index];
-  const href = localizedPath(target, locale);
+  const href = localizeProjectLink(target, locale, translations);
   return { ...link, href, inSpanish: locale.code !== "es" && href === target };
 });
 ---

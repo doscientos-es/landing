@@ -86,7 +86,7 @@ assert(
 
 const energyProject = read('src/content/projects/optinergia.mdx')
 assert(
-  energyProject.includes('Caso Optinergia: CRM para una asesoría energética') &&
+  /^seoTitle:.*(?:Caso Optinergia|Optinergia.*caso)/im.test(energyProject) &&
     energyProject.includes('/crm-asesoria-energetica'),
   'Optinergia project page must be framed as case-study proof and link to the service landing.',
 )

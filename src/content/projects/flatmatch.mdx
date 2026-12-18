@@ -1,6 +1,6 @@
 ---
-title: 'Plataforma para encontrar piso compartido'
-summary: 'Diseñamos y desarrollamos la plataforma web que revoluciona la búsqueda de alojamiento temporal con una experiencia tipo Tinder. Simplifica el proceso de encontrar piso para estudiantes y jóvenes profesionales.'
+title: 'Encontrar piso compartido sin perderse entre anuncios'
+summary: 'Diseñamos para EXCHANGE STUDENT una plataforma móvil para buscar alojamiento temporal, guardar las opciones que encajan y contactar con los anunciantes.'
 seoTitle: 'Flatmatch | Plataforma web para buscar piso tipo Tinder'
 metaDescription: 'Plataforma web tipo Tinder para encontrar alojamiento temporal: simplifica la búsqueda de piso a estudiantes y jóvenes profesionales.'
 available: true
@@ -8,11 +8,12 @@ link: https://flatmatchweb.vercel.app/
 client: 'EXCHANGE STUDENT'
 endedAt: '2026-02-12'
 timeline: 6
+timelineUnit: 'semana'
 color: '#4fc1c0'
 services_provided:
-  - Mobile
-  - Branding
-  - App
+  - Diseño de producto
+  - Experiencia móvil
+  - Desarrollo web
 faqs:
   - question: '¿Qué problema resuelve Flatmatch?'
     answer: 'Ayuda a estudiantes y jóvenes profesionales a encontrar alojamiento temporal con una búsqueda visual por tarjetas, filtros y contacto con anunciantes.'
@@ -25,92 +26,28 @@ logo: '../../assets/media/projects/flatmatch/logo.svg'
 ---
 
 import { Image } from 'astro:assets'
+import filter from '../../assets/media/projects/flatmatch/filter.webp'
+import swipe from '../../assets/media/projects/flatmatch/swipe.webp'
 
-import chat from '../../assets/media/projects/flatmatch/chat.png'
-import cities from '../../assets/media/projects/flatmatch/cities.png'
-import filter from '../../assets/media/projects/flatmatch/filter.png'
-import swipe from '../../assets/media/projects/flatmatch/swipe.png'
+## El reto: encontrar alojamiento en una ciudad nueva
 
-**EXCHANGE STUDENT** llegó con un producto digital sin equipo técnico que lo implementara: una plataforma de búsqueda de alojamiento temporal pensada para estudiantes Erasmus y jóvenes profesionales en movilidad. El mercado lo dominaban portales con catálogos infinitos donde la fatiga de decisión hace que el 70% de los usuarios abandone sin contactar a nadie.
+EXCHANGE STUDENT quería facilitar la búsqueda de alojamiento temporal a estudiantes Erasmus y jóvenes profesionales. En vez de comparar páginas y páginas de anuncios, quería que pudieran decidir qué pisos les encajaban desde el móvil.
 
-Nos encargamos del producto entero: diseño de experiencia, frontend, backend y arquitectura de datos.
+## De la búsqueda al primer contacto
 
-**Construimos una app de búsqueda de piso con mecánica swipe — la misma que Tinder — para acelerar la toma de decisiones y multiplicar el engagement.**
+Diseñamos el recorrido y construimos la interfaz y el sistema que la sostiene. La persona marca ubicación, fechas y presupuesto, y ve una vivienda cada vez. Puede guardarla o descartarla y escribir al anunciante desde su lista de favoritas.
 
-<Image
-  src={cities}
-  alt="Flatmatch - Selector de ciudades de la app de búsqueda de alojamiento"
-  class="rounded-2xl my-6"
-/>
-
-<div class="not-prose grid grid-cols-2 sm:grid-cols-3 gap-4 my-8 p-5 rounded-2xl border border-muted bg-accent/40">
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">500+</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      usuarios en 3 meses
-    </span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">45%</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">retención mensual</span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">70%</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      menos tiempo de búsqueda
-    </span>
-  </div>
+<div class="not-prose grid gap-6 my-8 md:grid-cols-2">
+  <figure class="m-0 p-4 rounded-2xl bg-muted/35 text-foreground">
+    <Image src={filter} alt="Filtro de ubicación, precio, fecha y tipo de alojamiento en Flatmatch" class="w-full" loading="lazy" />
+    <figcaption class="mt-3 text-sm text-muted-foreground">Primero acotas la búsqueda. Así solo revisas opciones que cumplen lo que necesitas.</figcaption>
+  </figure>
+  <figure class="m-0 p-4 rounded-2xl bg-muted/35 text-foreground">
+    <Image src={swipe} alt="Tarjeta de una vivienda con flechas para guardarla o descartarla" class="w-full" loading="lazy" />
+    <figcaption class="mt-3 text-sm text-muted-foreground">Después decides sobre cada vivienda. Las que guardas quedan en una lista desde la que puedes contactar con los anunciantes.</figcaption>
+  </figure>
 </div>
 
----
+## Qué entregamos
 
-## El problema
-
-**Buscar piso para una estancia corta es un proceso tedioso, lento y opaco.** Los portales tradicionales presentan listas largas con fotos pequeñas, filtros mal diseñados y una experiencia pensada para alquiler permanente — no para movilidad estudiantil ni profesional.
-
-El usuario llega con una decisión que tomar en pocos días, y la fricción del catálogo le hace abandonar antes de contactar al primer anunciante.
-
----
-
-## La solución
-
-Repensamos la búsqueda como una mecánica de **swipe gamificado**: una tarjeta por propiedad a pantalla completa, con foto principal grande, datos clave visibles y dos gestos: derecha para guardar, izquierda para descartar. La decisión se reduce a segundos.
-
-<Image
-  src={swipe}
-  alt="Flatmatch - Interfaz swipe con tarjeta de propiedad a pantalla completa"
-  class="rounded-2xl my-6"
-/>
-
-Los filtros se aplican antes del swipe para que cada tarjeta sea relevante. Las propiedades guardadas pasan a una sección de favoritos desde la que el usuario contacta directamente al anunciante.
-
-<Image
-  src={filter}
-  alt="Flatmatch - Filtros de búsqueda previos al swipe"
-  class="rounded-2xl my-6"
-/>
-
-Para los anunciantes diseñamos un flujo guiado en **9 pasos** que convierte la publicación de un piso — habitualmente un formulario largo y abandonable — en una secuencia simple, accesible incluso sin experiencia previa.
-
-<Image
-  src={chat}
-  alt="Flatmatch - Sistema de contacto entre usuario y anunciante"
-  class="rounded-2xl my-6"
-/>
-
----
-
-## Resultados
-
-- **500+ usuarios** registrados en 3 meses, sin inversión en marketing
-- **45% de retención mensual** — los usuarios vuelven porque encuentran resultado
-- **25 swipes por sesión** — engagement 2,4x superior a plataformas comparables
-- **70% menos tiempo** de búsqueda (de 2–3 horas a 15–20 minutos)
-- **8 de cada 10 usuarios** encuentran opciones viables en la primera sesión
-- **65% de los contactos** se inician desde la sección de favoritos
-
----
-
-> Transformamos un proceso tedioso en una experiencia que los usuarios disfrutan. El resultado: más engagement, más conversiones, más crecimiento.
->
-> — Lorenzo, founder de EXCHANGE STUDENT
+En seis semanas, el proyecto cubrió las dos partes del servicio: buscar y contactar con quien ofrece un piso, y publicar uno siguiendo un recorrido guiado de nueve pasos.

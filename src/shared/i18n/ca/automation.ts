@@ -13,7 +13,7 @@ export default {
   fromTo: 'De tres hores a quinze minuts',
   caseText:
     'A Bitácora, l’equip de logística repassava els albarans un per un per facturar. Ara el sistema els agrupa i prepara les factures perquè l’equip només les hagi de revisar.',
-  caseLink: 'Veure el projecte de Bitácora (en castellà) ↗',
+  caseLink: 'Veure el projecte de Bitácora',
   what: 'Què val la pena automatitzar?',
   measure:
     'Tria una tasca que repetiu cada setmana i que tingui regles clares. Multiplica els minuts que hi dediqueu per les vegades que la feu. Ja tens una primera estimació del temps que podeu recuperar.',

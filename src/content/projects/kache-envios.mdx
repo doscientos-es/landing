@@ -1,8 +1,8 @@
 ---
-title: 'Plataforma para coordinar transporte de mascotas'
-summary: 'Diseñamos una herramienta para organizar el transporte de mascotas: solicitudes, clientes, rutas, pagos, documentos y seguimiento en un mismo lugar.'
-seoTitle: 'Kache Envíos | Software para organizar transporte de mascotas'
-metaDescription: 'Caso de Kache Envíos: una plataforma para coordinar solicitudes, clientes, rutas, pagos, documentos y seguimiento del transporte de mascotas.'
+title: 'De la solicitud a la ruta: así organiza Kache Envíos cada transporte'
+summary: 'Unimos las reservas de las familias con la planificación de rutas, las cartas de porte y la facturación de Kache Envíos.'
+seoTitle: 'Kache Envíos | Gestión de rutas y transporte de mascotas'
+metaDescription: 'Cómo Kache Envíos conecta reservas, paradas, cartas de porte y facturación en una plataforma de transporte de mascotas.'
 available: true
 client: 'Kache Envíos'
 endedAt: '2026-09-22'
@@ -10,106 +10,76 @@ timelineLabel: 'Producto operativo en evolución'
 color: '#b83b43'
 link: ''
 services_provided:
-  - Producto digital
-  - Operaciones
+  - Planificación de rutas
   - Portal de cliente
-  - Automatización
+  - Gestión documental
+  - Facturación
 cover: '../../assets/media/projects/kache-envios/thumbnail.avif'
 logo: '../../assets/media/projects/kache-envios/logo-light.svg'
 ---
 
 import { Image } from 'astro:assets'
-import logo from '../../assets/media/projects/kache-envios/logo-light.svg'
-import inicio from '../../assets/media/projects/kache-envios/inicio.avif'
-import rutas from '../../assets/media/projects/kache-envios/rutas.avif'
-import facturas from '../../assets/media/projects/kache-envios/facturas.avif'
-import plantillasRutas from '../../assets/media/projects/kache-envios/plantillas-rutas.avif'
+import routes from '../../assets/media/projects/kache-envios/rutas.avif'
+import templates from '../../assets/media/projects/kache-envios/plantillas-rutas.avif'
+import documents from '../../assets/media/projects/kache-envios/home.avif'
 
-Kache Envíos necesitaba algo más que una web para captar solicitudes. Necesitaba **ordenar todo el trabajo que ocurre después**: conocer a cada cliente y mascota, coordinar rutas, preparar documentos, gestionar pagos y mantener informadas a las personas durante el viaje.
+## El reto: cada viaje empieza antes de salir
 
-<Image
-  src={inicio}
-  alt="Interfaz de Kache Envíos para organizar el transporte de mascotas"
-  class="rounded-2xl my-6"
-/>
+Aceptar una solicitud era solo el primer paso. Después tocaba preparar los datos de la mascota, encajar la recogida y la entrega en una ruta, revisar la documentación y gestionar el pago. **La reserva tenía que servirle al equipo para preparar el viaje**, no quedarse en otro formulario.
 
-<div class="not-prose grid gap-5 md:grid-cols-2 my-10">
-  <figure class="m-0 overflow-hidden rounded-2xl border border-muted bg-white shadow-sm">
-    <Image src={inicio} alt="Panel principal de Kache Envíos" class="w-full" />
-    <figcaption class="px-5 py-4 text-sm text-muted-foreground">
-      Una vista general para saber qué está pasando y qué requiere atención.
+## Lo que construimos: el viaje en una sola vista
+
+<figure class="not-prose my-8 overflow-hidden rounded-3xl border border-muted bg-muted/35">
+  <Image
+    src={routes}
+    alt="Mapa de una ruta con las recogidas y las entregas ordenadas, junto al horario previsto"
+    widths={[480, 800, 1200, 1600]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">Una ruta de un vistazo.</strong>
+    El equipo puede ver el recorrido, el orden de las paradas y las horas estimadas antes de salir.
+  </figcaption>
+</figure>
+
+<div class="not-prose my-8 grid gap-4 md:grid-cols-2">
+  <figure class="m-0 overflow-hidden rounded-2xl border border-muted bg-muted/35">
+    <Image
+      src={templates}
+      alt="Plantillas de rutas habituales con el listado ordenado de paradas"
+      widths={[400, 720, 1040]}
+      sizes="(min-width: 1024px) 480px, (min-width: 768px) 46vw, 94vw"
+      class="block h-auto w-full"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+      <strong class="mr-1 text-foreground">No empezar de cero.</strong>
+      Las plantillas recuperan el orden de las paradas al preparar una salida habitual.
     </figcaption>
   </figure>
-  <figure class="m-0 overflow-hidden rounded-2xl border border-muted bg-white shadow-sm">
-    <Image src={rutas} alt="Gestión de rutas en Kache Envíos" class="w-full" />
-    <figcaption class="px-5 py-4 text-sm text-muted-foreground">
-      Rutas y servicios organizados para que el equipo pueda coordinar cada viaje.
-    </figcaption>
-  </figure>
-</div>
-
-## Una operación compleja, explicada de forma sencilla
-
-La plataforma reúne en un mismo espacio lo que antes podía quedar repartido entre mensajes, hojas de cálculo y documentos sueltos. El equipo puede trabajar con solicitudes, clientes, rutas, vehículos, cartas y facturación desde una única herramienta.
-
-Para quien contrata el transporte, la experiencia es más tranquila: puede guardar los datos de sus mascotas, consultar sus solicitudes y recibir actualizaciones sin tener que preguntar cada vez.
-
-<div class="not-prose grid grid-cols-2 sm:grid-cols-4 gap-4 my-8 p-5 rounded-2xl border border-muted bg-accent/40">
-  <div>
-    <span class="text-2xl font-bold leading-none">1</span>
-    <br />
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      espacio de trabajo
-    </span>
-  </div>
-  <div>
-    <span class="text-2xl font-bold leading-none">2</span>
-    <br />
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      experiencias: cliente y equipo
-    </span>
-  </div>
-  <div>
-    <span class="text-2xl font-bold leading-none">24/7</span>
-    <br />
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      información disponible
-    </span>
-  </div>
-  <div>
-    <span class="text-2xl font-bold leading-none">∞</span>
-    <br />
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      casos y rutas por coordinar
-    </span>
-  </div>
-</div>
-
-<div class="not-prose rounded-2xl my-6 p-10 flex items-center justify-center bg-[#f5f1ec]">
-  <Image src={logo} alt="Logo de Kache Envíos" class="w-full max-w-sm h-auto" />
-</div>
-
-## Lo importante es que el equipo pueda seguir trabajando
-
-El producto se ha construido alrededor de la operación real: estados claros, recuperación de pagos pendientes, documentos descargables y pantallas que priorizan la siguiente acción.
-
-No es una demostración abstracta de software. Es una herramienta que se está preparando para acompañar el día a día de una empresa de transporte especializada.
-
-## Más orden en cada paso de la operación
-
-La parte administrativa también queda dentro del mismo flujo: facturas, plantillas y documentación se preparan desde el contexto de cada servicio, sin saltar entre herramientas.
-
-<div class="not-prose grid gap-5 md:grid-cols-2 my-10">
-  <figure class="m-0 overflow-hidden rounded-2xl border border-muted bg-white shadow-sm">
-    <Image src={facturas} alt="Gestión de facturas en Kache Envíos" class="w-full" />
-    <figcaption class="px-5 py-4 text-sm text-muted-foreground">
-      La facturación queda vinculada a la operación, con menos trabajo repetido.
-    </figcaption>
-  </figure>
-  <figure class="m-0 overflow-hidden rounded-2xl border border-muted bg-white shadow-sm">
-    <Image src={plantillasRutas} alt="Plantillas de rutas en Kache Envíos" class="w-full" />
-    <figcaption class="px-5 py-4 text-sm text-muted-foreground">
-      Plantillas para repetir procesos habituales con más consistencia.
+  <figure class="m-0 overflow-hidden rounded-2xl border border-muted bg-muted/35">
+    <Image
+      src={documents}
+      alt="Listados de cartas de porte agrupadas por ruta y fecha"
+      widths={[400, 720, 1040]}
+      sizes="(min-width: 1024px) 480px, (min-width: 768px) 46vw, 94vw"
+      class="block h-auto w-full"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+      <strong class="mr-1 text-foreground">Encontrar el documento correcto.</strong>
+      Las cartas de porte se agrupan por ruta y fecha, en lugar de buscar archivo por archivo.
     </figcaption>
   </figure>
 </div>
+
+## Qué cambia en el día a día
+
+**Para las familias:** pueden guardar los datos de sus mascotas, consultar las solicitudes y seguir el viaje desde el móvil.
+
+**Para operaciones:** la ruta, los documentos, el pago y la factura se gestionan desde la misma herramienta. Al preparar una salida recurrente, el equipo parte de sus paradas habituales y adapta solo lo que cambia.

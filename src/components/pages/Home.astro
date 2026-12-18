@@ -1,7 +1,9 @@
 ---
 import {route, localizedPath} from "~/shared/i18n/routes";
 import {getHome, getProjectsCopy} from "~/shared/i18n/content";
+import { localizeProjectLink, projectTranslationsFor } from "~/features/projects/model/project-translations";
 const {locale}=route(Astro.url);
+const translations = await projectTranslationsFor(locale);
 const t=await getHome(locale.code);
 
 import AppLogo from "~/components/ui/AppLogo.astro";
@@ -21,14 +23,14 @@ const downloads = new Intl.NumberFormat(locale.code+"-ES").format(npmDownloads.t
 const projects = await getProjects();
 const projectIds = ["kache-envios", "lex-crm"];
 const otherLanguage = (await getProjectsCopy(locale.code)).otherLanguage;
-const localCaseCopy = locale.code === "ca" ? (await import("~/shared/i18n/ca/project-cards")).default["gruas-del-valles"] : null;
+const localCaseCopy = translations.get("gruas-del-valles")?.translation.data;
 const featured = locale.code === "ca"
   ? [{ id: "gruas-del-valles", text: localCaseCopy?.title }, { id: projectIds[0], text: t.projects[0] }]
   : projectIds.map((id, i) => ({ id, text: t.projects[i] }));
 const selection = featured.flatMap(({ id, text }) => projects.filter((project) => project.id === id).map((project) => {
   const original = `/projects/${id}`;
-  const href = localizedPath(original, locale);
-  return { ...project, href, text, inSpanish: locale.code !== "es" && href === original };
+  const href = localizeProjectLink(original, locale, translations);
+  return { ...project, href, text: translations.get(id)?.translation.data.summary ?? text, inSpanish: locale.code !== "es" && href === original };
 }));
 const destinations=["/software-a-medida-para-empresas","/automatizacion-procesos","/migracion-excel-access"];
 const services=t.services.map((service,i)=>({...service,href:destinations[i]}));
@@ -87,7 +89,7 @@ const description =
         <p>{t.reuse}</p>
       </div>
       <div>
-        <a class="service" href="/projects/menos-lios">
+        <a class="service" href={localizeProjectLink("/projects/menos-lios", locale, translations)}>
           <h3>Menos Líos <ArrowUpRight aria-hidden="true"/></h3>
           <p>{t.less}</p>
         </a>

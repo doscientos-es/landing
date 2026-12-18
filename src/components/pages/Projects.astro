@@ -5,22 +5,22 @@ import "~/features/projects/ui/project-transitions.css";
 import { getProjects } from "~/shared/lib/collections";
 
 import { getProjectsCopy } from "~/shared/i18n/content";
-import { localizedPath, route } from "~/shared/i18n/routes";
+import { route } from "~/shared/i18n/routes";
+import { localizeProjectLink, projectTranslationsFor } from "~/features/projects/model/project-translations";
 const { locale } = route(Astro.url);
+const translations = await projectTranslationsFor(locale);
 const t = await getProjectsCopy(locale.code);
-const cards = locale.code === "ca" ? (await import("~/shared/i18n/ca/project-cards")).default : undefined;
 const projects = (await getProjects()).flatMap(project => {
-  const availableCopy = cards?.[project.id];
-  if (cards && !availableCopy) return [];
+  const availableCopy = translations.get(project.id)?.translation.data;
   const originalHref = `/projects/${project.id}`;
-  const href = localizedPath(originalHref, locale);
-  const localized = cards ? href !== originalHref : true;
+  const href = localizeProjectLink(originalHref, locale, translations);
+  const localized = locale.code === "es" || href !== originalHref;
   const { timeline, timelineUnit } = project.data;
   const units = timelineUnit === "semana" ? t.week : t.month;
   return [{ project, availableCopy, href, localized, displayTimeline:
-    cards ? (timeline ? `${timeline} ${units[timeline === 1 ? 0 : 1]}` : "") : undefined }];
+    locale.code !== "es" ? (timeline ? `${timeline} ${units[timeline === 1 ? 0 : 1]}` : "") : undefined }];
 });
-if (cards) projects.sort((a, b) => Number(b.localized) - Number(a.localized));
+if (locale.code !== "es") projects.sort((a, b) => Number(b.localized) - Number(a.localized));
 ---
 
 <MainLayout
@@ -51,6 +51,7 @@ if (cards) projects.sort((a, b) => Number(b.localized) - Number(a.localized));
               <ProjectCard
                 id={project.id}
                 title={availableCopy?.title ?? project.data.title}
+                copyLanguage={availableCopy ? locale.code : "es"}
                 href={href}
                 contentLanguage={localized ? locale.code : "es"}
                 languageHint={localized ? undefined : t.otherLanguage}
@@ -68,7 +69,6 @@ if (cards) projects.sort((a, b) => Number(b.localized) - Number(a.localized));
           ))
         }
       </section>
-      {cards && <a class="inline-flex min-h-11 items-center underline underline-offset-4 mt-8" href="/projects" hreflang="es">{t.more}</a>}
     </div>
   </div>
 </MainLayout>

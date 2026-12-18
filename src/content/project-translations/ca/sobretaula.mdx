@@ -1,0 +1,88 @@
+---
+status: published
+sourceRevision: 'b9952d8df5e63c48f913c9decde03a6c20d00c2e522bbf37527989d54db88215'
+title: 'Sobretaula: dels albarans a l’inventari del restaurant'
+summary: 'Producte propi en desenvolupament. La primera versió reuneix la carta, l’escaneig d’albarans i l’inventari. La visió connecta també la sala, les reserves i el cost per plat.'
+seoTitle: 'Sobretaula | Programari de gestió per a restaurants'
+metaDescription: 'Sobretaula, producte propi en desenvolupament: carta, digitalització d’albarans i inventari. Descobreix la visió per connectar sala, reserves, compres i costos.'
+services:
+  - 'Producte SaaS'
+  - 'Disseny de producte'
+  - 'Disseny per treballar sense connexió'
+  - 'Vídeo'
+faqs:
+  - question: 'Quin problema resol Sobretaula?'
+    answer: 'Vol evitar que les dades de sala, reserves, inventari i costos quedin repartides entre eines que no les comparteixen.'
+  - question: 'Quina arquitectura planteja Sobretaula?'
+    answer: 'Un sistema modular amb dades compartides entre les parts del programa, pensat per continuar treballant quan hi ha talls de connexió.'
+  - question: 'Sobretaula ja està disponible?'
+    answer: 'No com a producte complet. La primera versió funcional reuneix la carta, la digitalització d’albarans i l’inventari. La resta es desenvolupa per fases.'
+---
+
+import { Image, getImage } from 'astro:assets'
+import invoice from '../../../assets/media/projects/sobretaula/albara.jpg'
+import plan from '../../../assets/media/projects/sobretaula/sala.jpg'
+import cost from '../../../assets/media/projects/sobretaula/escandall.jpg'
+import trailerPosterSource from '../../../assets/media/projects/sobretaula/trailer-poster.jpg'
+import fluxPosterSource from '../../../assets/media/projects/sobretaula/flux-poster.jpg'
+
+export const trailerPoster = await getImage({ src: trailerPosterSource, format: 'webp', width: 1280 })
+export const fluxPoster = await getImage({ src: fluxPosterSource, format: 'webp', width: 1280 })
+
+## El repte: no passar la mateixa dada per tres eines
+
+Un restaurant pot apuntar una reserva a l’agenda, cobrar amb el TPV i calcular el cost del plat en un full de càlcul. Si les eines no comparteixen dades, costa saber què queda en estoc o com canvia el marge quan puja el preu d’un ingredient.
+
+## Què funciona ara mateix
+
+**Sobretaula és un producte propi en desenvolupament.** La primera versió funcional reuneix la fitxa del restaurant i la carta, permet digitalitzar albarans a partir d’una foto i gestionar l’inventari.
+<figure class="not-prose m-0 overflow-hidden rounded-2xl bg-muted/35">
+  <Image src={invoice} alt="Il·lustració de l’escaneig d’un albarà i el seu efecte en l’inventari" loading="lazy"
+    widths={[480, 800, 1200]} sizes="(min-width: 1030px) 920px, 94vw" class="w-full h-auto" />
+  <figcaption class="px-4 py-3 text-sm text-muted-foreground">La digitalització d’albarans i l’inventari formen part de la primera versió.</figcaption>
+</figure>
+
+## Què dissenyem per al servei
+
+El pas següent és connectar compres, receptes i cost per plat amb la resta de l’operativa. El disseny mostra com una reserva podria passar al plànol de sala i com cada venda podria alimentar l’inventari i els costos sense tornar a introduir les dades. També preveu continuar treballant si cau la connexió.
+
+**Els vídeos i les dues pantalles següents mostren la visió del producte, no funcionalitats que es puguin contractar avui.**
+<figure class="not-prose my-8 space-y-3">
+  <video class="block aspect-video h-auto w-full rounded-2xl bg-foreground"
+    width="1920" height="1080" poster={trailerPoster.src} preload="none" controls muted playsinline
+    aria-describedby="sobretaula-trailer-caption">
+    <source src="/projects/sobretaula/trailer.webm" type="video/webm" />
+    <source src="/projects/sobretaula/trailer.mp4" type="video/mp4" />
+    <a href="/projects/sobretaula/trailer.mp4">Descarrega el vídeo (MP4)</a>
+  </video>
+  <figcaption id="sobretaula-trailer-caption" class="text-sm text-muted-foreground">Tràiler d’un minut, sense àudio i amb textos en català. Presenta la visió de sala, reserves, compres, equip i treball sense connexió.</figcaption>
+</figure>
+
+<div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+<figure class="not-prose m-0 overflow-hidden rounded-2xl bg-muted/35">
+  <Image src={plan} alt="Proposta de plànol de sala amb els estats de les taules" loading="lazy"
+    widths={[480, 800, 1200]} sizes="(min-width: 1030px) 460px, (min-width: 640px) 42vw, 94vw" class="w-full h-auto" />
+  <figcaption class="px-4 py-3 text-sm text-muted-foreground">Disseny de sala: consultar l’estat de cada taula durant el servei.</figcaption>
+</figure>
+<figure class="not-prose m-0 overflow-hidden rounded-2xl bg-muted/35">
+  <Image src={cost} alt="Proposta de fitxa de recepta amb el detall dels costos" loading="lazy"
+    widths={[480, 800, 1200]} sizes="(min-width: 1030px) 460px, (min-width: 640px) 42vw, 94vw" class="w-full h-auto" />
+  <figcaption class="px-4 py-3 text-sm text-muted-foreground">Disseny d’escandalls: veure quins ingredients expliquen el cost d’un plat.</figcaption>
+</figure>
+</div>
+
+## Com es connectaria una reserva amb compres
+
+Per exemple: es reserva una taula, la comanda passa a cuina i, en tancar la venda, el sistema descompta els ingredients previstos a la recepta. Els albarans de compra reposen l’inventari en aquest mateix sistema. És el flux que estem construint.
+<figure class="not-prose my-8 space-y-3">
+  <video class="block aspect-video h-auto w-full rounded-2xl bg-foreground"
+    width="1920" height="1080" poster={fluxPoster.src} preload="none" controls muted playsinline
+    aria-describedby="sobretaula-flux-caption">
+    <source src="/projects/sobretaula/flux.webm" type="video/webm" />
+    <source src="/projects/sobretaula/flux.mp4" type="video/mp4" />
+    <a href="/projects/sobretaula/flux.mp4">Descarrega el vídeo (MP4)</a>
+  </video>
+  <figcaption id="sobretaula-flux-caption" class="text-sm text-muted-foreground">Vídeo d’un minut, sense àudio i amb textos en català. El diagrama segueix el recorregut des de la reserva fins a compres i informes.</figcaption>
+</figure>
+
+Tens un restaurant i vols veure què funciona ara mateix? [Escriu-nos](/ca/contacte?ref=sobretaula).

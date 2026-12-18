@@ -1,0 +1,77 @@
+---
+status: published
+sourceRevision: 'a812aa3a0886ee73cfd8b0d74233ab556cbe67c4403cbd0c7ef2382c28260c07'
+title: 'Menos Líos: del pressupost al cobrament'
+summary: 'Un producte per a empreses de serveis: l’oficina organitza les visites i el tècnic registra el comunicat des del mòbil, dins de la mateixa feina.'
+seoTitle: 'Menos Líos | Programari per a empreses de serveis'
+metaDescription: 'Menos Líos, producte propi de doscientos per gestionar pressupostos, visites, comunicats de feina i cobraments des de l’oficina i el mòbil.'
+services:
+  - Producte SaaS
+  - Disseny de producte
+  - Aplicació web mòbil
+---
+
+import { Image } from 'astro:assets'
+import quotes from '../../../assets/media/projects/menos-lios/presupuesto.webp'
+import report from '../../../assets/media/projects/menos-lios/parte.webp'
+import receipts from '../../../assets/media/projects/menos-lios/cobros.webp'
+
+## El repte: acabar la feina no vol dir haver-la cobrat
+
+En una empresa d’instal·lacions, el pressupost pot quedar al correu, la visita a l’agenda i el comunicat del tècnic al WhatsApp. Quan toca facturar, algú ha d’ajuntar totes aquestes peces.
+
+## Què vam construir: la mateixa feina, a l’oficina i en ruta
+
+<figure class="not-prose my-8 overflow-hidden rounded-3xl border border-muted bg-muted/35">
+  <Image
+    src={quotes}
+    alt="Llistat de pressupostos amb filtres de seguiment i estats d’acceptació"
+    widths={[480, 800, 1200, 1600]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">De l’acceptació a l’agenda.</strong>
+    L’oficina veu quins pressupostos esperen resposta i pot preparar la visita quan s’accepta la feina.
+  </figcaption>
+</figure>
+
+<figure class="not-prose my-8 grid items-center gap-5 rounded-2xl border border-muted bg-muted/35 p-4 sm:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] sm:p-6">
+  <Image
+    src={report}
+    alt="Comunicat de visita al mòbil amb comprovacions i notes del tècnic"
+    widths={[260, 390]}
+    sizes="(min-width: 640px) 15rem, 75vw"
+    class="mx-auto h-auto w-full max-w-[15rem] rounded-2xl"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="text-sm leading-relaxed text-muted-foreground">
+    <strong class="mb-1 block text-base text-foreground">El comunicat es fa durant la visita.</strong>
+    El tècnic obre la feina des de «Mi jornada» i hi afegeix comprovacions, notes i fotos. Si una foto queda pendent per falta de connexió, pot reprendre l’esborrany i tornar a provar d’enviar-la.
+  </figcaption>
+</figure>
+
+<figure class="not-prose my-8 overflow-hidden rounded-3xl border border-muted bg-muted/35">
+  <Image
+    src={receipts}
+    alt="Factures pendents de cobrament amb l’import i el venciment"
+    widths={[480, 800, 1200, 1600]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">De la factura al saldo pendent.</strong>
+    L’oficina pot veure quines factures han vençut i registrar el cobrament sense creuar llistats.
+  </figcaption>
+</figure>
+
+## Què canvia en el dia a dia
+
+L’oficina sap quines visites encara no s’han assignat i quines feines queden per facturar. El tècnic obre el que li toca fer avui sense haver de passar per pressupostos ni factures.
+
+Les captures mostren l’aplicació amb dades d’exemple. [Veure Menos Líos i provar el recorregut d’exemple](https://www.menoslios.com/#demo-producto).

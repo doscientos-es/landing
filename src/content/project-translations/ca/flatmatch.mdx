@@ -1,0 +1,46 @@
+---
+status: published
+sourceRevision: "bb46c6b43d207748f64c784b5f0c842b1214e4b57b97c75ec35e61033340dfc2"
+title: "Trobar pis compartit sense perdre’t entre anuncis"
+summary: "Vam dissenyar per a EXCHANGE STUDENT una plataforma mòbil per cercar allotjament temporal, desar les opcions que encaixen i contactar amb els anunciants."
+seoTitle: "Flatmatch | Plataforma web per trobar pis compartit"
+metaDescription: "Un recorregut pensat per a estudiants i professionals en mobilitat: filtra els anuncis, revisa cada habitatge i contacta amb qui el publica."
+services:
+  - Disseny de producte
+  - Experiència mòbil
+  - Desenvolupament web
+faqs:
+  - question: "Què resol Flatmatch?"
+    answer: "Ajuda estudiants i professionals joves a trobar allotjament temporal amb filtres, anuncis en forma de targeta i contacte directe amb qui els publica."
+  - question: "Com funciona la cerca?"
+    answer: "Primer filtres les opcions. Després revises un habitatge cada vegada i el pots desar o descartar. Pots contactar amb qui l’anuncia des dels teus favorits."
+  - question: "Quant va durar el desenvolupament?"
+    answer: "El projecte es va fer en sis setmanes, amb disseny de l’experiència, interfície, lògica d’aplicació i estructura de dades."
+---
+
+import { Image } from 'astro:assets'
+import filter from '../../../assets/media/projects/flatmatch/filter.webp'
+import swipe from '../../../assets/media/projects/flatmatch/swipe.webp'
+
+## El repte: trobar allotjament en una ciutat nova
+
+EXCHANGE STUDENT volia facilitar la cerca d’allotjament temporal a estudiants Erasmus i professionals joves. En lloc d’haver de comparar pàgines i pàgines d’anuncis, volia que poguessin triar quins pisos els encaixaven des del mòbil.
+
+## De la cerca al primer contacte
+
+Vam dissenyar el recorregut i vam construir la interfície i el sistema que hi ha al darrere. La persona marca ubicació, dates i pressupost, i veu un habitatge cada vegada. Pot guardar-lo o descartar-lo i escriure a l’anunciant des de la llista de favorits.
+
+<div class="not-prose grid gap-6 my-8 md:grid-cols-2">
+  <figure class="m-0 p-4 rounded-2xl bg-muted/35 text-foreground">
+    <Image src={filter} alt="Filtre d’ubicació, preu, data i tipus d’allotjament a Flatmatch" class="w-full" loading="lazy" />
+    <figcaption class="mt-3 text-sm text-muted-foreground">Primer, acotes la cerca. Així només revises opcions que encaixen amb el que necessites.</figcaption>
+  </figure>
+  <figure class="m-0 p-4 rounded-2xl bg-muted/35 text-foreground">
+    <Image src={swipe} alt="Targeta d’un habitatge amb fletxes per desar-lo o descartar-lo" class="w-full" loading="lazy" />
+    <figcaption class="mt-3 text-sm text-muted-foreground">Després, decideixes sobre cada habitatge. Els que deses queden en una llista des d’on pots contactar amb els anunciants.</figcaption>
+  </figure>
+</div>
+
+## Què vam lliurar
+
+En sis setmanes, el projecte va cobrir les dues parts del servei: cercar i contactar amb qui ofereix un pis, i publicar-ne un amb un recorregut guiat de nou passos.

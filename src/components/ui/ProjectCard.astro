@@ -17,6 +17,7 @@ type Props = {
   href?: string;
   languageHint?: string;
   contentLanguage?: string;
+  copyLanguage?: string;
   previewLabel?: string;
 } & ProjectProps;
 
@@ -34,6 +35,7 @@ const {
   href = `/projects/${id}`,
   languageHint,
   contentLanguage,
+  copyLanguage,
   previewLabel = "Vista previa del proyecto",
   color,
 } = Astro.props;
@@ -81,13 +83,13 @@ const timelineText =
       </div>
 
       <div class="project-card-heading">
-        <h3>{title}</h3>
+        <h3 lang={copyLanguage}>{title}</h3>
         <span class="project-card-arrow" aria-hidden="true">↗</span>
       </div>
 
-      <p class="project-card-summary">{summary}</p>
+      <p class="project-card-summary" lang={copyLanguage}>{summary}</p>
 
-      <p class="project-card-services">
+      <p class="project-card-services" lang={copyLanguage}>
         {
           services_provided?.length > 0 &&
             services_provided

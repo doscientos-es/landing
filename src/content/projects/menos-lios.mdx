@@ -1,6 +1,6 @@
 ---
 title: 'Menos Líos: del presupuesto al cobro'
-summary: 'Conectamos presupuestos, visitas, partes y cobros en un producto propio para empresas de servicios. La oficina y el equipo en ruta comparten el mismo trabajo.'
+summary: 'Un producto para empresas de servicios: la oficina organiza las visitas y el técnico registra el parte desde el móvil, dentro del mismo trabajo.'
 seoTitle: 'Menos Líos | Software para empresas de servicios'
 metaDescription: 'Menos Líos, producto propio de doscientos para gestionar presupuestos, visitas, partes de trabajo y cobros desde la oficina y el móvil.'
 available: true
@@ -17,57 +17,36 @@ cover: '../../assets/media/projects/menos-lios/cover.webp'
 ---
 
 import { Image } from 'astro:assets'
-import presupuesto from '../../assets/media/projects/menos-lios/presupuesto.webp'
-import parte from '../../assets/media/projects/menos-lios/parte.webp'
-import cobros from '../../assets/media/projects/menos-lios/cobros.webp'
+import quotes from '../../assets/media/projects/menos-lios/presupuesto.webp'
+import report from '../../assets/media/projects/menos-lios/parte.webp'
+import receipts from '../../assets/media/projects/menos-lios/cobros.webp'
 
-En una empresa de instalaciones, un trabajo puede empezar con un presupuesto en el correo, seguir en la agenda de la oficina y terminar con el parte del técnico en WhatsApp. Cuando llega el momento de facturar, alguien tiene que juntar esas piezas.
+## El reto: terminar un trabajo no es lo mismo que cobrarlo
 
-**Desarrollamos Menos Líos para que la oficina y el equipo en ruta puedan seguir el mismo trabajo, desde el presupuesto hasta el cobro.**
+En una empresa de instalaciones, el presupuesto puede quedar en el correo, la visita en la agenda y el parte del técnico en WhatsApp. Cuando llega el momento de facturar, alguien tiene que juntar esas piezas.
 
-<Image
-  src={presupuesto}
-  alt="Presupuestos de Menos Líos: filtros de propuestas sin respuesta o caducadas y estados de aceptación con datos ficticios"
-  widths={[480, 800, 1080]}
-  sizes="(min-width: 1024px) 57rem, 100vw"
-  class="rounded-2xl my-6"
-  loading="lazy"
-  decoding="async"
-/>
+## Lo que construimos: el mismo trabajo, en la oficina y en ruta
 
-<div class="not-prose my-8 grid gap-3 sm:grid-cols-3">
-  <div class="rounded-2xl border border-muted bg-muted/35 px-5 py-4">
-    <strong class="block text-base">Antes de la visita</strong>
-    <span class="text-sm text-muted-foreground">Presupuesto aceptado y visita asignada.</span>
-  </div>
-  <div class="rounded-2xl border border-muted bg-muted/35 px-5 py-4">
-    <strong class="block text-base">En el trabajo</strong>
-    <span class="text-sm text-muted-foreground">Parte de visita con notas y fotos.</span>
-  </div>
-  <div class="rounded-2xl border border-muted bg-muted/35 px-5 py-4">
-    <strong class="block text-base">Al cerrar el trabajo</strong>
-    <span class="text-sm text-muted-foreground">Factura y saldo pendiente de cobro.</span>
-  </div>
-</div>
-
----
-
-## El problema
-
-**A la oficina le cuesta saber qué queda por hacer cuando cada paso vive en un sitio distinto.** Un presupuesto aceptado no implica que la visita esté asignada. Una visita hecha no implica que el parte esté listo. Y una factura enviada no significa que se haya cobrado.
-
-El técnico necesita otra cosa: abrir su próxima visita en el móvil, ver la dirección y apuntar lo que ha hecho, sin tener que navegar por presupuestos o facturas.
-
----
-
-## La solución
-
-La oficina envía el presupuesto, comprueba su estado y, al aceptarse, puede preparar el trabajo y asignar una visita. El técnico la abre en «Mi jornada» y deja en el parte las comprobaciones, notas y fotos. La oficina ya tiene esa información para revisar qué falta por facturar y qué facturas siguen por cobrar.
-
-<figure class="not-prose my-8 grid items-center gap-5 rounded-2xl bg-muted/35 p-4 sm:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] sm:p-6">
+<figure class="not-prose my-8 overflow-hidden rounded-3xl border border-muted bg-muted/35">
   <Image
-    src={parte}
-    alt="Parte de visita de Menos Líos en el móvil con lista de comprobaciones, notas y estado de guardado de ejemplo"
+    src={quotes}
+    alt="Listado de presupuestos con filtros de seguimiento y estados de aceptación"
+    widths={[480, 800, 1200, 1600]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">De la aceptación a la agenda.</strong>
+    La oficina ve qué presupuestos esperan respuesta y puede preparar la visita cuando se acepta el trabajo.
+  </figcaption>
+</figure>
+
+<figure class="not-prose my-8 grid items-center gap-5 rounded-2xl border border-muted bg-muted/35 p-4 sm:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] sm:p-6">
+  <Image
+    src={report}
+    alt="Parte de visita en el móvil con comprobaciones y notas del técnico"
     widths={[260, 390]}
     sizes="(min-width: 640px) 15rem, 75vw"
     class="mx-auto h-auto w-full max-w-[15rem] rounded-2xl"
@@ -75,36 +54,29 @@ La oficina envía el presupuesto, comprueba su estado y, al aceptarse, puede pre
     decoding="async"
   />
   <figcaption class="text-sm leading-relaxed text-muted-foreground">
-    <strong class="block text-base text-foreground">El parte se hace en la visita.</strong>
-    La vista móvil muestra la lista de comprobaciones, las notas y el estado de guardado. Captura de
-    la aplicación con datos de ejemplo.
+    <strong class="mb-1 block text-base text-foreground">El parte se hace durante la visita.</strong>
+    El técnico abre el trabajo en «Mi jornada» y añade comprobaciones, notas y fotos. Si una foto queda sin enviar por falta de conexión, puede retomar el borrador y reintentar el envío.
   </figcaption>
 </figure>
 
-Para el trabajo en ruta, el borrador se puede retomar en el mismo dispositivo. Si una foto queda pendiente por falta de conexión, la aplicación distingue ese estado de un envío confirmado y permite reintentarlo.
-
-<figure class="not-prose my-8 space-y-3">
+<figure class="not-prose my-8 overflow-hidden rounded-3xl border border-muted bg-muted/35">
   <Image
-    src={cobros}
-    alt="Listado de facturas de Menos Líos filtrado por importe pendiente, con vencimientos y opción de registrar un cobro"
-    widths={[480, 800, 1080]}
-    sizes="(min-width: 1024px) 57rem, 100vw"
-    class="h-auto w-full rounded-2xl"
+    src={receipts}
+    alt="Facturas pendientes de cobro con importe y vencimiento"
+    widths={[480, 800, 1200, 1600]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="block h-auto w-full"
     loading="lazy"
     decoding="async"
   />
-  <figcaption class="text-sm text-muted-foreground">
-    La oficina distingue el saldo pendiente de lo ya vencido. Datos de ejemplo.
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">De la factura al saldo pendiente.</strong>
+    La oficina puede ver qué facturas han vencido y registrar un cobro sin cruzar listados.
   </figcaption>
 </figure>
 
----
+## Qué cambia en el día a día
 
-## Resultados
+La oficina sabe qué visitas siguen sin asignar y qué trabajos quedan por facturar. El técnico abre lo que le toca hacer hoy sin pasar por presupuestos ni facturas.
 
-- **Presupuestos con estado visible.** La oficina distingue los que esperan respuesta de los ya aceptados antes de planificar.
-- **Agenda operativa.** Las visitas sin asignar quedan separadas de las que ya tienen fecha y responsable.
-- **Partes desde el móvil.** Las comprobaciones, notas y fotos quedan asociadas a la visita.
-- **Seguimiento de cobros.** Los cobros registrados actualizan el saldo pendiente sin tener que cruzar listados.
-
-[Ver Menos Líos y probar el recorrido de ejemplo](https://www.menoslios.com/#demo-producto).
+Las capturas muestran la aplicación con datos de ejemplo. [Ver Menos Líos y probar el recorrido de ejemplo](https://www.menoslios.com/#demo-producto).

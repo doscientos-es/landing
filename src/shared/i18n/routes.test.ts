@@ -30,7 +30,6 @@ it('resolves equivalent pages by key and excludes drafts', () => {
       projects: '/en/projects',
       automation: '/en/automation',
       about: '/en/about',
-      industrialCase: '/en/projects/gruas-del-valles',
       contact: '/en/contact',
       reviews: '/en/opiniones',
       customSoftware: '/en/software-a-medida-para-empresas',
@@ -102,7 +101,19 @@ it('maps commercial links and the translated case without inventing unpublished 
   expect(localizedPath('/projects?ref=home#showcase', locale)).toBe(
     '/ca/projectes?ref=home#showcase',
   )
-  expect(localizedPath('/projects/gruas-del-valles', locale)).toBe('/ca/projectes/gruas-del-valles')
+  expect(route(site('/ca/projectes/gruas-del-valles'))).toMatchObject({
+    locale: { code: 'ca' },
+    projectId: 'gruas-del-valles',
+  })
+  expect(
+    switchRoutes(
+      site('/projects/gruas-del-valles'),
+      new Map([
+        ['ca', '/ca/projectes/gruas-del-valles'],
+        ['es', '/projects/gruas-del-valles'],
+      ]),
+    )[0],
+  ).toMatchObject({ href: '/ca/projectes/gruas-del-valles', equivalent: true })
   expect(localizedPath('/contact?ref=menu', locale)).toBe('/ca/contacte?ref=menu')
   expect(contactPath(locale, 'opinions & contact')).toBe('/ca/contacte?ref=opinions+%26+contact')
   expect(localizedPath('/projects/bitacora', locale)).toBe('/projects/bitacora')

@@ -1,0 +1,55 @@
+---
+status: published
+sourceRevision: '98440d37b3d3c0a61a9efe9e92d18fb33ccbdb9d5a201dc49c3bf887d5553fea'
+title: 'Un web i una presentació comercial per a Grúas del Vallès'
+summary: 'El web reuneix la flota, els serveis i les zones de cobertura. La presentació ajuda l’equip comercial a explicar la capacitat de l’empresa en reunions i licitacions.'
+seoTitle: 'Grúas del Vallès | Web i presentació comercial industrial'
+metaDescription: 'Cas de Grúas del Vallès: disseny web, presentació comercial i imatges de maniobres reals per explicar la flota, els serveis i l’abast de l’empresa.'
+services:
+  - 'Estratègia web'
+  - 'Disseny i desenvolupament'
+  - 'Presentació comercial'
+  - 'Vídeo'
+---
+
+import { Image, getImage } from 'astro:assets'
+import drone from '../../../assets/media/projects/gruas-del-valles/dron-1.avif'
+import machinery from '../../../assets/media/projects/gruas-del-valles/landing-maquinaria.avif'
+import showcasePosterSource from '../../../assets/media/projects/gruas-del-valles/showcase-poster.jpg'
+
+export const showcasePoster = await getImage({ src: showcasePosterSource, format: 'webp', width: 1280 })
+
+## El repte: mostrar quina grua encaixa en cada maniobra
+
+Quan una empresa ha de contractar una grua, ha de saber **quines maniobres cobreix el proveïdor, de quin equip disposa i com demanar pressupost**. A Grúas del Vallès, aquesta informació estava repartida entre el web, fitxes, fotos i documents comercials.
+
+## El web per trobar el servei; la presentació per explicar-lo
+
+El nou web ordena els serveis, la flota i les zones de cobertura perquè el visitant es pugui orientar abans de contactar. La presentació comercial aprofita el mateix material per explicar la capacitat de l’empresa en reunions i licitacions.
+<figure class="not-prose my-8 space-y-3">
+  <video class="block aspect-video h-auto w-full rounded-2xl bg-foreground"
+    width="1920" height="1080" poster={showcasePoster.src} preload="none" controls muted playsinline
+    aria-describedby="gruas-del-valles-showcase-caption">
+    <source src="/projects/gruas-del-valles/showcase.webm" type="video/webm" />
+    <source src="/projects/gruas-del-valles/showcase.mp4" type="video/mp4" />
+    <a href="/projects/gruas-del-valles/showcase.mp4">Descarrega el vídeo (MP4)</a>
+  </video>
+  <figcaption id="gruas-del-valles-showcase-caption" class="text-sm text-muted-foreground">Recorregut de 36 segons, sense àudio: portada, flota, serveis, cobertura per ciutat i comarca i vista mòbil.</figcaption>
+</figure>
+
+<div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+<figure class="not-prose m-0 overflow-hidden rounded-2xl bg-muted/35">
+  <Image src={machinery} alt="Pàgina de maquinària amb el catàleg de grues" loading="lazy"
+    widths={[480, 800, 1200]} sizes="(min-width: 1030px) 460px, (min-width: 640px) 42vw, 94vw" class="w-full h-auto" />
+  <figcaption class="px-4 py-3 text-sm text-muted-foreground">L’apartat de maquinària reuneix la flota en un punt de consulta.</figcaption>
+</figure>
+<figure class="not-prose m-0 overflow-hidden rounded-2xl bg-muted/35">
+  <Image src={drone} alt="Vista aèria d’una maniobra de Grúas del Vallès" loading="lazy"
+    widths={[480, 800, 1200]} sizes="(min-width: 1030px) 460px, (min-width: 640px) 42vw, 94vw" class="w-full h-auto" />
+  <figcaption class="px-4 py-3 text-sm text-muted-foreground">Les fotografies de maniobres reals mostren l’escala de la feina.</figcaption>
+</figure>
+</div>
+
+## Què va canviar per a l’equip comercial
+
+El client pot consultar la flota i arribar a la sol·licitud de pressupost des del web. En una reunió, l’equip té una presentació per ampliar la informació sense haver-la de reconstruir a partir de diverses fitxes.

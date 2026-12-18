@@ -5,7 +5,6 @@ import Diagnostic from "~/components/pages/Diagnostic.astro";
 import Projects from "~/components/pages/Projects.astro";
 import Automation from "~/components/pages/Automation.astro";
 import About from "~/components/pages/About.astro";
-import IndustrialCase from "~/components/pages/IndustrialCase.astro";
 import Thanks from "~/components/pages/Thanks.astro";
 import Contact from "~/components/pages/Contact.astro";
 import Reviews from "~/components/pages/Reviews.astro";
@@ -17,6 +16,6 @@ export function getStaticPaths(){
 }
 interface Props {page:Page}
 const { page } = Astro.props;
-const View={home:Home,diagnostic:Diagnostic,thanks:Thanks,projects:Projects,automation:Automation,about:About,industrialCase:IndustrialCase,contact:Contact,reviews:Reviews,customSoftware:CommercialService,spreadsheetMigration:CommercialService}[page];
+const View={home:Home,diagnostic:Diagnostic,thanks:Thanks,projects:Projects,automation:Automation,about:About,contact:Contact,reviews:Reviews,customSoftware:CommercialService,spreadsheetMigration:CommercialService}[page];
 ---
 <View />

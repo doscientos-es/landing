@@ -1,98 +1,88 @@
 ---
-title: 'Modernizar la gestión sin frenar la operación'
-summary: 'Migramos el sistema de gestión de palés de IFCO de una plataforma legacy a una arquitectura moderna, manteniendo cero interrupciones durante la transición.'
-seoTitle: 'IFCO Systems | Migración de un sistema legacy de gestión'
-metaDescription: 'Migración del sistema de gestión de palés de IFCO desde una plataforma legacy a una arquitectura moderna, con cero interrupciones en la transición.'
+title: "Migrar un sistema de trazabilidad sin detener la logística"
+summary: "IFCO necesitaba renovar el sistema que seguía el recorrido de sus palés reutilizables. Lo migramos por fases para que el equipo pudiera seguir registrando movimientos durante el cambio."
+seoTitle: "IFCO Systems | Migración del sistema de trazabilidad de palés"
+metaDescription: "Migración por fases del sistema de trazabilidad de palés reutilizables de IFCO, con funcionamiento en paralelo y comprobación del histórico."
 available: true
-link: ''
-client: 'IFCO Systems'
-endedAt: '2024-03-31'
+link: ""
+client: "IFCO Systems"
+endedAt: "2024-03-31"
 timeline: 8
-color: '#017e49'
+color: "#017e49"
 services_provided:
-  - Backend
-  - Database
-  - Web
-cover: '../../assets/media/projects/ifco/showcase.webp'
-logo: '../../assets/media/projects/ifco/logo.svg'
+  - Migración de sistemas
+  - Trazabilidad
+  - Integraciones
+cover: "../../assets/media/projects/ifco/showcase.webp"
+logo: "../../assets/media/projects/ifco/logo.svg"
 ---
 
-import { Image } from 'astro:assets'
+import { Image } from "astro:assets";
+import cycle from "../../assets/media/projects/ifco/graph.webp";
+import mobile from "../../assets/media/projects/ifco/hand.webp";
 
-import graphView from '../../assets/media/projects/ifco/graph.webp'
-import handView from '../../assets/media/projects/ifco/hand.webp'
-import showcaseView from '../../assets/media/projects/ifco/showcase.webp'
+## El reto: cambiar el sistema sin perder de vista los palés
 
-**IFCO Systems** gestiona más de **300 millones de palés reutilizables** en todo el mundo. Su sistema de trazabilidad — quién tiene cada palé, dónde está, cuándo vuelve — corría sobre una plataforma legacy que ya no escalaba y cuyos fallos impactaban directamente en la cadena de suministro de sus clientes.
+IFCO debía saber quién tenía cada palé, dónde estaba y cuándo volvería. Tanto su equipo como clientes con integraciones propias dependían de esa información. No bastaba con trasladar los datos: durante la migración seguían entrando movimientos nuevos.
 
-Cada palé que no se puede registrar en el sistema es un palé perdido para un cliente en algún punto de Europa. El margen de tolerancia a downtime era cero.
+<figure class="not-prose my-8 overflow-hidden rounded-2xl bg-muted/40 p-3">
+  <Image
+    src={cycle}
+    alt="Diagrama de IFCO con el ciclo de entrega, recogida, lavado y reutilización de sus unidades logísticas"
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 900px, 92vw"
+    loading="lazy"
+    decoding="async"
+    class="w-full h-auto rounded-xl"
+  />
+  <figcaption class="px-2 pt-3 pb-1 text-sm text-muted-foreground">
+    El sistema debía seguir dando visibilidad al ciclo de reutilización mientras
+    cambiaba la tecnología que lo sostenía.
+  </figcaption>
+</figure>
 
-**Migramos el sistema completo a una arquitectura moderna sin parar las operaciones ni un día.**
+## El cambio se hizo módulo a módulo
 
-<Image
-  src={showcaseView}
-  alt="IFCO Systems - Plataforma de trazabilidad de palés reutilizables"
-  class="rounded-2xl my-6"
-/>
+<ol class="not-prose my-7 grid gap-3 sm:grid-cols-3">
+  <li class="rounded-xl border border-muted bg-muted/35 px-4 py-4">
+    <strong class="block">1. Revisar</strong>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+      Identificamos las operaciones críticas y las conexiones que dependían del
+      sistema anterior.
+    </p>
+  </li>
+  <li class="rounded-xl border border-muted bg-muted/35 px-4 py-4">
+    <strong class="block">2. Contrastar</strong>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+      Mantuvimos ambos sistemas en paralelo y comparamos sus datos antes de
+      traspasar cada módulo.
+    </p>
+  </li>
+  <li class="rounded-xl border border-muted bg-muted/35 px-4 py-4">
+    <strong class="block">3. Transferir</strong>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+      Pasamos el histórico y documentamos las interfaces para que los clientes
+      pudieran seguir conectados.
+    </p>
+  </li>
+</ol>
 
-<div class="not-prose grid grid-cols-2 sm:grid-cols-3 gap-4 my-8 p-5 rounded-2xl border border-muted bg-accent/40">
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">0</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      interrupciones de servicio
-    </span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">100%</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      datos históricos migrados
-    </span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">-60%</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      tiempo de respuesta
-    </span>
-  </div>
-</div>
+<figure class="not-prose my-8 overflow-hidden rounded-2xl bg-muted/40 p-3">
+  <Image
+    src={mobile}
+    alt="Pantalla de MyIFCO con los artículos registrados tras escanear un palé"
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 900px, 92vw"
+    loading="lazy"
+    decoding="async"
+    class="w-full h-auto rounded-xl"
+  />
+  <figcaption class="px-2 pt-3 pb-1 text-sm text-muted-foreground">
+    El registro de un movimiento es el punto de partida para saber dónde está
+    cada unidad y cuándo debe volver.
+  </figcaption>
+</figure>
 
----
+## Qué cambió para el equipo
 
-## El problema
-
-**El reto real de una migración de este calibre no es técnico, es operativo.** El sistema legacy procesaba miles de movimientos de palés al día en varios países, con clientes que dependían de su API para sus propias operaciones logísticas.
-
-Ningún cliente podía notar el cambio. Ningún dato histórico podía perderse. Ninguna ventana de mantenimiento era aceptable.
-
----
-
-## La solución
-
-Diseñamos una **migración en fases con sistemas en paralelo**. El legacy seguía operando mientras el nuevo iba tomando el relevo módulo a módulo, con reconciliación de datos continua entre ambos para detectar cualquier divergencia antes de que llegara a cliente.
-
-<Image
-  src={graphView}
-  alt="IFCO Systems - Trazabilidad de palés en tiempo real en la nueva arquitectura"
-  class="rounded-2xl my-6"
-/>
-
-El trabajo cubrió cuatro frentes: **auditoría** del sistema legacy mapeando dependencias y puntos críticos; **nueva arquitectura escalable** con separación clara de responsabilidades; **migración de base de datos** con cero pérdida de histórico; y un **sistema de trazabilidad en tiempo real** con alertas automáticas y APIs documentadas para las integraciones de clientes.
-
-<Image
-  src={handView}
-  alt="IFCO Systems - Operaciones logísticas con palés reutilizables en planta"
-  class="rounded-2xl my-6"
-/>
-
----
-
-## Resultados
-
-- **0 interrupciones** durante los 8 meses de migración
-- **100% de datos históricos** migrados sin pérdida
-- **-60% en tiempo de respuesta** respecto al sistema legacy
-- **Cobertura en tiempo real** para operaciones en múltiples países europeos
-
----
-
-> Migrar un sistema crítico en producción sin parar las operaciones es lo más difícil que existe en ingeniería de software. El equipo lo ejecutó exactamente así.
+El equipo pudo seguir registrando movimientos durante la transición. En el sistema renovado, dispone de seguimiento en tiempo real y avisos automáticos, además del histórico que ya consultaba.

@@ -639,8 +639,8 @@ function observeJourney() {
       )
         return
       if (link.origin !== window.location.origin) return
-      const page = route(new URL(link.href)).page
-      const isCommercialPage = page && page !== 'home' && page !== 'thanks'
+      const { page, projectId } = route(new URL(link.href))
+      const isCommercialPage = projectId || (page && page !== 'home' && page !== 'thanks')
       if (
         !isCommercialPage &&
         !/^\/(contact|diagnostico|projects|automatizacion-procesos|open-source|recursos|sobre-nosotros|packs)(\/|$)/.test(

@@ -1,96 +1,71 @@
 ---
-title: 'Facturación integrada para un ERP de logística'
-summary: 'Construimos el módulo de facturación completo para un ERP de logística y aduanas: cálculo fiscal automático, generación de PDFs y contabilización sin intervención manual.'
-seoTitle: 'BitácoraERP | Módulo de facturación para ERP de logística'
-metaDescription: 'Módulo de facturación para un ERP de logística y aduanas: cálculo fiscal automático, generación de PDFs y contabilización sin intervención manual.'
+title: "De la operación logística a la factura, en el mismo ERP"
+summary: "Bitácora ya gestionaba logística y aduanas en su ERP. Añadimos la facturación para que el equipo pudiera calcular impuestos, emitir y contabilizar sin rehacer el trabajo a mano."
+seoTitle: "BitácoraERP | Módulo de facturación para logística y aduanas"
+metaDescription: "Cómo integramos la facturación en BitácoraERP: tarifas por cliente y zona, IVA e IGIC, facturas agrupadas y contabilización automática."
 available: true
-link: ''
-client: 'Bitácora'
-endedAt: '2022-11-30'
+link: ""
+client: "Bitácora"
+endedAt: "2022-11-30"
 timeline: 5
-color: '#388E3C'
+color: "#388E3C"
 services_provided:
-  - Web
-  - Backend
-  - Database
-cover: '../../assets/media/projects/bitacora/admin.webp'
-logo: '../../assets/media/projects/bitacora/logo.svg'
+  - Facturación
+  - Integración con ERP
+  - Contabilidad
+cover: "../../assets/media/projects/bitacora/admin.webp"
+logo: "../../assets/media/projects/bitacora/logo.svg"
 ---
 
-import { Image } from 'astro:assets'
+import { Image } from "astro:assets";
+import erp from "../../assets/media/projects/bitacora/crm.webp";
 
-import adminView from '../../assets/media/projects/bitacora/admin.webp'
-import crmView from '../../assets/media/projects/bitacora/crm.webp'
-import phoneView from '../../assets/media/projects/bitacora/phone.webp'
+## El trabajo seguía fuera del ERP
 
-**BitácoraERP** es un sistema especializado en logística, tránsito y gestión aduanera utilizado por empresas que mueven cientos de operaciones al mes. Cuando llegamos, la facturación se hacía a mano: alguien calculaba impuestos, emitía documentos y los registraba en contabilidad uno a uno.
+Bitácora tenía los datos de las operaciones en su sistema, pero para facturarlas el equipo calculaba los impuestos, preparaba cada documento y lo registraba en contabilidad por separado. Con clientes, zonas e impuestos distintos, el cierre obligaba a repasar las mismas operaciones varias veces.
 
-Con el volumen real de operaciones, eso era insostenible y una fuente constante de errores fiscales.
+<figure class="not-prose my-8 overflow-hidden rounded-2xl bg-muted/40 p-3">
+  <Image
+    src={erp}
+    alt="Vista de cotizaciones y servicios en BitácoraERP, con los datos del listado difuminados"
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 900px, 92vw"
+    loading="lazy"
+    decoding="async"
+    class="w-full h-auto rounded-xl"
+  />
+  <figcaption class="px-2 pt-3 pb-1 text-sm text-muted-foreground">
+    El módulo se integró en el ERP de logística y aduanas que el equipo ya
+    utilizaba.
+  </figcaption>
+</figure>
 
-**Diseñamos e implementamos el módulo de facturación completo desde cero, integrado con el resto del ERP.**
+## Un solo recorrido para facturar
 
-<Image
-  src={adminView}
-  alt="BitácoraERP - Panel de administración del módulo de facturación para logística y aduanas"
-  class="rounded-2xl my-6"
-/>
+<ol class="not-prose my-7 grid gap-3 sm:grid-cols-3">
+  <li class="rounded-xl border border-muted bg-muted/35 px-4 py-4">
+    <strong class="block">1. Calcular</strong>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+      El sistema toma la tarifa del cliente y aplica el IVA o el IGIC que
+      corresponde.
+    </p>
+  </li>
+  <li class="rounded-xl border border-muted bg-muted/35 px-4 py-4">
+    <strong class="block">2. Emitir</strong>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+      Prepara facturas individuales o agrupa operaciones por cliente o periodo.
+      Cada factura conserva su numeración.
+    </p>
+  </li>
+  <li class="rounded-xl border border-muted bg-muted/35 px-4 py-4">
+    <strong class="block">3. Registrar</strong>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+      Genera el PDF o el XML, permite el envío por correo y deja la factura
+      registrada en contabilidad.
+    </p>
+  </li>
+</ol>
 
-<div class="not-prose grid grid-cols-2 sm:grid-cols-3 gap-4 my-8 p-5 rounded-2xl border border-muted bg-accent/40">
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">0</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">errores fiscales</span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">100%</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      facturas contabilizadas auto
-    </span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">3</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      formatos de exportación
-    </span>
-  </div>
-</div>
+## Qué cambió en el cierre
 
----
-
-## El problema
-
-**El reto no era generar facturas, era hacerlo correctamente.** IVA peninsular, IGIC canario, tarifas distintas por cliente y zona, numeración correlativa, integración automática con contabilidad. Un error en cualquier punto rompía el cierre fiscal del mes.
-
-En logística y aduanas, los errores de facturación no son solo molestia administrativa: tienen consecuencias legales reales y bloquean operaciones de clientes.
-
----
-
-## La solución
-
-Construimos una arquitectura modular que soporta facturación **individual y agrupada** por cliente o periodo. El cálculo fiscal es automático y aplica la normativa vigente — IVA, IGIC, tarifas por zona — sin que nadie tenga que pensar en ello.
-
-<Image
-  src={crmView}
-  alt="BitácoraERP - Gestión de clientes y tarifas configurables por zona"
-  class="rounded-2xl my-6"
-/>
-
-El módulo cubre el flujo completo: cálculo fiscal automático, generación de PDFs con layout fiscal listo para imprimir, exportación en PDF/XML/email según el cliente, y contabilización automática sin intervención manual. Cada documento queda con numeración correlativa y trazabilidad completa.
-
-<Image
-  src={phoneView}
-  alt="BitácoraERP - Acceso móvil al módulo de facturación"
-  class="rounded-2xl my-6"
-/>
-
----
-
-## Resultados
-
-- **0 errores fiscales** desde la implantación del módulo
-- **100% de facturas** contabilizadas automáticamente, sin intervención manual
-- **3 formatos de exportación** (PDF, XML, email) según requisitos del cliente
-- **Cierre mensual** reducido de una tarde entera a minutos
-
----
-
-> Antes tardábamos una tarde entera en cerrar la facturación mensual. Ahora es cosa de minutos.
+El equipo dejó de transcribir cada operación a contabilidad. Ahora puede seguir la factura desde el mismo sistema que gestiona el trabajo, sin cruzar un listado de operaciones con otro de documentos emitidos.

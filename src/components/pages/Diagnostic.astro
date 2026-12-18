@@ -11,15 +11,17 @@ import { branding } from "~/config/branding";
 import MainLayout from "~/layouts/MainLayout.astro";
 
 
-import {localizedPath, route, spanish} from "~/shared/i18n/routes";
+import {route, spanish} from "~/shared/i18n/routes";
 import {getDiagnostic, getProjectsCopy} from "~/shared/i18n/content";
+import { localizeProjectLink, projectTranslationsFor } from "~/features/projects/model/project-translations";
 const {locale}=route(Astro.url);
+const translations = await projectTranslationsFor(locale);
 const t=await getDiagnostic(locale.code);
 const {title,description,steps,examples,deliverables,fitSignals,faqs}=t;
 const destinations=["/projects/optinergia","/projects/bitacora","/projects/flatmatch"];
 const otherLanguage = (await getProjectsCopy(locale.code)).otherLanguage;
 const proofCases = t.proofCases.map((c, i) => {
-  const href = localizedPath(destinations[i], locale);
+  const href = localizeProjectLink(destinations[i], locale, translations);
   return { ...c, href, inSpanish: locale !== spanish && href === destinations[i] };
 });
 import {getForm} from "~/shared/i18n/content";

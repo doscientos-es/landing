@@ -1,0 +1,82 @@
+---
+status: published
+sourceRevision: 'd06784b3215e0f7e5a3919a8e9fe68fe608bafca5f9d6eae4edb97b86928d68d'
+title: "Migrar un sistema de traçabilitat sense aturar la logística"
+summary: "IFCO necessitava renovar el sistema que seguia el recorregut dels seus palets reutilitzables. El vam migrar per fases perquè l’equip pogués continuar registrant moviments durant el canvi."
+seoTitle: "IFCO Systems | Migració del sistema de traçabilitat de palets"
+metaDescription: "Migració per fases del sistema de traçabilitat de palets reutilitzables d’IFCO, amb funcionament en paral·lel i comprovació de l’històric."
+services:
+  - Migració de sistemes
+  - Traçabilitat
+  - Integracions
+---
+
+import { Image } from "astro:assets";
+import cycle from "../../../assets/media/projects/ifco/graph.webp";
+import mobile from "../../../assets/media/projects/ifco/hand.webp";
+
+## El repte: canviar de sistema sense perdre de vista els palets
+
+IFCO havia de saber qui tenia cada palet, on era i quan tornaria. Tant el seu equip com els clients amb integracions pròpies depenien d’aquesta informació. No n’hi havia prou de traslladar les dades: durant la migració continuaven entrant moviments nous.
+
+<figure class="not-prose my-8 overflow-hidden rounded-2xl bg-muted/40 p-3">
+  <Image
+    src={cycle}
+    alt="Diagrama d’IFCO amb el cicle de lliurament, recollida, rentat i reutilització de les unitats logístiques"
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 900px, 92vw"
+    loading="lazy"
+    decoding="async"
+    class="w-full h-auto rounded-xl"
+  />
+  <figcaption class="px-2 pt-3 pb-1 text-sm text-muted-foreground">
+    El sistema havia de seguir mostrant el cicle de reutilització mentre
+    canviava la tecnologia que el sostenia.
+  </figcaption>
+</figure>
+
+## El canvi es va fer mòdul a mòdul
+
+<ol class="not-prose my-7 grid gap-3 sm:grid-cols-3">
+  <li class="rounded-xl border border-muted bg-muted/35 px-4 py-4">
+    <strong class="block">1. Revisar</strong>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+      Vam identificar les operacions crítiques i les connexions que depenien del
+      sistema anterior.
+    </p>
+  </li>
+  <li class="rounded-xl border border-muted bg-muted/35 px-4 py-4">
+    <strong class="block">2. Contrastar</strong>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+      Vam mantenir tots dos sistemes en paral·lel i en vam comparar les dades
+      abans de traspassar cada mòdul.
+    </p>
+  </li>
+  <li class="rounded-xl border border-muted bg-muted/35 px-4 py-4">
+    <strong class="block">3. Transferir</strong>
+    <p class="mt-1 text-sm leading-relaxed text-muted-foreground">
+      Vam traslladar l’històric i vam documentar les interfícies perquè els
+      clients poguessin continuar connectats.
+    </p>
+  </li>
+</ol>
+
+<figure class="not-prose my-8 overflow-hidden rounded-2xl bg-muted/40 p-3">
+  <Image
+    src={mobile}
+    alt="Pantalla de MyIFCO amb els articles registrats després d’escanejar un palet"
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 900px, 92vw"
+    loading="lazy"
+    decoding="async"
+    class="w-full h-auto rounded-xl"
+  />
+  <figcaption class="px-2 pt-3 pb-1 text-sm text-muted-foreground">
+    El registre d’un moviment és el punt de partida per saber on és cada unitat
+    i quan ha de tornar.
+  </figcaption>
+</figure>
+
+## Què va canviar per a l’equip
+
+L’equip va poder continuar registrant moviments durant el canvi. Amb el sistema renovat disposa de seguiment en temps real i avisos automàtics, a més de l’històric que ja consultava.

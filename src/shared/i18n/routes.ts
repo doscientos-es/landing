@@ -7,7 +7,6 @@ export const pages = [
   'projects',
   'automation',
   'about',
-  'industrialCase',
   'contact',
   'reviews',
   'customSoftware',
@@ -32,7 +31,6 @@ export const registry = [
       projects: '/ca/projectes',
       automation: '/ca/automatitzacio-processos',
       about: '/ca/qui-som',
-      industrialCase: '/ca/projectes/gruas-del-valles',
       contact: '/ca/contacte',
       reviews: '/ca/opinions',
       customSoftware: '/ca/programari-a-mida',
@@ -52,7 +50,6 @@ export const registry = [
       projects: '/projects',
       automation: '/automatizacion-procesos',
       about: '/sobre-nosotros',
-      industrialCase: '/projects/gruas-del-valles',
       contact: '/contact',
       reviews: '/opiniones',
       customSoftware: '/software-a-medida-para-empresas',
@@ -89,6 +86,11 @@ export function routePath(pathname: string) {
   for (const locale of locales) {
     const page = pages.find((key) => locale.routes[key].replace(/\/$/, '') === path)
     if (page) return { locale, page, path: locale.routes[page] }
+    if (path.startsWith(locale.routes.projects + '/')) {
+      const projectId = path.slice(locale.routes.projects.length + 1)
+      if (/^[a-z0-9]+(?:[-/][a-z0-9]+)*$/.test(projectId))
+        return { locale, page: undefined, path, projectId }
+    }
   }
   return { locale: spanish, page: undefined, path: path || '/' }
 }
@@ -102,18 +104,20 @@ export function contactPath(locale: Locale, ref?: string) {
   return locale.routes.contact + query
 }
 
-export function switchRoutes(url: URL) {
+export function switchRoutes(url: URL, equivalents: ReadonlyMap<string, string> = new Map()) {
   const { locale, page } = route(url)
   return locales.map((target) => ({
     code: target.code,
     label: target.label,
     current: target.code === locale.code,
-    equivalent: Boolean(page),
-    href: page
-      ? target.routes[page]
-      : target.code === locale.code
-        ? url.pathname
-        : target.routes.home,
+    equivalent: Boolean(page || equivalents.has(target.code)),
+    href:
+      equivalents.get(target.code) ??
+      (page
+        ? target.routes[page]
+        : target.code === locale.code
+          ? url.pathname
+          : target.routes.home),
   }))
 }
 

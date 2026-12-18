@@ -3,6 +3,7 @@
 // all pages through the use of the <BaseHead /> component.
 import { ClientRouter } from "astro:transitions";
 import {route, locales, spanish} from "~/shared/i18n/routes";
+import {projectLanguageLinks} from "~/features/projects/model/project-translations";
 import { getMetadata } from "../shared/lib/constants";
 import "../styles/global.css";
 // Section/title scroll-reveal styles (pure CSS). Loaded after global.css so
@@ -29,7 +30,8 @@ const {
 } = Astro.props;
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
-const alternateUrl=new URL(page ? spanish.routes[page] : path, Astro.site);
+const projectLinks = await projectLanguageLinks(Astro.url);
+const alternateUrl=new URL(page ? spanish.routes[page] : (projectLinks.get("es") ?? path), Astro.site);
 ---
 
 <!-- Global Metadata -->
@@ -81,7 +83,10 @@ const alternateUrl=new URL(page ? spanish.routes[page] : path, Astro.site);
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
 
-{page && locales.filter(l=>l!==spanish).map(l=><link rel="alternate" hreflang={l.code} href={new URL(l.routes[page],Astro.site)}/>)}
+{locales.filter(l=>l!==spanish).map(l=> {
+  const href = page ? l.routes[page] : projectLinks.get(l.code);
+  return href && <link rel="alternate" hreflang={l.code} href={new URL(href,Astro.site)}/>;
+})}
 <link rel="alternate" hreflang="es" href={alternateUrl} />
 <link rel="alternate" hreflang="x-default" href={alternateUrl} />
 

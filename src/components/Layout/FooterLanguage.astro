@@ -3,9 +3,11 @@ import Globe from "@lucide/astro/icons/globe";
 import { getShell } from "~/shared/i18n/content";
 import { languagePreferenceKey, route, switchRoutes } from "~/shared/i18n/routes";
 
+import { projectLanguageLinks } from "~/features/projects/model/project-translations";
+
 const { locale } = route(Astro.url);
 const { language } = await getShell(locale.code);
-const options = switchRoutes(Astro.url);
+const options = switchRoutes(Astro.url, await projectLanguageLinks(Astro.url));
 ---
 
 <nav aria-label={language} class="languages" data-language-switch={languagePreferenceKey}>

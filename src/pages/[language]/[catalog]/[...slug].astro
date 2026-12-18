@@ -1,0 +1,13 @@
+---
+import ProjectDetail from "~/components/pages/ProjectDetail.astro";
+import { publishedProjectTranslations } from "~/features/projects/model/project-translations";
+
+export async function getStaticPaths() {
+  return (await publishedProjectTranslations()).map(({ locale, project, translation }) => {
+    const [language, catalog] = locale.routes.projects.slice(1).split("/");
+    if (!language || !catalog) throw new Error("Invalid localized projects route: " + locale.routes.projects);
+    return { params: { language, catalog, slug: project.id }, props: { project, translation } };
+  });
+}
+---
+<ProjectDetail {...Astro.props} />

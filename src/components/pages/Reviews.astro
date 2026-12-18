@@ -3,13 +3,15 @@ import AppLogo from "~/components/ui/AppLogo.astro";
 import { Image } from "astro:assets";
 import UpRightArrow from "~/components/ui/UpRightArrow.astro";
 import { getReviews, getProjectsCopy } from "~/shared/i18n/content";
-import { contactPath, localizedPath, route } from "~/shared/i18n/routes";
+import { contactPath, route } from "~/shared/i18n/routes";
 import { branding } from "~/config/branding";
 import MainLayout from "~/layouts/MainLayout.astro";
 import { testimonials } from "~/data/testimonials";
 import { serializeJsonLd } from "~/shared/lib/schema/jsonLd";
 
+import { localizeProjectLink, projectTranslationsFor } from "~/features/projects/model/project-translations";
 const { locale, path } = route(Astro.url);
+const translations = await projectTranslationsFor(locale);
 const [t, { otherLanguage }] = await Promise.all([getReviews(locale.code), getProjectsCopy(locale.code)]);
 const baseUrl = "https://doscientos.es";
 
@@ -66,7 +68,7 @@ const schema = {
     <ul class="space-y-10">
       {
         testimonials.map((testimonial) => {
-          const href = testimonial.href && localizedPath(testimonial.href, locale);
+          const href = testimonial.href && localizeProjectLink(testimonial.href, locale, translations);
           const isSpanishCase = locale.code === "ca" && href === testimonial.href;
           const google = testimonial.attribution.includes("Google");
           const [quoteBefore, ...quoteAfter] = testimonial.quote.split(

@@ -261,3 +261,22 @@ Antes de publicar, ejecuta `pnpm test:build` localmente.
 ## 👀 Más información
 
 Consulta la [documentación de Astro](https://docs.astro.build) para más detalles.
+
+### Traducir un caso de proyecto
+
+El original en castellano vive en `src/content/projects/<slug>.mdx`. Añade
+`src/content/project-translations/<idioma>/<slug>.mdx` con el mismo slug. Copia el encabezado
+del caso de Grúas como referencia: define el título, resumen y servicios traducidos, el cuerpo
+y, si aportan, las preguntas frecuentes. Las fotos de portada, el cliente y las fechas se toman
+del original. Las capturas internas apuntan a los mismos archivos, con su texto alternativo
+traducido. Evita repetir los datos del proyecto en el encabezado de la traducción.
+
+1. Deja `status: draft` mientras trabajas. No se genera una URL para el borrador.
+2. Una vez revisada, copia el resultado de `node scripts/project-source-revision.mjs <slug>`
+   a `sourceRevision` y cambia el estado a `published`.
+3. El build genera la URL, el selector de idioma, los enlaces alternativos SEO y el sitemap.
+   Si se edita el original, revisa la traducción antes de actualizar la huella. No renueves la
+   huella sin contrastar el contenido: el build detecta y bloquea traducciones desactualizadas.
+
+Para los casos sin traducción, el catálogo sigue enlazando al original con un aviso. No se
+duplican plantillas ni se crean alternates de versiones inexistentes.

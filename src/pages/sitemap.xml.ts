@@ -6,6 +6,8 @@ import { getCollection } from 'astro:content'
 import changelog from '~/data/changelog.json'
 import { commercialRoutes } from '~/data/commercialRoutes'
 import { packs } from '~/data/packs'
+import { projectPath } from '~/features/projects/model/project-paths'
+import { publishedProjectTranslations } from '~/features/projects/model/project-translations'
 import { locales, pages, spanish } from '~/shared/i18n/routes'
 import { getResourceCategories, resourceCategories } from '~/shared/lib/resourceCategories'
 
@@ -305,6 +307,12 @@ export const GET: APIRoute = async ({ site }) => {
       ),
     ...commercialRouteUrls,
     ...projectUrls,
+    ...(await publishedProjectTranslations()).map(({ locale, project, translation }) => ({
+      url: projectPath(locale, project.id).slice(1),
+      priority: '0.8',
+      changefreq: 'monthly',
+      lastmod: translation.filePath ? gitLastmod(translation.filePath) : FALLBACK_DATE,
+    })),
     ...blogUrls,
     ...resourceCategoryUrls,
     ...packUrls,

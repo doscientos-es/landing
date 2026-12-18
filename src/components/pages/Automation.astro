@@ -7,10 +7,13 @@ import AppLogo from "~/components/ui/AppLogo.astro";
 import { commercialRoutes } from "~/data/commercialRoutes";
 import MainLayout from "~/layouts/MainLayout.astro";
 
-import { getAutomation } from "~/shared/i18n/content";
-import { localizedPath, route } from "~/shared/i18n/routes";
+import { getAutomation, getProjectsCopy } from "~/shared/i18n/content";
+import { route } from "~/shared/i18n/routes";
 
+import { localizeProjectLink, projectTranslationsFor } from "~/features/projects/model/project-translations";
 const { locale } = route(Astro.url);
+const translations = await projectTranslationsFor(locale);
+const { otherLanguage } = await getProjectsCopy(locale.code);
 const t = await getAutomation(locale.code);
 const { title, description, faqs } = t;
 const flowApps = [
@@ -76,7 +79,7 @@ const diagnostic = (ref: string) => locale.routes.diagnostic + "?ref=" + ref;
       <div>
         <h2>{t.fromTo}</h2>
         <p>{t.caseText}</p>
-        <a href={localizedPath("/projects/bitacora", locale)} hreflang="es">{t.caseLink}</a>
+        <a href={localizeProjectLink("/projects/bitacora", locale, translations)} hreflang={translations.has("bitacora") ? locale.code : "es"}>{t.caseLink}{locale.code !== "es" && !translations.has("bitacora") && ` · ${otherLanguage}`}</a>
       </div>
     </section>
     <section class="pair team">

@@ -31,6 +31,30 @@ const projects = defineCollection({
     }),
 })
 
+const projectTranslations = defineCollection({
+  loader: glob({ base: './src/content/project-translations', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    status: z.enum(['draft', 'published']).default('draft'),
+    sourceRevision: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
+    title: z.string().trim().min(1),
+    summary: z.string().trim().min(1),
+    seoTitle: z.string().trim().min(1).optional(),
+    metaDescription: z.string().trim().min(1).optional(),
+    services: z.array(z.string().trim().min(1)).min(1),
+    faqs: z
+      .array(
+        z.object({
+          question: z.string().trim().min(1),
+          answer: z.string().trim().min(1),
+        }),
+      )
+      .optional(),
+  }),
+})
+
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
   schema: ({ image }) =>
@@ -75,4 +99,4 @@ export type ProjectMetadata = Awaited<ReturnType<typeof getCollection<'projects'
 export type BlogPost = InferEntrySchema<'blog'>
 export type BlogPostMetadata = typeof blog
 
-export const collections = { projects, blog }
+export const collections = { projects, projectTranslations, blog }

@@ -1,75 +1,64 @@
 ---
-title: 'Explorador web para descubrir patrimonio universitario'
-summary: 'Visualización interactiva WebGL de un grafo de conocimiento construido sobre 564 fotografías teatrales de Barcelona (1909-1935). Parte práctica del TFM de Sara Gálvez Torres en Humanidades Digitales (UAB) para la puesta en valor del patrimonio documental.'
-seoTitle: 'Explorador del Fondo Areñas | Grafo WebGL de patrimonio'
-metaDescription: 'Visualización WebGL de un grafo de conocimiento sobre 564 fotografías teatrales de Barcelona (1909-1935). TFM en Humanidades Digitales de la UAB.'
+title: 'Un explorador para descubrir la historia del teatro barcelonés'
+summary: 'Un explorador web conecta 564 fotografías teatrales de Barcelona, de 1909 a 1935. Es la parte práctica del TFM de Sara Gálvez Torres en Humanidades Digitales en la UAB.'
+seoTitle: 'Fondo Areñas | Exploración de fotografías teatrales de Barcelona'
+metaDescription: 'Explorador web de 564 fotografías de Rafael Areñas. Permite navegar por las relaciones del fondo teatral de Barcelona entre 1909 y 1935.'
 available: true
 client: 'Universitat Autònoma de Barcelona'
 endedAt: '2026-06-01'
 timeline: 3
 color: '#7c5c3a90'
-services_provided:
-  - Web
-  - Pipeline de datos
-  - Humanidades Digitales
 cover: '../../assets/media/projects/arenas/thumbnail.png'
 logo: '../../assets/media/projects/arenas/icon.svg'
+services_provided:
+  - 'Desarrollo web'
+  - 'Tratamiento de datos'
+  - 'Humanidades Digitales'
 ---
 
 import { Image } from 'astro:assets'
 
-import thumbnail from '../../assets/media/projects/arenas/home.png'
-import grafoNoFotos from '../../assets/media/projects/arenas/grafo-no-fotos.png'
-import grafoGephi from '../../assets/media/projects/arenas/grafo-gephi.png'
-import thumbnail2 from '../../assets/media/projects/arenas/thumbnail2.png'
+import explorer from '../../assets/media/projects/arenas/home.png'
+import relations from '../../assets/media/projects/arenas/grafo-no-fotos.png'
 
-Este proyecto nace como la materialización práctica del Trabajo de Final de Máster de **Sara Gálvez Torres** en la Universitat Autònoma de Barcelona. Durante su investigación en la **Fundación Instituto Amatller**, Sara identificó un corpus de 564 negativos de vidrio de Rafael Areñas que documentan la escena teatral barcelonesa entre 1909 y 1935. El reto era transformar una masa crítica de placas de vidrio en un **espacio de memoria viva y computable**.
+## El reto: descubrir relaciones entre fotografías
 
-<Image
-  src={thumbnail}
-  alt="Explorador del Fondo Areñas"
-  width={1000}
-  data-reveal
-  class={'rounded-4xl w-full bg-muted my-20!'}
-/>
+Sara Gálvez Torres identificó en la Fundación Instituto Amatller un conjunto de 564 negativos de vidrio de Rafael Areñas. Las fichas describían cada fotografía, pero seguir los hilos entre actores, teatros y compañías exigía consultar muchos registros por separado.
 
-La base teórica del proyecto aborda un problema estructural de la archivística tradicional: la dispersión semántica. Como señala Sara en su tesis, los catálogos convencionales suelen "secuestrar" la información en fichas aisladas. Una fotografía de Areñas no es solo una imagen; es el punto de intersección de un actor, un autor, un teatro y una compañía. Inspirándonos en las intuiciones de **René Huyghe** sobre el pensamiento visual asociativo, decidimos romper con la estructura rígida de las tablas SQL para adoptar un modelo de **Grafo de Conocimiento**.
+<figure class="not-prose my-8">
+  <Image
+    src={explorer}
+    alt="Grafo del Fondo Areñas con fotografías y la ficha lateral de una imagen"
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="w-full rounded-2xl"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+    Desde la red general se puede abrir una fotografía y consultar su ficha sin perder el contexto.
+  </figcaption>
+</figure>
 
-Construimos un portal donde cada fotografía es un nodo conectado a través de relaciones semánticas explícitas. Implementamos un pipeline que cruza los metadatos históricos con tres capas de análisis extraídas mediante modelos: la datación estimada, la detección de vestimenta y la transcripción HTR de anotaciones manuscritas. El resultado es una red de **740 nodos y 4 120 aristas** que permite "taxonomizar lo inabarcable".
+## Qué hicimos
 
-<Image
-  src={grafoGephi}
-  alt="Vista del grafo de conocimiento"
-  width={1000}
-  data-reveal
-  class={'rounded-4xl w-full bg-muted my-20!'}
-/>
+Creamos un explorador en el que cada fotografía enlaza con otras piezas del fondo a través de esas relaciones. Combinamos los datos del archivo con estimaciones de fecha, señales de vestimenta y transcripciones de notas manuscritas. El mapa se calcula antes de publicar para que el navegador no tenga que ordenar toda la red al abrirla.
 
-Para que la navegación fuera fluida a pesar de la densidad de datos, apostamos por WebGL con Sigma.js. Cada nodo imagen proyecta la fotografía real como una textura circular, permitiendo al investigador ver el patrón global del fondo sin perder el detalle del objeto físico. Para resolver las restricciones de acceso de los archivos estatales, desarrollamos un proxy de imagen que sirve el contenido en tiempo real de forma segura.
+<figure class="not-prose my-8">
+  <Image
+    src={relations}
+    alt="Vista del grafo que dibuja las conexiones entre registros"
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="w-full rounded-2xl"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+    Al ver las relaciones sin las fotografías, se distinguen los caminos que enlazan los registros del archivo.
+  </figcaption>
+</figure>
 
-Un aspecto técnico clave fue la decisión de no ejecutar el layout en el cliente. El algoritmo **ForceAtlas2** corre durante el proceso de build, realizando 500 iteraciones sobre el grafo original para fijar las coordenadas espaciales. Esto garantiza que la experiencia sea instantánea: el usuario entra directamente en la constelación de datos ya organizada, ahorrando ciclos de CPU en el navegador.
+## Qué permite explorar
 
-<Image
-  src={grafoNoFotos}
-  alt="Grafo con capas de metadatos activas"
-  width={1000}
-  data-reveal
-  class={'rounded-4xl w-full bg-muted my-20!'}
-/>
-
-La interfaz utiliza un diseño de pantalla dividida donde el grafo es el protagonista absoluto y el panel lateral actúa como contexto dinámico. Mediante transiciones suaves de crossfade, el explorador permite saltar de una fotografía a la red de un actor específico o a un año concreto, permitiendo que la interfaz se convierta en una herramienta de descubrimiento heurístico.
-
-<Image
-  src={thumbnail2}
-  alt="Panel lateral contextual con detalles del TFM"
-  width={1000}
-  data-reveal
-  class={'rounded-4xl w-full bg-muted my-20!'}
-/>
-
-**Impacto del TFM**
-
-- **564 placas de vidrio** digitalizadas y conectadas semánticamente
-- **Modelo de Grafo** que supera las limitaciones de la catalogación tradicional
-- **Integración multimodal**: visión por computador y HTR aplicadas al patrimonio
-- **Pipeline estático**: máximo rendimiento mediante pre-calculación de layouts en build
+La vista general ayuda a detectar relaciones; la ficha lateral permite comprobar de dónde vienen. Se puede partir de una foto y seguir el rastro de una persona, un teatro o una época sin saber de antemano qué ficha buscar.

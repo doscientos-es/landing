@@ -1,8 +1,8 @@
 ---
-title: 'Ecommerce conectado a su backoffice'
-summary: 'Diseñamos y desarrollamos el sistema propio de CashMóvil Canarias: una tienda online y un panel de gestión unificados que sustituyeron PrestaShop y pusieron orden en su operación diaria.'
+title: 'CashMóvil Canarias: un inventario para la tienda y la web'
+summary: 'Sustituimos PrestaShop por una tienda online y un panel de gestión conectados para vender, controlar el stock y tramitar reparaciones.'
 seoTitle: 'CashMóvil Canarias | Ecommerce y backoffice a medida'
-metaDescription: 'Tienda online y panel de gestión unificados a medida para CashMóvil Canarias, en sustitución de PrestaShop, para ordenar su operación diaria.'
+metaDescription: 'Cómo CashMóvil Canarias pasó de PrestaShop a una tienda online conectada con el inventario, las ventas y las reparaciones.'
 available: true
 link: https://cashmovilcanarias.vercel.app
 client: 'CASHMÓVIL CANARIAS'
@@ -10,108 +10,59 @@ endedAt: '2026-04-30'
 timeline: 4
 color: '#2563eb'
 services_provided:
-  - Ecommerce
-  - Backoffice
+  - Ecommerce a medida
+  - Inventario
+  - Servicio técnico
 cover: '../../assets/media/projects/cash-movil-canarias/thumbnail.webp'
 logo: '../../assets/media/projects/cash-movil-canarias/logo.svg'
 ---
 
 import { Image } from 'astro:assets'
+import shop from '../../assets/media/projects/cash-movil-canarias/tienda.webp'
+import product from '../../assets/media/projects/cash-movil-canarias/detalle-producto.webp'
 
-import tiendaMovil from '../../assets/media/projects/cash-movil-canarias/tienda-movil.webp'
-import tienda from '../../assets/media/projects/cash-movil-canarias/tienda.webp'
-import detalleProducto from '../../assets/media/projects/cash-movil-canarias/detalle-producto.webp'
-import clientes from '../../assets/media/projects/cash-movil-canarias/clientes.webp'
-import reparaciones from '../../assets/media/projects/cash-movil-canarias/reparaciones.webp'
+## El reto: cada móvil es una unidad distinta
 
-**CASHMÓVIL CANARIAS** llevaba años trabajando con un PrestaShop parcheado: stock desincronizado entre la tienda física y la web, fichas de cliente inexistentes y cero datos sobre qué productos dejaban margen. Cada decisión se tomaba a ojo.
+Dos móviles del mismo modelo pueden tener distinto estado, batería o precio. Con PrestaShop, CashMóvil Canarias tenía que ajustar el stock a mano entre la tienda física y la web. Si un cliente volvía a reparar un dispositivo, el equipo consultaba esa información por separado.
 
-Nos encargaron el sistema completo: **ecommerce y backoffice unificados**, hechos a medida para cómo trabajan realmente en tienda — móviles con variantes únicas, clientes recurrentes con historial, servicio técnico integrado.
+## Lo que construimos: el mismo catálogo en tienda y en la web
 
-**Sustituimos PrestaShop por un sistema propio que une tienda online, inventario, clientes y reparaciones en una sola herramienta.**
-
-<Image
-  src={tienda}
-  alt="CashMóvil Canarias - Tienda online ecommerce de móviles y dispositivos"
-  class="rounded-2xl my-6"
-/>
-
-<div class="not-prose grid grid-cols-2 sm:grid-cols-3 gap-4 my-8 p-5 rounded-2xl border border-muted bg-accent/40">
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">&lt; 2 s</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">carga en móvil</span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">0</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      desincronizaciones de stock
-    </span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">1</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">sistema para todo</span>
-  </div>
-</div>
-
----
-
-## El problema
-
-**El stock de cada dispositivo es único.** No hay tallas ni colores estándar — hay IMEI, batería, estado y precio individual. PrestaShop está pensado para catálogos repetitivos, no para esto, y cada venta exigía edición manual.
-
-A esto se sumaban tres dolores: el cliente que compra hoy puede volver a reparar mañana y **toda esa información estaba desconectada**; la decisión de compra es impulsiva y un checkout lento es venta perdida; y el equipo en tienda no es técnico — no tenía tiempo de pelearse con un panel complejo cada vez que entraba un cliente.
-
----
-
-## La solución
-
-### Tienda online
-
-Ecommerce a medida con fichas de producto pensadas para móviles de segunda mano y nuevos: foto principal grande, especificaciones clave visibles, checkout en 3 pasos. Optimizada para móvil porque ahí es donde compran sus clientes.
-
-<div class="not-prose flex flex-wrap gap-4 justify-center my-6">
+<figure class="not-prose my-8 overflow-hidden rounded-3xl border border-muted bg-muted/35">
   <Image
-    src={tiendaMovil}
-    alt="CashMóvil Canarias - Tienda online vista móvil con catálogo de dispositivos"
-    class="max-h-[60vh] w-auto rounded-2xl"
+    src={shop}
+    alt="Catálogo online de móviles reacondicionados con filtros por marca y estado"
+    widths={[480, 800, 1200, 1600]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
   />
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">Encontrar el móvil adecuado.</strong>
+    La tienda online permite comparar dispositivos nuevos y reacondicionados por marca y estado.
+  </figcaption>
+</figure>
+
+<figure class="not-prose my-8 overflow-hidden rounded-3xl border border-muted bg-muted/35">
   <Image
-    src={detalleProducto}
-    alt="CashMóvil Canarias - Ficha de detalle de producto con variantes únicas de dispositivo"
-    class="max-h-[60vh] w-auto rounded-2xl"
+    src={product}
+    alt="Ficha de un móvil con variantes individuales de capacidad, estado y precio"
+    widths={[480, 800, 1200, 1600]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
   />
-</div>
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">Elegir la unidad, no solo el modelo.</strong>
+    La ficha muestra las opciones disponibles y qué diferencia a cada una antes de comprar.
+  </figcaption>
+</figure>
 
-### Backoffice
+## Qué cambia en el día a día
 
-El panel interno tenía que ser **potente pero simple**. Lo diseñamos con acciones rápidas en portada — registrar un dispositivo, abrir una reparación, buscar un cliente — para que el flujo de tienda nunca se interrumpa.
-
-<Image
-  src={clientes}
-  alt="CashMóvil Canarias - Ficha de cliente con historial unificado de compras y reparaciones"
-  class="rounded-2xl my-6"
-/>
-
-Cada cliente tiene historial completo: compras, garantías, reparaciones abiertas y cerradas. El módulo de servicio técnico está integrado con el inventario, así que abrir una reparación actualiza stock y agenda en un solo gesto.
-
-<Image
-  src={reparaciones}
-  alt="CashMóvil Canarias - Módulo de gestión de reparaciones integrado con inventario"
-  class="rounded-2xl my-6"
-/>
-
----
-
-## Resultados
-
-- **< 2 segundos** de carga en la tienda online desde móvil
-- **< 3 minutos** para completar una compra desde el primer clic
-- **1 solo sistema** para gestionar inventario, clientes, ventas y reparaciones
-- **0 desincronizaciones** de stock entre tienda física y web
-- **Dashboard con márgenes reales** y ranking de ventas, antes inexistente
-
----
+**Cuando se vende un teléfono**, la tienda y la web trabajan con el mismo inventario. **Si el cliente vuelve para una reparación**, el equipo puede consultar sus compras, garantías y reparaciones desde el mismo panel. Ese panel también permite revisar qué productos se venden y qué margen dejan.
 
 > Por primera vez tenemos visibilidad real de nuestro negocio. Sabemos qué vendemos, qué nos deja margen y qué le ha comprado cada cliente.
 >
-> — Belén, propietaria de CashMóvil Canarias
+> Belén, propietaria de CashMóvil Canarias

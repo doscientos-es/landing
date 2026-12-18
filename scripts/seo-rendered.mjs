@@ -61,7 +61,6 @@ for (const [es, ca] of [
   ['/migracion-excel-access', '/ca/migracio-excel-access'],
   ['/automatizacion-procesos', '/ca/automatitzacio-processos'],
   ['/sobre-nosotros', '/ca/qui-som'],
-  ['/projects/gruas-del-valles', '/ca/projectes/gruas-del-valles'],
 ]) {
   for (const route of [es, ca]) {
     const alternates = alternatesByRoute.get(route)
@@ -77,6 +76,17 @@ for (const [es, ca] of [
     )
   }
 }
+for (const [route, canonical] of canonicalByRoute) {
+  if (!route.startsWith('/ca/projectes/')) continue
+  const es = route.replace('/ca/projectes/', '/projects/')
+  assert.equal(alternatesByRoute.get(route)?.get('ca'), canonical, route)
+  assert.equal(alternatesByRoute.get(route)?.get('es'), canonicalByRoute.get(es), route)
+  assert.equal(alternatesByRoute.get(es)?.get('ca'), canonical, es)
+}
+assert.ok(
+  canonicalByRoute.has('/ca/projectes/gruas-del-valles'),
+  'Existing CA case must remain published',
+)
 assert.ok(
   !sitemap.includes('/ca/contacte/gracies'),
   'The thank-you page must stay out of the sitemap',

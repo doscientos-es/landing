@@ -1,6 +1,6 @@
 ---
-title: 'Landing y presentación para vender capacidad industrial'
-summary: 'Rediseñamos la presencia digital de una empresa industrial con una landing clara, una presentación comercial y una experiencia visual basada en su flota y sus maniobras reales.'
+title: 'Una web y una presentación comercial para Grúas del Vallès'
+summary: 'La web reúne flota, servicios y zonas de cobertura. La presentación ayuda al equipo comercial a explicar la capacidad de la empresa en reuniones y licitaciones.'
 seoTitle: 'Grúas del Vallès | Landing, presentación y experiencia digital'
 metaDescription: 'Cómo ayudamos a Grúas del Vallès a explicar mejor sus servicios, su flota y su capacidad operativa con una landing y una presentación comercial visuales.'
 available: true
@@ -19,171 +19,43 @@ logo: '../../assets/media/projects/gruas-del-valles/logo.png'
 ---
 
 import { Image, getImage } from 'astro:assets'
-import showcasePosterSrc from '../../assets/media/projects/gruas-del-valles/showcase-poster.jpg'
+import drone from '../../assets/media/projects/gruas-del-valles/dron-1.avif'
+import machinery from '../../assets/media/projects/gruas-del-valles/landing-maquinaria.avif'
+import showcasePosterSource from '../../assets/media/projects/gruas-del-valles/showcase-poster.jpg'
 
-export const showcasePoster = await getImage({
-  src: showcasePosterSrc,
-  format: 'webp',
-  width: 1280,
-})
-import hero from '../../assets/media/projects/gruas-del-valles/hero.avif'
-import droneOne from '../../assets/media/projects/gruas-del-valles/dron-1.avif'
-import droneTwo from '../../assets/media/projects/gruas-del-valles/dron-2.avif'
-import operation from '../../assets/media/projects/gruas-del-valles/operacion.avif'
-import landingHome from '../../assets/media/projects/gruas-del-valles/landing-home.avif'
-import landingMachinery from '../../assets/media/projects/gruas-del-valles/landing-maquinaria.avif'
-import landingAbout from '../../assets/media/projects/gruas-del-valles/landing-nosotros.avif'
-import landingContact from '../../assets/media/projects/gruas-del-valles/landing-contact.avif'
+export const showcasePoster = await getImage({ src: showcasePosterSource, format: 'webp', width: 1280 })
 
-<figure class="not-prose m-0 mb-10 flex flex-col gap-3">
-  <div class="overflow-hidden rounded-2xl border border-foreground/10 bg-[#0b0c0b] shadow-[0_1px_2px_rgb(0_0_0/0.06),0_24px_60px_-20px_rgb(0_0_0/0.35)]">
-    <video
-      class="block aspect-video h-auto w-full"
-      width="1920"
-      height="1080"
-      poster={showcasePoster.src}
-      preload="none"
-      controls
-      muted
-      playsinline
-      aria-describedby="gruas-showcase-caption"
-    >
-      <source src="/projects/gruas-del-valles/showcase.webm" type="video/webm" />
-      <source src="/projects/gruas-del-valles/showcase.mp4" type="video/mp4" />
-      <a href="/projects/gruas-del-valles/showcase.mp4">Descargar el vídeo (MP4)</a>
-    </video>
-  </div>
-  <figcaption
-    id="gruas-showcase-caption"
-    class="mx-auto max-w-2xl text-center text-sm leading-relaxed text-muted-foreground text-pretty"
-  >
-    Vídeo sin audio de 36&nbsp;segundos: portada, flota, servicios, cobertura por ciudad y comarca,
-    y versión móvil de la web.
-  </figcaption>
+## El reto: mostrar qué grúa encaja en cada maniobra
+
+Cuando una empresa necesita contratar una grúa, tiene que entender **qué maniobras cubre el proveedor, qué equipo tiene y cómo pedir presupuesto**. En Grúas del Vallès, la información estaba repartida entre la web, fichas, fotos y documentos comerciales.
+
+## La web para encontrar el servicio; la presentación para explicarlo
+
+La nueva web ordena servicios, flota y zonas de cobertura para que el visitante pueda orientarse antes de contactar. La presentación comercial aprovecha el mismo material para explicar la capacidad de la empresa en reuniones y licitaciones.
+<figure class="not-prose my-8 space-y-3">
+  <video class="block aspect-video h-auto w-full rounded-2xl bg-foreground"
+    width="1920" height="1080" poster={showcasePoster.src} preload="none" controls muted playsinline
+    aria-describedby="gruas-del-valles-showcase-caption">
+    <source src="/projects/gruas-del-valles/showcase.webm" type="video/webm" />
+    <source src="/projects/gruas-del-valles/showcase.mp4" type="video/mp4" />
+    <a href="/projects/gruas-del-valles/showcase.mp4">Descargar el vídeo (MP4)</a>
+  </video>
+  <figcaption id="gruas-del-valles-showcase-caption" class="text-sm text-muted-foreground">Recorrido de 36 segundos, sin audio: portada, flota, servicios, cobertura por ciudad y comarca y vista móvil.</figcaption>
 </figure>
 
-**Grúas del Vallès** tenía una historia, una flota y una capacidad operativa muy potentes. El reto era que una persona que llega por primera vez pudiera entenderlo rápido: qué hacen, para qué tipo de obra y por qué confiar en ellos.
-
-Construimos una **landing más clara y orientada a presupuestos**, acompañada de una **presentación comercial** para explicar la empresa en reuniones, licitaciones y conversaciones con nuevos clientes.
-
-<Image src={hero} alt="Grúa del Vallès en una operación industrial" class="rounded-2xl my-6" />
-
-## El problema
-
-En un servicio industrial, la decisión no se toma solo por una fotografía bonita. El cliente necesita saber si la empresa tiene el equipo adecuado, si entiende la maniobra y si puede responder con solvencia.
-
-La información existía, pero estaba repartida entre páginas, fichas, fotografías y documentación comercial. La oportunidad era convertir todo ese material en una historia fácil de recorrer.
-
-## La solución
-
-Organizamos la experiencia alrededor de tres preguntas sencillas:
-
-- **Qué necesitáis hacer:** servicios y tipos de operación.
-- **Con qué podéis hacerlo:** flota, capacidades y recursos.
-- **Por qué confiar en vosotros:** experiencia, clientes y forma de trabajar.
-
-La landing presenta la empresa sin obligar al visitante a descifrar lenguaje técnico. La presentación amplía la historia cuando el equipo necesita explicar la flota, la capacidad y el tipo de operaciones que puede asumir.
-
-<div class="not-prose grid grid-cols-2 sm:grid-cols-3 gap-4 my-8 rounded-3xl bg-muted/45 px-6 py-5">
-  <div>
-    <span class="text-2xl font-bold leading-none">2</span>
-    <br />
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      superficies comerciales
-    </span>
-  </div>
-  <div>
-    <span class="text-2xl font-bold leading-none">1</span>
-    <br />
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      historia coherente
-    </span>
-  </div>
-  <div>
-    <span class="text-2xl font-bold leading-none">∞</span>
-    <br />
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      maniobras por enseñar
-    </span>
-  </div>
+<div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+<figure class="not-prose m-0 overflow-hidden rounded-2xl bg-muted/35">
+  <Image src={machinery} alt="Página de maquinaria con el catálogo de grúas" loading="lazy"
+    widths={[480, 800, 1200]} sizes="(min-width: 1030px) 460px, (min-width: 640px) 42vw, 94vw" class="w-full h-auto" />
+  <figcaption class="px-4 py-3 text-sm text-muted-foreground">La sección de maquinaria reúne la flota en un punto de consulta.</figcaption>
+</figure>
+<figure class="not-prose m-0 overflow-hidden rounded-2xl bg-muted/35">
+  <Image src={drone} alt="Vista aérea de una maniobra de Grúas del Vallès" loading="lazy"
+    widths={[480, 800, 1200]} sizes="(min-width: 1030px) 460px, (min-width: 640px) 42vw, 94vw" class="w-full h-auto" />
+  <figcaption class="px-4 py-3 text-sm text-muted-foreground">Las fotografías de maniobras reales muestran la escala del trabajo.</figcaption>
+</figure>
 </div>
 
-<div class="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
-  <figure class="m-0 flex h-full flex-col overflow-hidden rounded-2xl bg-muted/35">
-    <Image
-      src={droneOne}
-      alt="Vista aérea de una operación de Grúas del Vallès"
-      class="aspect-[16/10] w-full object-cover"
-      data-zoomable
-    />
-    <figcaption class="flex-1 px-4 py-3 text-sm text-muted-foreground">
-      La escala de las operaciones se entiende mejor cuando se ve el entorno real de trabajo.
-    </figcaption>
-  </figure>
-  <figure class="m-0 flex h-full flex-col overflow-hidden rounded-2xl bg-muted/35">
-    <Image
-      src={landingHome}
-      alt="Página principal de la landing de Grúas del Vallès"
-      class="aspect-[16/10] w-full object-cover"
-      data-zoomable
-    />
-    <figcaption class="flex-1 px-4 py-3 text-sm text-muted-foreground">
-      La nueva landing convierte esa capacidad en una primera impresión clara y comercial.
-    </figcaption>
-  </figure>
-</div>
+## Qué cambió para el equipo comercial
 
-<div class="not-prose grid gap-4 my-10 sm:grid-cols-2">
-  <figure class="m-0 flex h-full flex-col overflow-hidden rounded-2xl bg-muted/35">
-    <Image
-      src={landingMachinery}
-      alt="Sección de maquinaria de la web de Grúas del Vallès"
-      class="aspect-[16/10] w-full object-cover"
-      data-zoomable
-    />
-    <figcaption class="flex-1 px-4 py-3 text-sm text-muted-foreground">
-      La flota se presenta de forma clara para que cada cliente pueda identificar la capacidad que
-      necesita.
-    </figcaption>
-  </figure>
-  <figure class="m-0 flex h-full flex-col overflow-hidden rounded-2xl bg-muted/35">
-    <Image
-      src={landingAbout}
-      alt="Sección sobre Grúas del Vallès y su experiencia"
-      class="aspect-[16/10] w-full object-cover"
-      data-zoomable
-    />
-    <figcaption class="flex-1 px-4 py-3 text-sm text-muted-foreground">
-      La experiencia y la forma de trabajar también forman parte de la propuesta comercial.
-    </figcaption>
-  </figure>
-  <figure class="m-0 flex h-full flex-col overflow-hidden rounded-2xl bg-muted/35 sm:col-span-2">
-    <Image
-      src={landingContact}
-      alt="Sección de contacto de la web de Grúas del Vallès"
-      class="aspect-[16/7] w-full object-cover"
-      data-zoomable
-    />
-    <figcaption class="flex-1 px-4 py-3 text-sm text-muted-foreground">
-      El recorrido termina con una llamada a la acción directa para solicitar información o
-      presupuesto.
-    </figcaption>
-  </figure>
-</div>
-
-<video
-  controls
-  preload="metadata"
-  class="not-prose my-8 aspect-video w-full rounded-2xl bg-foreground object-cover"
-  poster={droneOne.src}
->
-  <source src="/projects/gruas-del-valles/dron.mp4" type="video/mp4" />
-</video>
-
-## Mucho más que una web corporativa
-
-El valor del proyecto está en que cada pieza cumple una función comercial distinta: la landing ayuda a descubrir y contactar; la presentación ayuda a explicar y defender la propuesta; las imágenes y el dron hacen visible una escala que el texto por sí solo no puede transmitir.
-
-<Image src={operation} alt="Operación portuaria de Grúas del Vallès" class="rounded-2xl my-6" />
-
-El resultado es una presencia digital pensada para personas que necesitan tomar una decisión con rapidez, pero también necesitan sentir que detrás hay una empresa preparada para responder.
+El cliente puede consultar la flota y llegar a la solicitud de presupuesto desde la web. En una reunión, el equipo tiene una presentación para ampliar esa información sin tener que recomponerla a partir de varias fichas.

@@ -1,0 +1,64 @@
+---
+status: published
+sourceRevision: '60adb67e62bfd023543a463be8e34d38e3e2db835df7310117e3f643ffb44e3b'
+title: 'CashMóvil Canarias: un inventari per a la botiga i el web'
+summary: 'Vam substituir PrestaShop per una botiga en línia i un panell de gestió connectats per vendre, controlar l’estoc i tramitar reparacions.'
+seoTitle: 'CashMóvil Canarias | Botiga en línia i gestió interna a mida'
+metaDescription: 'Com CashMóvil Canarias va passar de PrestaShop a una botiga en línia connectada amb l’inventari, les vendes i les reparacions.'
+services:
+  - Botiga en línia a mida
+  - Inventari
+  - Servei tècnic
+---
+
+import { Image } from 'astro:assets'
+import shop from '../../../assets/media/projects/cash-movil-canarias/tienda.webp'
+import product from '../../../assets/media/projects/cash-movil-canarias/detalle-producto.webp'
+
+## El repte: cada mòbil és una unitat diferent
+
+Dos mòbils del mateix model poden tenir un estat, una bateria o un preu diferents. Amb PrestaShop, CashMóvil Canarias havia d’ajustar l’estoc a mà entre la botiga física i el web. Si un client tornava per reparar un dispositiu, l’equip consultava aquesta informació per separat.
+
+## Què vam construir: el mateix catàleg a la botiga i al web
+
+<figure class="not-prose my-8 overflow-hidden rounded-3xl border border-muted bg-muted/35">
+  <Image
+    src={shop}
+    alt="Catàleg en línia de mòbils recondicionats amb filtres per marca i estat"
+    widths={[480, 800, 1200, 1600]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">Trobar el mòbil adequat.</strong>
+    La botiga en línia permet comparar dispositius nous i recondicionats per marca i estat.
+  </figcaption>
+</figure>
+
+<figure class="not-prose my-8 overflow-hidden rounded-3xl border border-muted bg-muted/35">
+  <Image
+    src={product}
+    alt="Fitxa d’un mòbil amb variants individuals de capacitat, estat i preu"
+    widths={[480, 800, 1200, 1600]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">Triar la unitat, no només el model.</strong>
+    La fitxa mostra les opcions disponibles i en què es diferencia cadascuna abans de comprar.
+  </figcaption>
+</figure>
+
+## Què canvia en el dia a dia
+
+**Quan es ven un telèfon**, la botiga i el web treballen amb el mateix inventari. **Si el client torna per reparar-lo**, l’equip pot consultar les compres, les garanties i les reparacions des del mateix panell. També hi pot revisar quins productes es venen i quin marge deixen.
+
+<blockquote lang="es">
+  <p>Por primera vez tenemos visibilidad real de nuestro negocio. Sabemos qué vendemos, qué nos deja margen y qué le ha comprado cada cliente.</p>
+</blockquote>
+
+Belén, propietària de CashMóvil Canarias (testimoni original en castellà).
