@@ -12,12 +12,16 @@ import MainLayout from "~/layouts/MainLayout.astro";
 
 
 import {localizedPath, route, spanish} from "~/shared/i18n/routes";
-import {getDiagnostic} from "~/shared/i18n/content";
+import {getDiagnostic, getProjectsCopy} from "~/shared/i18n/content";
 const {locale}=route(Astro.url);
 const t=await getDiagnostic(locale.code);
 const {title,description,steps,examples,deliverables,fitSignals,faqs}=t;
 const destinations=["/projects/optinergia","/projects/bitacora","/projects/flatmatch"];
-const proofCases=t.proofCases.map((c,i)=>({...c,href:destinations[i]}));
+const otherLanguage = (await getProjectsCopy(locale.code)).otherLanguage;
+const proofCases = t.proofCases.map((c, i) => {
+  const href = localizedPath(destinations[i], locale);
+  return { ...c, href, inSpanish: locale !== spanish && href === destinations[i] };
+});
 import {getForm} from "~/shared/i18n/content";
 const form=await getForm(locale.code);
 ---
@@ -198,13 +202,15 @@ const form=await getForm(locale.code);
           {
             proofCases.map((project) => (
               <a
-                href={localizedPath(project.href, locale)}
+                href={project.href}
+                hreflang={project.inSpanish ? "es" : locale.code}
                 class="group flex items-start justify-between gap-3 rounded-2xl border border-background/10 bg-background/5 hover:bg-background/10 p-4 transition-colors"
               >
                 <div class="space-y-0.5">
                   <h3 class="font-semibold text-background text-sm">
                     {project.title}
                   </h3>
+                  {project.inSpanish && <span class="inline-block rounded-full bg-background/10 px-2 py-0.5 text-xs text-background/80">{otherLanguage}</span>}
                   <p class="text-xs text-background/60 leading-relaxed">
                     {project.description}
                   </p>

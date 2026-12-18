@@ -1,6 +1,6 @@
 ---
 import {route, localizedPath} from "~/shared/i18n/routes";
-import {getHome} from "~/shared/i18n/content";
+import {getHome, getProjectsCopy} from "~/shared/i18n/content";
 const {locale}=route(Astro.url);
 const t=await getHome(locale.code);
 
@@ -20,7 +20,16 @@ import team from "~/assets/media/branding/team/team1.webp";
 const downloads = new Intl.NumberFormat(locale.code+"-ES").format(npmDownloads.totals.downloads);
 const projects = await getProjects();
 const projectIds = ["kache-envios", "lex-crm"];
-const selection = projectIds.flatMap(id => projects.filter(p=>p.id === id));
+const otherLanguage = (await getProjectsCopy(locale.code)).otherLanguage;
+const localCaseCopy = locale.code === "ca" ? (await import("~/shared/i18n/ca/project-cards")).default["gruas-del-valles"] : null;
+const featured = locale.code === "ca"
+  ? [{ id: "gruas-del-valles", text: localCaseCopy?.title }, { id: projectIds[0], text: t.projects[0] }]
+  : projectIds.map((id, i) => ({ id, text: t.projects[i] }));
+const selection = featured.flatMap(({ id, text }) => projects.filter((project) => project.id === id).map((project) => {
+  const original = `/projects/${id}`;
+  const href = localizedPath(original, locale);
+  return { ...project, href, text, inSpanish: locale.code !== "es" && href === original };
+}));
 const destinations=["/software-a-medida-para-empresas","/automatizacion-procesos","/migracion-excel-access"];
 const services=t.services.map((service,i)=>({...service,href:destinations[i]}));
 const review = testimonials[0];
@@ -39,11 +48,12 @@ const description =
         <a class="more" href={locale.routes.projects}>{t.all} <ArrowUpRight aria-hidden="true"/></a>
       </header>
       <div class="grid md:grid-cols-2 gap-x-7 gap-y-12">
-        {selection.map(({id,data})=>(
-          <a class="work" href={localizedPath(`/projects/${id}`, locale)}>
+        {selection.map(({data,href,text,inSpanish})=>(
+          <a class="work" href={href} hreflang={inSpanish ? "es" : locale.code}>
             <div class="frame"><Image src={data.cover} widths={[480,800,1200]} sizes="(min-width:768px) 45vw, 100vw" alt="" loading="lazy"/></div>
             <h3>{data.client} <ArrowUpRight aria-hidden="true"/></h3>
-            <p>{t.projects[projectIds.indexOf(id)]}</p>
+            <p>{text}</p>
+            {inSpanish && <span class="case-language">{otherLanguage}</span>}
           </a>
         ))}
       </div>
@@ -109,6 +119,7 @@ const description =
   .more:hover{text-decoration:underline;text-underline-offset:5px}
   a :global(svg){width:1.15em;height:1.15em;stroke-width:1.6;transition:transform .18s}
   a:hover :global(svg){transform:translate(2px,-2px)}
+  .case-language{display:inline-block;margin-top:.55rem;border-radius:20px;padding:.2rem .55rem;background:var(--muted);color:var(--muted-foreground);font-size:.75rem}
   .service{display:block;padding:1.8rem 0;border-bottom:1px solid var(--muted)}
   .service:first-child{padding-top:.4rem}
   .service p{max-width:29rem}
