@@ -136,6 +136,13 @@ const isActive = (href: string) =>
     if (!menu || !menuButton) return;
 
     const controller = new AbortController();
+    for(const link of document.querySelectorAll<HTMLAnchorElement>("[data-diagnostic-link]")){
+      const params=new URLSearchParams(link.search)
+      for(const [key,value] of new URLSearchParams(location.search)){
+        if(/^utm_|^(gclid|fbclid|msclkid)$/.test(key))params.set(key,value)
+      }
+      link.search=params.toString()
+    }
     for(const link of document.querySelectorAll<HTMLAnchorElement>("[data-language]")){
       link.search=location.search
       link.hash=location.hash

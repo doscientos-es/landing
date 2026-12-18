@@ -1,3 +1,5 @@
+import text from '~/shared/i18n/es/form'
+const defaults = {text,language:'es' as const,thanks:'/contact/gracias'}
 // @vitest-environment jsdom
 
 import { act, renderHook } from '@testing-library/react'
@@ -83,7 +85,7 @@ describe('exclusión de tráfico interno', () => {
 // ─────────────────────────────────────────────
 describe('useContactForm — estado inicial', () => {
   it('arranca con status idle', () => {
-    const { result } = renderHook(() => useContactForm())
+    const { result } = renderHook(() => useContactForm(defaults))
     expect(result.current.status).toBe('idle')
   })
 })
@@ -105,7 +107,7 @@ describe('useContactForm — submit', () => {
       json: async () => ({ leadId: 'funnel-lead' }),
     })
     vi.stubGlobal('fetch', fetchMock)
-    const { result } = renderHook(() => useContactForm({ stayOnPage: true }))
+    const { result } = renderHook(() => useContactForm({...defaults, stayOnPage: true }))
     fillRequiredFields(result)
 
     await act(async () => {
@@ -122,7 +124,7 @@ describe('useContactForm — submit', () => {
   it('honeypot lleno → simula éxito sin llamar a fetch', async () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
-    const { result } = renderHook(() => useContactForm())
+    const { result } = renderHook(() => useContactForm(defaults))
 
     await act(async () => {
       await result.current.handleSubmit(makeFormEvent('bot-relleno'))
@@ -139,7 +141,7 @@ describe('useContactForm — submit', () => {
       json: async () => ({ leadId: 'lead-1' }),
     })
     vi.stubGlobal('fetch', fetchMock)
-    const { result } = renderHook(() => useContactForm())
+    const { result } = renderHook(() => useContactForm(defaults))
     fillRequiredFields(result)
     act(() => {
       result.current.handleChange({
@@ -225,7 +227,7 @@ describe('useContactForm — submit', () => {
       .mockResolvedValueOnce({ ok: false, status: 502 })
       .mockResolvedValueOnce({ ok: true })
     vi.stubGlobal('fetch', fetchMock)
-    const { result } = renderHook(() => useContactForm())
+    const { result } = renderHook(() => useContactForm(defaults))
     fillRequiredFields(result)
     await act(async () => {
       await result.current.handleSubmit(makeFormEvent())
@@ -243,7 +245,7 @@ describe('useContactForm — submit', () => {
 
   it('error de red → status error con mensaje genérico', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Network')))
-    const { result } = renderHook(() => useContactForm())
+    const { result } = renderHook(() => useContactForm(defaults))
     fillRequiredFields(result)
     await act(async () => {
       await result.current.handleSubmit(makeFormEvent())
@@ -254,7 +256,7 @@ describe('useContactForm — submit', () => {
 
   it('HTTP 429 → mensaje correcto', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 429 }))
-    const { result } = renderHook(() => useContactForm())
+    const { result } = renderHook(() => useContactForm(defaults))
     fillRequiredFields(result)
     await act(async () => {
       await result.current.handleSubmit(makeFormEvent())

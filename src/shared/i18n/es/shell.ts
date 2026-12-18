@@ -1,4 +1,5 @@
 export default {
+  "whatsapp": "Hola, quiero saber más sobre las soluciones de automatización, IA y desarrollo web que ofrecéis.",
   "skip": "Saltar al contenido principal",
   "nav": [
     "Automatizar",
@@ -35,7 +36,6 @@ export default {
       "Guía de marca"
     ]
   ],
-  "contact": "/contact",
   "status": [
     "Operativo",
     "Incidencia",

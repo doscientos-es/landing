@@ -1,4 +1,9 @@
 ---
+import {route} from "~/shared/i18n/routes";
+import {getHome} from "~/shared/i18n/content";
+const {locale}=route(Astro.url);
+const t=await getHome(locale.code);
+
 import { standaloneClientLogos } from "~/data/client-logos";
 import { getProjects } from "~/shared/lib/collections";
 import ClientLogo from "../ui/clients/ClientLogo.astro";
@@ -34,7 +39,7 @@ const LOGO_FRAME = { width: 96, height: 34 };
   <div class="max-w-5xl mx-auto px-6 py-8 md:py-10">
     <ul
       class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-[0.9rem] [&_.client-logo-wrapper]:opacity-60 max-[639px]:gap-x-[0.55rem] max-[639px]:gap-y-[0.8rem]"
-      aria-label="Clientes de doscientos"
+      aria-label={t.clients}
       data-reveal="scale"
       data-speed="normal"
       data-easing="smooth"

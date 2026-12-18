@@ -231,7 +231,7 @@ export function inferConversionStep(): string {
   if (path === '/contact') return 'contact_form'
   if (path.startsWith('/blog')) return 'blog_cta'
   if (path.startsWith('/recursos')) return 'resource_cta'
-  if (path.startsWith('/diagnostico')) return 'diagnostic_form'
+  if (path.startsWith('/diagnostico') || document.body?.dataset.page === 'diagnostic') return 'diagnostic_form'
   return 'landing_form'
 }
 

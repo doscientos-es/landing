@@ -1,0 +1,14 @@
+---
+import {locales,spanish,pages,type Page} from "~/shared/i18n/routes";
+import Home from "~/components/pages/Home.astro";
+import Diagnostic from "~/components/pages/Diagnostic.astro";
+import Thanks from "~/components/pages/Thanks.astro";
+export function getStaticPaths(){
+ return locales.filter(l=>l!==spanish).flatMap(l=>pages.map(page=>({
+ params:{localized:l.routes[page].slice(1).replace(/\/$/,"")},props:{page}
+ })))
+}
+interface Props {page:Page}
+const View={home:Home,diagnostic:Diagnostic,thanks:Thanks}[Astro.props.page];
+---
+<View />

@@ -1,8 +1,4 @@
-export const languages = {
-  es: 'Español',
-  ca: 'Català',
-  en: 'English',
-} as const
+
 
 export const defaultLang = 'es'
 
