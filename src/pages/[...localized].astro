@@ -1,0 +1,21 @@
+---
+import {locales,spanish,pages,type Page} from "~/shared/i18n/routes";
+import Home from "~/components/pages/Home.astro";
+import Diagnostic from "~/components/pages/Diagnostic.astro";
+import Projects from "~/components/pages/Projects.astro";
+import Automation from "~/components/pages/Automation.astro";
+import About from "~/components/pages/About.astro";
+import Thanks from "~/components/pages/Thanks.astro";
+import Contact from "~/components/pages/Contact.astro";
+import Reviews from "~/components/pages/Reviews.astro";
+import CommercialService from "~/components/pages/CommercialService.astro";
+export function getStaticPaths(){
+ return locales.filter(l=>l!==spanish).flatMap(l=>pages.map(page=>({
+ params:{localized:l.routes[page].slice(1).replace(/\/$/,"")},props:{page}
+ })))
+}
+interface Props {page:Page}
+const { page } = Astro.props;
+const View={home:Home,diagnostic:Diagnostic,thanks:Thanks,projects:Projects,automation:Automation,about:About,contact:Contact,reviews:Reviews,customSoftware:CommercialService,spreadsheetMigration:CommercialService}[page];
+---
+<View />

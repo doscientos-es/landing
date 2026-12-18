@@ -1,4 +1,8 @@
 ---
+import {route} from "~/shared/i18n/routes";
+import {getShell} from "~/shared/i18n/content";
+const {locale}=route(Astro.url);
+const shell=await getShell(locale.code);
 import { serializeJsonLd } from "~/shared/lib/schema/jsonLd";
 import { cn } from "~/shared/lib/utils";
 
@@ -23,8 +27,8 @@ const baseUrl = (Astro.site?.toString() || "https://doscientos.es").replace(/\/$
 const showVisualBreadcrumbs = items.length > 1;
 
 // Siempre incluir Home como primer item
-const breadcrumbItems = [{ name: "Inicio", url: baseUrl }, ...schemaItems];
-const visualBreadcrumbItems = [{ name: "Inicio", url: baseUrl }, ...items];
+const breadcrumbItems = [{ name: shell.home, url: new URL(locale.routes.home,baseUrl).href }, ...schemaItems];
+const visualBreadcrumbItems = [{ name: shell.home, url: new URL(locale.routes.home,baseUrl).href }, ...items];
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",

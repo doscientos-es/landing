@@ -1,4 +1,6 @@
 ---
+import {route} from "~/shared/i18n/routes";
+const localized=route(Astro.url);
 import { branding } from "~/config/branding";
 
 interface Props {
@@ -20,7 +22,7 @@ const baseUrl = (Astro.site?.toString() || "https://doscientos.es").replace(
   /\/$/,
   "",
 );
-const currentUrl = new URL(Astro.url.pathname, baseUrl).toString();
+const currentUrl = new URL(localized.path, baseUrl).toString();
 
 // Default OG image si no se proporciona una
 const ogImage = image || `${baseUrl}/og-image.png`;
@@ -41,7 +43,7 @@ const absoluteImageUrl = ogImage.startsWith("http")
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={title} />
 <meta property="og:site_name" content={branding.name} />
-<meta property="og:locale" content="es_ES" />
+<meta property="og:locale" content={localized.locale.code+"_ES"} />
 
 <!-- Article specific tags -->
 {

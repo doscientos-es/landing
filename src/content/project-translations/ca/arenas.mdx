@@ -1,0 +1,59 @@
+---
+status: published
+sourceRevision: '4812bae6c40f3a423823a788ea2e31fd44b94dfe7c17fa7fe977691bb53a9e40'
+title: 'Un explorador per descobrir la història del teatre barceloní'
+summary: 'Un explorador web connecta 564 fotografies teatrals de Barcelona, del 1909 al 1935. És la part pràctica del TFM de Sara Gálvez Torres en Humanitats Digitals a la UAB.'
+seoTitle: 'Fons Areñas | Exploració de fotografies teatrals de Barcelona'
+metaDescription: 'Explorador web de 564 fotografies de Rafael Areñas. Permet navegar per les relacions del fons teatral de Barcelona entre el 1909 i el 1935.'
+services:
+  - 'Desenvolupament web'
+  - 'Tractament de dades'
+  - 'Humanitats Digitals'
+---
+
+import { Image } from 'astro:assets'
+
+import explorer from '../../../assets/media/projects/arenas/home.png'
+import relations from '../../../assets/media/projects/arenas/grafo-no-fotos.png'
+
+## El repte: descobrir relacions entre fotografies
+
+Sara Gálvez Torres va identificar a la Fundación Instituto Amatller un conjunt de 564 negatius de vidre de Rafael Areñas. Les fitxes descrivien cada fotografia, però seguir els fils entre actors, teatres i companyies obligava a consultar molts registres per separat.
+
+<figure class="not-prose my-8">
+  <Image
+    src={explorer}
+    alt="Graf del Fons Areñas amb fotografies i la fitxa lateral d’una imatge"
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="w-full rounded-2xl"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+    Des de la xarxa general es pot obrir una fotografia i consultar-ne la fitxa sense perdre el context.
+  </figcaption>
+</figure>
+
+## Què vam fer
+
+Vam crear un explorador on cada fotografia enllaça amb altres peces del fons a través d’aquestes relacions. Vam combinar les dades de l’arxiu amb estimacions de data, indicis de vestuari i transcripcions de notes manuscrites. Calculem el mapa abans de publicar perquè el navegador no hagi d’ordenar tota la xarxa quan s’obre.
+
+<figure class="not-prose my-8">
+  <Image
+    src={relations}
+    alt="Vista del graf que dibuixa les connexions entre registres"
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="w-full rounded-2xl"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+    En veure les relacions sense les fotografies, es distingeixen els camins que enllacen els registres de l’arxiu.
+  </figcaption>
+</figure>
+
+## Què permet explorar
+
+La vista general ajuda a detectar relacions; la fitxa lateral permet comprovar d’on venen. Es pot partir d’una foto i seguir el rastre d’una persona, d’un teatre o d’una època sense saber per endavant quina fitxa s’ha de cercar.

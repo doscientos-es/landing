@@ -1,4 +1,6 @@
 ---
+import {route} from "~/shared/i18n/routes";
+const localized=route(Astro.url);
 import type {
   BlogPosting,
   CreativeWork,
@@ -67,7 +69,7 @@ const baseUrl = base.toString().replace(/\/$/, "");
 const organizationId = `${baseUrl}/#organization`;
 const localBusinessId = `${baseUrl}/#local-business`;
 const websiteId = `${baseUrl}/#website`;
-const currentUrl = new URL(Astro.url.pathname, base).toString();
+const currentUrl = new URL(localized.path, base).toString();
 
 const officeAddress = {
   "@type": "PostalAddress" as const,
@@ -163,7 +165,7 @@ schemas.push({
   url: currentUrl,
   name: pageTitle,
   description: pageDescription,
-  inLanguage: "es-ES",
+  inLanguage: localized.locale.code+"-ES",
   isPartOf: { "@id": websiteId },
   about: { "@id": organizationId },
   ...(pageImage
@@ -181,7 +183,7 @@ if (article) {
     image: absoluteUrl(article.image, base),
     datePublished: article.datePublished,
     dateModified: article.dateModified || article.datePublished,
-    inLanguage: "es-ES",
+    inLanguage: localized.locale.code+"-ES",
     author: article.author
       ? { "@type": "Person", name: article.author }
       : { "@id": organizationId },
@@ -229,7 +231,7 @@ if (project) {
     image: absoluteUrl(project.image, base),
     datePublished: project.datePublished,
     url: absoluteUrl(project.url || Astro.url.pathname, base),
-    inLanguage: "es-ES",
+    inLanguage: localized.locale.code+"-ES",
     creator: { "@id": organizationId },
     mainEntityOfPage: {
       "@id": `${absoluteUrl(project.url || Astro.url.pathname, base)}#webpage`,

@@ -6,6 +6,9 @@ import { getCollection } from 'astro:content'
 import changelog from '~/data/changelog.json'
 import { commercialRoutes } from '~/data/commercialRoutes'
 import { packs } from '~/data/packs'
+import { projectPath } from '~/features/projects/model/project-paths'
+import { publishedProjectTranslations } from '~/features/projects/model/project-translations'
+import { locales, pages, spanish } from '~/shared/i18n/routes'
 import { getResourceCategories, resourceCategories } from '~/shared/lib/resourceCategories'
 
 // Fecha de fallback cuando no hay historial git disponible (clones superficiales)
@@ -290,8 +293,26 @@ export const GET: APIRoute = async ({ site }) => {
   // Combinar todas las URLs
   const allUrls = [
     ...staticPages,
+    ...locales
+      .filter((l) => l !== spanish)
+      .flatMap((l) =>
+        pages
+          .filter((page) => page !== 'thanks')
+          .map((key) => ({
+            url: l.routes[key].slice(1),
+            priority: key === 'home' ? '1.0' : '0.9',
+            changefreq: 'weekly',
+            lastmod: gitLastmod('src/shared/i18n/' + l.code + '/' + key + '.ts'),
+          })),
+      ),
     ...commercialRouteUrls,
     ...projectUrls,
+    ...(await publishedProjectTranslations()).map(({ locale, project, translation }) => ({
+      url: projectPath(locale, project.id).slice(1),
+      priority: '0.8',
+      changefreq: 'monthly',
+      lastmod: translation.filePath ? gitLastmod(translation.filePath) : FALLBACK_DATE,
+    })),
     ...blogUrls,
     ...resourceCategoryUrls,
     ...packUrls,

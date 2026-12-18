@@ -1,4 +1,9 @@
 ---
+import {languagePreferenceKey, route, locales} from "~/shared/i18n/routes";
+import {getShell} from "~/shared/i18n/content";
+const {locale,page}=route(Astro.url);
+const shell=await getShell(locale.code);
+const homes=locales.map(l=>[l.code,l.routes.home]);
 import "../styles/studio.css";
 import { getMetadata } from "~/shared/lib/constants";
 import BaseHead from "../components/BaseHead.astro";
@@ -80,8 +85,19 @@ const {
 } = Astro.props;
 ---
 
-<html lang="es" dir="ltr" class="w-full overflow-x-clip">
+<html lang={locale.code} dir="ltr" class="w-full overflow-x-clip">
   <head>
+    {page==="home" && locale.routes.home==="/" && <script is:inline define:vars={{homes, languagePreferenceKey}}>
+      if(location.pathname==="/" && !document.prerendering){
+        let choice
+        // If preferences cannot be recorded, honor the current URL and avoid a switch loop.
+        try {choice=localStorage.getItem(languagePreferenceKey)} catch {choice = document.documentElement.lang}
+        const routes=new Map(homes)
+        const target=routes.get(choice) || (navigator.languages || [navigator.language])
+          .map(tag=>routes.get(tag.toLowerCase().split("-")[0])).find(Boolean)
+        if(target && target!=="/") location.replace(target+location.search+location.hash)
+      }
+    </script>}
     {publishedBrandStyle && <style is:inline>:root { {publishedBrandStyle} }</style>}
     <ConsentScript />
     <BaseHead title={title} description={description} nativeNavigation={nativeNavigation} />
@@ -142,16 +158,16 @@ const {
       });
     </script>
   </head>
-  <body>
+  <body data-page={page}>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:bg-background focus:text-foreground focus:px-4 focus:py-2 focus:rounded-lg focus:ring-2 focus:ring-primary focus:outline-none font-medium"
     >
-      Saltar al contenido principal
+      {shell.skip}
     </a>
     <ReadingProgress />
     {showNavigation && <Navbar />}
-    <main id="main-content" tabindex="-1" class:list={["flex flex-col w-full gap-20 pb-20", { "studio-page": showNavigation && !["/", "/automatizacion-procesos", "/contact"].includes(Astro.url.pathname.replace(/\/$/, "") || "/") }]}>
+    <main id="main-content" tabindex="-1" class:list={["flex flex-col w-full gap-20 pb-20", { "studio-page": showNavigation && page!=="home" && page!=="automation" && page!=="contact" }]}>
       <slot />
     </main>
     {showFooter && <Footer showCta={showFooterCta} />}

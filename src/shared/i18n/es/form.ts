@@ -1,0 +1,37 @@
+import { branding } from '~/config/branding'
+export default {
+  call: 'Quiero que me llaméis',
+  mail: 'Contactadme por email',
+  received: 'Solicitud recibida.',
+  confirm: 'Ver confirmación',
+  channel: '¿Cómo prefieres que te respondamos?',
+  phone: 'Llamada',
+  name: 'Tu nombre',
+  person: 'Ej. Ana García…',
+  emailExample: 'nombre@empresa.es…',
+  telephone: 'Teléfono',
+  company: 'Empresa o sector',
+  sector: 'Ej. Logística…',
+  details: 'Añadir detalles',
+  message: '¿Qué necesitas resolver?',
+  example: 'Ej. Coordinar las rutas de reparto…',
+  privacy: 'Solo para esta consulta.',
+  policy: 'Privacidad',
+  email: 'Email',
+  missingName: 'El nombre es obligatorio',
+  short: 'Mínimo 2 caracteres',
+  missingEmail: 'El email es obligatorio',
+  invalid: 'Email inválido',
+  missingPhone: 'El teléfono es obligatorio',
+  digits: 'Escribe entre 9 y 15 dígitos, con prefijo si es internacional.',
+  network: 'No se pudo enviar. Tus datos siguen aquí; comprueba la conexión e inténtalo de nuevo.',
+  errors: {
+    '400': 'Revisa los datos del formulario e inténtalo de nuevo.',
+    '403': 'No podemos procesar la solicitud desde este origen.',
+    '429': 'Demasiados intentos. Espera un minuto e inténtalo de nuevo.',
+    '502': 'Hubo un problema al enviar. Inténtalo de nuevo en unos segundos.',
+  },
+  fallback: 'No se pudo enviar. Escríbenos a {email} o llama al {phone} y te respondemos enseguida.'
+    .replace('{email}', branding.contact.email)
+    .replace('{phone}', branding.contact.whatsapp.displayNumber),
+}

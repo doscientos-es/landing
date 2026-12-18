@@ -1,12 +1,11 @@
+import { route } from './routes'
 import { ui, defaultLang } from './ui'
 
 export type Language = keyof typeof ui
 
 export type TranslationKey = keyof (typeof ui)[typeof defaultLang]
 export function getLangFromUrl(url: URL): Language {
-  const [, lang] = url.pathname.split('/')
-  if (lang in ui) return lang as Language
-  return defaultLang
+  return route(url).locale.code
 }
 
 export function useTranslations(lang: Language) {

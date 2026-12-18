@@ -1,0 +1,79 @@
+---
+status: published
+sourceRevision: '90f81709c082e5ff058c47bb6579cd0a9c3cbc490d13444bdf2c6b130862a195'
+title: 'De la sol·licitud a la ruta: així organitza Kache Envíos cada transport'
+summary: 'Vam unir les reserves de les famílies amb la planificació de rutes, les cartes de port i la facturació de Kache Envíos.'
+seoTitle: 'Kache Envíos | Gestió de rutes i transport de mascotes'
+metaDescription: 'Com Kache Envíos connecta reserves, parades, cartes de port i facturació en una plataforma de transport de mascotes.'
+services:
+  - Planificació de rutes
+  - Portal de client
+  - Gestió documental
+  - Facturació
+---
+
+import { Image } from 'astro:assets'
+import routes from '../../../assets/media/projects/kache-envios/rutas.avif'
+import templates from '../../../assets/media/projects/kache-envios/plantillas-rutas.avif'
+import documents from '../../../assets/media/projects/kache-envios/home.avif'
+
+## El repte: cada viatge comença abans de sortir
+
+Acceptar una sol·licitud era només el primer pas. Després calia preparar les dades de la mascota, encaixar la recollida i el lliurament a la ruta, revisar la documentació i gestionar el pagament. **La reserva havia de servir a l’equip per preparar el viatge**, no quedar-se en un altre formulari.
+
+## Què vam construir: el viatge en una sola vista
+
+<figure class="not-prose my-8 overflow-hidden rounded-3xl border border-muted bg-muted/35">
+  <Image
+    src={routes}
+    alt="Mapa d’una ruta amb les recollides i els lliuraments ordenats i l’horari previst"
+    widths={[480, 800, 1200, 1600]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">La ruta d’un cop d’ull.</strong>
+    L’equip pot veure el recorregut, l’ordre de les parades i les hores estimades abans de sortir.
+  </figcaption>
+</figure>
+
+<div class="not-prose my-8 grid gap-4 md:grid-cols-2">
+  <figure class="m-0 overflow-hidden rounded-2xl border border-muted bg-muted/35">
+    <Image
+      src={templates}
+      alt="Plantilles de rutes habituals amb les parades ordenades"
+      widths={[400, 720, 1040]}
+      sizes="(min-width: 1024px) 480px, (min-width: 768px) 46vw, 94vw"
+      class="block h-auto w-full"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+      <strong class="mr-1 text-foreground">Sense començar de zero.</strong>
+      Les plantilles recuperen l’ordre de les parades quan es prepara una sortida habitual.
+    </figcaption>
+  </figure>
+  <figure class="m-0 overflow-hidden rounded-2xl border border-muted bg-muted/35">
+    <Image
+      src={documents}
+      alt="Llistats de cartes de port agrupades per ruta i data"
+      widths={[400, 720, 1040]}
+      sizes="(min-width: 1024px) 480px, (min-width: 768px) 46vw, 94vw"
+      class="block h-auto w-full"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+      <strong class="mr-1 text-foreground">El document, al seu lloc.</strong>
+      Les cartes de port s’agrupen per ruta i data, sense haver de buscar fitxer per fitxer.
+    </figcaption>
+  </figure>
+</div>
+
+## Què canvia en el dia a dia
+
+**Per a les famílies:** poden desar les dades de les mascotes, consultar les sol·licituds i seguir el viatge des del mòbil.
+
+**Per a l’equip d’operacions:** la ruta, els documents, el pagament i la factura es gestionen amb la mateixa eina. Quan es prepara una sortida recurrent, es parteix de les parades habituals i només s’hi ajusta el que canvia.

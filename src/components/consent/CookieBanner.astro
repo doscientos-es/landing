@@ -1,4 +1,9 @@
 ---
+import {route} from "~/shared/i18n/routes";
+import {getShell} from "~/shared/i18n/content";
+const {locale}=route(Astro.url);
+const t=await getShell(locale.code);
+
 /**
  * CookieBanner — Banner de consentimiento de cookies (RGPD/LOPDGDD)
  * Categorías:
@@ -16,7 +21,7 @@ const { openLegalLinksInNewTab = false } = Astro.props;
 <div
   id="cookie-banner"
   role="dialog"
-  aria-label="Preferencias de cookies"
+  aria-label={t.preferences}
   class="fixed bottom-3 inset-x-3 z-[9999] hidden max-w-5xl mx-auto max-h-[85svh] overflow-y-auto rounded-2xl shadow-lg border border-muted"
 >
   <div
@@ -29,17 +34,17 @@ const { openLegalLinksInNewTab = false } = Astro.props;
     >
       <div class="flex-1 min-w-0">
         <p class="text-sm font-medium mb-1">
-          Este sitio usa cookies
+          {t.banner}
         </p>
         <p class="text-xs text-muted-foreground leading-relaxed">
-          Con tu permiso medimos visitas y campañas. Si nos contactas, vinculamos el recorrido con tu consulta.
+          {t.notice}
           <a
             href="/cookies"
             target={openLegalLinksInNewTab ? "_blank" : undefined}
             rel={openLegalLinksInNewTab ? "noopener noreferrer" : undefined}
             class="underline hover:text-primary ml-1"
-            aria-label={openLegalLinksInNewTab ? "Más información sobre nuestra política de cookies (abre una pestaña nueva)" : "Más información sobre nuestra política de cookies"}
-            >Más información</a
+            aria-label={openLegalLinksInNewTab ? t.newPolicy : t.policy}
+            >{t.more}</a
           >
         </p>
       </div>
@@ -48,19 +53,19 @@ const { openLegalLinksInNewTab = false } = Astro.props;
           id="cookie-manage-btn"
           class="min-h-11 px-1 text-xs text-muted-foreground hover:text-foreground underline cursor-pointer transition-colors"
         >
-          Gestionar
+          {t.manage}
         </button>
         <button
           id="cookie-reject-btn"
           class="min-h-11 text-xs px-2 md:px-4 py-3 rounded-full border border-muted hover:bg-muted transition-colors cursor-pointer"
         >
-          Solo necesarias
+          {t.reject}
         </button>
         <button
           id="cookie-accept-btn"
           class="min-h-11 text-xs px-2 md:px-4 py-3 rounded-full bg-foreground text-background font-medium hover:bg-primary transition-colors cursor-pointer"
         >
-          Aceptar todo
+          {t.accept}
         </button>
       </div>
     </div>
@@ -69,33 +74,33 @@ const { openLegalLinksInNewTab = false } = Astro.props;
     <div id="cookie-manage-panel" class="hidden bg-foreground text-background border-t border-background/10">
       <div class="max-w-6xl mx-auto px-6 py-5">
         <p class="text-sm font-semibold text-background mb-4">
-          Gestionar preferencias
+          {t.manageAll}
         </p>
         <div class="grid sm:grid-cols-3 gap-4 mb-5">
-          <!-- Necesarias -->
+          <!-- {t.necessary} -->
           <div class="bg-background/10 rounded-xl p-4">
             <div class="flex justify-between items-start mb-2">
-              <p class="text-sm font-semibold text-background">Necesarias</p>
+              <p class="text-sm font-semibold text-background">{t.necessary}</p>
               <span
                 class="text-xs text-background/60 bg-background/10 px-2 py-0.5 rounded-full"
-                >Siempre activas</span
+                >{t.always}</span
               >
             </div>
             <p class="text-xs text-background/60">
-              Preferencias de tema (claro/oscuro). No recogen datos personales.
+              {t.theme}
             </p>
           </div>
-          <!-- Analíticas -->
+          <!-- {t.analytics} -->
           <div class="bg-background/10 rounded-xl p-4">
             <div class="flex justify-between items-start mb-2">
-              <p class="text-sm font-semibold text-background">Analíticas</p>
+              <p class="text-sm font-semibold text-background">{t.analytics}</p>
               <label
                 class="relative inline-flex min-h-11 min-w-11 items-center justify-center cursor-pointer"
               >
                 <input
                   type="checkbox"
                   id="consent-analytics"
-                  aria-label="Permitir cookies analíticas"
+                  aria-label={t.allow}
                   class="sr-only peer"
                 />
                 <div
@@ -105,21 +110,20 @@ const { openLegalLinksInNewTab = false } = Astro.props;
               </label>
             </div>
             <p class="text-xs text-background/60">
-              Google Analytics (tráfico) y Microsoft Clarity (grabaciones de
-              sesión anónimas).
+              {t.tools}
             </p>
           </div>
           <!-- Marketing -->
           <div class="bg-background/10 rounded-xl p-4">
             <div class="flex justify-between items-start mb-2">
-              <p class="text-sm font-semibold text-background">Marketing</p>
+              <p class="text-sm font-semibold text-background">{t.marketing}</p>
               <label
                 class="relative inline-flex min-h-11 min-w-11 items-center justify-center cursor-pointer"
               >
                 <input
                   type="checkbox"
                   id="consent-marketing"
-                  aria-label="Permitir cookies de marketing"
+                  aria-label={t.ads}
                   class="sr-only peer"
                 />
                 <div
@@ -129,7 +133,7 @@ const { openLegalLinksInNewTab = false } = Astro.props;
               </label>
             </div>
             <p class="text-xs text-background/60">
-              Google Tag Manager y Meta Pixel para medir campañas de publicidad.
+              {t.advertising}
             </p>
           </div>
         </div>
@@ -138,7 +142,7 @@ const { openLegalLinksInNewTab = false } = Astro.props;
             id="cookie-save-btn"
             class="min-h-11 text-xs px-4 py-3 rounded-lg bg-background text-foreground font-semibold hover:bg-background/90 transition-colors cursor-pointer"
           >
-            Guardar preferencias
+            {t.store}
           </button>
         </div>
       </div>

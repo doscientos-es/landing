@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "trailingSlash": false,
   "headers": [
     {
       "source": "/doscientos.vcf",
@@ -8,6 +7,9 @@
     }
   ],
   "redirects": [
+    { "source": "/ca/projects", "destination": "/ca/projectes", "permanent": false },
+    { "source": "/ca/automatizar-excel", "destination": "/diagnostico", "permanent": false },
+    { "source": "/:path((?!ca/$).+)/", "destination": "/:path", "permanent": true },
     {
       "source": "/menos-lios",
       "destination": "https://www.menoslios.com/",

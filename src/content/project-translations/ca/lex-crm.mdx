@@ -1,0 +1,69 @@
+---
+status: published
+sourceRevision: '451570d845e782f6ea747ee747c34df3d032dcc2a659831f462e00841f64ce9f'
+title: 'LEX: de la primera consulta a l’expedient'
+summary: 'Vam crear un CRM perquè un despatx patrimonial pugui seguir cada consulta, veure el pas següent i reunir els documents de l’assumpte.'
+seoTitle: 'LEX | CRM i espai de treball per a despatxos d’advocats'
+metaDescription: 'Cas de programari a mida per a un despatx jurídic: seguiment de consultes, expedients, agenda i documents en un mateix espai de treball.'
+services:
+  - CRM a mida
+  - Gestió d’expedients
+  - Tasques i comunicacions
+  - Automatització
+faqs:
+  - question: 'Quina feina organitza LEX?'
+    answer: 'LEX reuneix contactes, oportunitats, expedients, tasques, comunicacions i documents d’un despatx patrimonial.'
+  - question: 'LEX substitueix un CRM genèric?'
+    answer: 'Està pensat per a la feina d’un despatx patrimonial: connecta el seguiment de consultes amb la gestió dels expedients i les tasques.'
+  - question: 'En quin punt es troba LEX?'
+    answer: 'LEX continua evolucionant. El cas ensenya el producte i els seus fluxos, sense publicar cap termini tancat de lliurament.'
+---
+
+import { Image } from 'astro:assets'
+import leads from '../../../assets/media/projects/lex-crm/leads.avif'
+import desk from '../../../assets/media/projects/lex-crm/inicio.avif'
+
+## El repte: saber què toca sense reconstruir l’assumpte
+
+Un contacte pot passar de consulta a pressupost i, d’aquí, a expedient. Si els correus, els documents i les dates queden en eines diferents, la persona que reprèn l’assumpte l’ha de reconstruir.
+
+## Què vam construir: consultes i expedients connectats
+
+<div class="not-prose my-8 grid gap-4 md:grid-cols-2">
+<figure class="m-0 overflow-hidden rounded-2xl border border-muted bg-muted/35">
+  <Image
+    src={leads}
+    alt="Tauler de LEX amb targetes de consultes agrupades per fases"
+    widths={[400, 720, 1040]}
+    sizes="(min-width: 1024px) 480px, (min-width: 768px) 46vw, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">Cada consulta té un pas següent.</strong>
+    L’equip pot veure en quina fase és i què cal fer per avançar.
+  </figcaption>
+</figure>
+<figure class="m-0 overflow-hidden rounded-2xl border border-muted bg-muted/35">
+  <Image
+    src={desk}
+    alt="Pantalla inicial de LEX amb tasques ordenades per prioritat"
+    widths={[400, 720, 1040]}
+    sizes="(min-width: 1024px) 480px, (min-width: 768px) 46vw, 94vw"
+    class="block h-auto w-full"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+    <strong class="mr-1 text-foreground">El dia comença pel més important.</strong>
+    La safata agrupa les accions prioritàries. Les tasques i les dates també es poden consultar des del calendari.
+  </figcaption>
+</figure>
+</div>
+
+## Què canvia en el dia a dia
+
+Quan obre un expedient, l’equip té a mà el contacte, les tasques, les comunicacions i els documents que li corresponen. Pot reprendre la feina des d’allà sense haver de demanar a ningú que li refaci el context.
+
+LEX continua evolucionant. Les captures mostren fluxos del producte amb dades d’exemple.

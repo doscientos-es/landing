@@ -13,6 +13,12 @@ type Props = {
   timeline?: number;
   timelineUnit?: "semana" | "mes";
   timelineLabel?: string;
+  displayTimeline?: string;
+  href?: string;
+  languageHint?: string;
+  contentLanguage?: string;
+  copyLanguage?: string;
+  previewLabel?: string;
 } & ProjectProps;
 
 const {
@@ -25,11 +31,17 @@ const {
   timeline,
   timelineUnit = "mes",
   timelineLabel,
+  displayTimeline,
+  href = `/projects/${id}`,
+  languageHint,
+  contentLanguage,
+  copyLanguage,
+  previewLabel = "Vista previa del proyecto",
   color,
 } = Astro.props;
 
 const timelineText =
-  timelineLabel ??
+  displayTimeline ?? timelineLabel ??
   (timeline
     ? `${timeline} ${
         timelineUnit === "semana"
@@ -44,7 +56,8 @@ const timelineText =
 ---
 
 <a
-  href={`/projects/${id}`}
+  href={href}
+  hreflang={contentLanguage}
   class="project-card-link group block h-full w-full focus-visible:outline-none"
   style={`--project-color: ${color}`}
 >
@@ -54,7 +67,7 @@ const timelineText =
     >
       <Image
         src={cover}
-        alt={`Vista previa del proyecto ${title}`}
+        alt={`${previewLabel} ${title}`}
         widths={[480, 800, 1200]}
         sizes="(min-width: 1024px) 50vw, 100vw"
         loading="lazy"
@@ -66,17 +79,17 @@ const timelineText =
     <footer class="project-card-content flex grow flex-col">
       <div class="project-card-meta">
         <span class="project-card-client">{client}</span>
-        <span class="project-card-timeline">{timelineText}</span>
+        <span class="project-card-timeline">{languageHint ?? timelineText}</span>
       </div>
 
       <div class="project-card-heading">
-        <h3>{title}</h3>
+        <h3 lang={copyLanguage}>{title}</h3>
         <span class="project-card-arrow" aria-hidden="true">↗</span>
       </div>
 
-      <p class="project-card-summary">{summary}</p>
+      <p class="project-card-summary" lang={copyLanguage}>{summary}</p>
 
-      <p class="project-card-services">
+      <p class="project-card-services" lang={copyLanguage}>
         {
           services_provided?.length > 0 &&
             services_provided

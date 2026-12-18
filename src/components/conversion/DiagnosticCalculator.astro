@@ -1,4 +1,10 @@
 ---
+import {route,contactPath} from "~/shared/i18n/routes";
+import {getCalculator} from "~/shared/i18n/content";
+const {locale}=route(Astro.url);
+const impacts=["Retrasos y seguimiento manual","Errores o datos duplicados","Se pierden oportunidades","Un poco de todo"];
+const t=await getCalculator(locale.code);
+
 
 ---
 
@@ -19,26 +25,22 @@
         <h2
           class="text-3xl font-bold tracking-tight text-background md:text-4xl lg:text-[2.65rem] lg:leading-[1.04] text-balance"
         >
-          ¿Cuánto os cuesta seguir haciéndolo a mano?
+          {t.heading}
         </h2>
         <p class="mt-5 max-w-sm leading-relaxed text-background/70">
-          Cuéntanos la tarea tal como ocurre. Verás una estimación antes de
-          dejarnos el correo.
+          {t.intro}
         </p>
         <div class="mt-10 border-t border-background/15 pt-5 lg:mt-auto">
-          <p class="text-sm font-semibold text-background">Lo que vas a ver</p>
+          <p class="text-sm font-semibold text-background">{t.see}</p>
           <ul class="mt-4 space-y-3 text-sm text-background/65">
             <li class="flex gap-3">
-              <span class="text-primary">•</span>Horas que consume el equipo
-              cada mes
+              <span class="text-primary">•</span>{t.hours}
             </li>
             <li class="flex gap-3">
-              <span class="text-primary">•</span>Coste anual aproximado de
-              mantenerlo igual
+              <span class="text-primary">•</span>{t.cost}
             </li>
             <li class="flex gap-3">
-              <span class="text-primary">•</span>Una señal clara para decidir si
-              priorizarlo
+              <span class="text-primary">•</span>{t.priority}
             </li>
           </ul>
         </div>
@@ -46,12 +48,12 @@
     </header>
 
     <div class="min-w-0 bg-background p-7 sm:p-10 lg:p-12">
-      <form data-diagnostic-calculator class="mx-auto max-w-xl space-y-8">
+      <form novalidate data-copy={JSON.stringify(t.dynamic)} data-diagnostic-calculator class="mx-auto max-w-xl space-y-8">
         <div class="space-y-2" aria-live="polite">
           <div
             class="flex items-center justify-between text-xs font-semibold text-muted-foreground"
           >
-            <span data-diagnostic-step-label>Paso 1 de 3</span>
+            <span data-diagnostic-step-label>{t.first}</span>
             <span data-diagnostic-progress-percent>33%</span>
           </div>
           <div
@@ -73,31 +75,30 @@
               tabindex="-1"
               class="text-2xl font-bold tracking-tight text-foreground md:text-3xl"
             >
-              Empecemos por la tarea que más se repite
+              {t.task}
             </h3>
             <p class="leading-relaxed text-muted-foreground">
-              No hace falta saber de procesos: cuéntanoslo como se lo contarías
-              a un compañero.
+              {t.explain}
             </p>
           </div>
           <label class="block space-y-2">
             <span class="text-sm font-semibold text-foreground"
-              >¿Qué tarea quieres quitarte de encima?</span
+              >{t.what}</span
             >
             <input
               name="process"
               required
-              placeholder="Ej. Pasar pedidos de email a Excel"
+              placeholder={t.example}
               autocomplete="off"
               class="h-14 w-full rounded-2xl border border-muted-foreground/25 bg-muted/30 px-4 text-base text-foreground transition placeholder:text-muted-foreground/70 focus:border-primary focus:bg-background focus:ring-2 focus:ring-primary/15"
             />
             <span class="block text-xs text-muted-foreground"
-              >Puede ser copiar datos, perseguir documentos, preparar informes…</span
+              >{t.hint}</span
             >
           </label>
           <label class="block max-w-md space-y-2">
             <span class="text-sm font-semibold text-foreground"
-              >¿Cuántas personas la hacen habitualmente?</span
+              >{t.people}</span
             >
             <input
               name="people"
@@ -109,14 +110,14 @@
               class="h-14 w-full rounded-2xl border border-muted-foreground/25 bg-muted/30 px-4 text-base text-foreground transition focus:border-primary focus:bg-background focus:ring-2 focus:ring-primary/15"
             />
             <span class="block text-xs text-muted-foreground"
-              >Inclúyete si también participas.</span
+              >{t.include}</span
             >
           </label>
           <button
             type="button"
             data-diagnostic-next
             class="inline-flex min-w-44 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 font-semibold text-background transition hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 sm:w-auto"
-            >Continuar <span aria-hidden="true">→</span></button
+            >{t.next} <span aria-hidden="true">→</span></button
           >
         </section>
 
@@ -127,16 +128,16 @@
               tabindex="-1"
               class="text-2xl font-bold tracking-tight text-foreground md:text-3xl"
             >
-              Ahora piensa en una semana normal
+              {t.week}
             </h3>
             <p class="leading-relaxed text-muted-foreground">
-              Elige una aproximación. No buscamos una cifra perfecta.
+              {t.estimate}
             </p>
           </div>
 
           <fieldset class="space-y-3">
             <legend class="text-sm font-semibold text-foreground"
-              >¿Con qué frecuencia ocurre?</legend
+              >{t.frequency}</legend
             >
             <div class="grid gap-3 sm:grid-cols-3">
               <label
@@ -149,9 +150,9 @@
                   value="daily"
                   checked
                 />
-                <strong class="block text-foreground">Cada día laboral</strong
+                <strong class="block text-foreground">{t.daily}</strong
                 ><span class="mt-1 block text-muted-foreground"
-                  >Lo habitual</span
+                  >{t.usual}</span
                 >
               </label>
               <label
@@ -164,9 +165,9 @@
                   value="weekly"
                 />
                 <strong class="block text-foreground"
-                  >Algunas veces por semana</strong
+                  >{t.weekly}</strong
                 ><span class="mt-1 block text-muted-foreground"
-                  >No todos los días</span
+                  >{t.sometimes}</span
                 >
               </label>
               <label
@@ -179,9 +180,9 @@
                   value="monthly"
                 />
                 <strong class="block text-foreground"
-                  >Algunas veces al mes</strong
+                  >{t.monthly}</strong
                 ><span class="mt-1 block text-muted-foreground"
-                  >Puntualmente</span
+                  >{t.rare}</span
                 >
               </label>
             </div>
@@ -191,7 +192,7 @@
             <span
               data-diagnostic-frequency-question
               class="text-sm font-semibold text-foreground"
-              >En un día normal, ¿cuántas veces ocurre?</span
+              >{t.dayQ}</span
             >
             <input
               data-diagnostic-times
@@ -206,13 +207,13 @@
             <span
               data-diagnostic-frequency-hint
               class="block text-xs text-muted-foreground"
-              >Calcularemos 5 días laborables por semana.</span
+              >{t.dayHint}</span
             >
           </label>
 
           <fieldset class="space-y-3">
             <legend class="text-sm font-semibold text-foreground"
-              >Cuando ocurre, suele llevaros…</legend
+              >{t.duration}</legend
             >
             <input
               type="hidden"
@@ -226,8 +227,8 @@
                 data-diagnostic-duration="5"
                 aria-pressed="false"
                 class="min-h-28 rounded-2xl border border-muted-foreground/25 bg-muted/20 p-4 text-left text-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-background"
-                ><strong class="block text-foreground">Menos de 5 min</strong
-                ><span class="text-muted-foreground">Una gestión rápida</span
+                ><strong class="block text-foreground">{t.short}</strong
+                ><span class="text-muted-foreground">{t.quick}</span
                 ></button
               >
               <button
@@ -236,7 +237,7 @@
                 aria-pressed="true"
                 class="min-h-28 rounded-2xl border border-primary bg-primary/10 p-4 text-left text-sm shadow-sm transition duration-200"
                 ><strong class="block text-foreground">10–20 min</strong><span
-                  class="text-muted-foreground">Lo normal</span
+                  class="text-muted-foreground">{t.normal}</span
                 ></button
               >
               <button
@@ -245,7 +246,7 @@
                 aria-pressed="false"
                 class="min-h-28 rounded-2xl border border-muted-foreground/25 bg-muted/20 p-4 text-left text-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-background"
                 ><strong class="block text-foreground">20–45 min</strong><span
-                  class="text-muted-foreground">Requiere atención</span
+                  class="text-muted-foreground">{t.attention}</span
                 ></button
               >
               <button
@@ -253,8 +254,8 @@
                 data-diagnostic-duration="60"
                 aria-pressed="false"
                 class="min-h-28 rounded-2xl border border-muted-foreground/25 bg-muted/20 p-4 text-left text-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-background"
-                ><strong class="block text-foreground">Más de una hora</strong
-                ><span class="text-muted-foreground">Trabajo profundo</span
+                ><strong class="block text-foreground">{t.long}</strong
+                ><span class="text-muted-foreground">{t.deep}</span
                 ></button
               >
             </div>
@@ -266,7 +267,7 @@
             <div class="flex items-end justify-between gap-4">
               <div>
                 <p class="text-sm text-background/60">
-                  Tiempo que se va cada mes
+                  {t.time}
                 </p><p
                   class="text-4xl font-bold tracking-tight text-background"
                   data-diagnostic-hours
@@ -275,7 +276,7 @@
                 </p>
               </div>
               <p class="text-right text-sm text-background/60">
-                Coste anual estimado<br /><strong
+                {t.annual}<br /><strong
                   class="text-xl text-background"
                   data-diagnostic-cost>0 €</strong
                 >
@@ -293,7 +294,7 @@
               class="text-sm leading-relaxed text-background/70"
               data-diagnostic-note
             >
-              Tu estimación aparecerá aquí.
+              {t.placeholder}
             </p>
           </div>
 
@@ -304,13 +305,13 @@
               type="button"
               data-diagnostic-back
               class="rounded-full px-4 py-3 text-sm font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground"
-              >Volver</button
+              >{t.back}</button
             >
             <button
               type="button"
               data-diagnostic-next
               class="inline-flex min-w-56 items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 font-semibold text-background transition hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20"
-              >Ver el diagnóstico completo <span aria-hidden="true">→</span
+              >{t.view} <span aria-hidden="true">→</span
               ></button
             >
           </div>
@@ -323,30 +324,29 @@
               tabindex="-1"
               class="text-2xl font-bold tracking-tight text-foreground md:text-3xl"
             >
-              Tu estimación ya está lista
+              {t.ready}
             </h3><p class="leading-relaxed text-muted-foreground">
-              Déjanos un email y te enviamos la lectura completa, con próximos
-              pasos prácticos.
+              {t.send}
             </p>
           </div>
           <div
             class="rounded-3xl bg-foreground p-6 text-background shadow-lg shadow-foreground/10"
           >
             <p class="text-sm text-background/60">
-              En este proceso se van aproximadamente
+              {t.amount}
             </p><p
               class="mt-1 text-3xl font-bold tracking-tight text-background sm:text-4xl"
             >
               <span data-diagnostic-hours>0 h/mes</span> · <span
                 class="text-[var(--brand-lime)]"
                 data-diagnostic-cost>0 €</span
-              ><span class="text-base font-medium text-background/60">/año</span
+              ><span class="text-base font-medium text-background/60">{t.year}</span
               >
             </p>
           </div>
           <fieldset class="space-y-3">
             <legend class="text-sm font-semibold text-foreground"
-              >Para afinar el coste, ¿qué encaja mejor?</legend
+              >{t.hourly}</legend
             ><div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <label
                 class="cursor-pointer rounded-2xl border border-muted-foreground/25 bg-muted/20 p-4 text-center text-sm font-semibold transition hover:border-primary/60 hover:bg-background has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:checked]:shadow-sm"
@@ -380,13 +380,13 @@
                   type="radio"
                   name="hourly"
                   value="25"
-                />No lo sé</label
+                />{t.unknown}</label
               >
             </div>
           </fieldset>
           <fieldset class="space-y-3">
             <legend class="text-sm font-semibold text-foreground"
-              >Si esta tarea falla, ¿qué suele pasar?</legend
+              >{t.impact}</legend
             ><div class="grid gap-3 sm:grid-cols-2">
               <label
                 class="cursor-pointer rounded-2xl border border-primary bg-primary/10 p-4 text-sm font-semibold shadow-sm has-[:checked]:border-primary"
@@ -394,52 +394,52 @@
                   class="sr-only"
                   type="radio"
                   name="impact"
-                  value="Retrasos y seguimiento manual"
+                  value={impacts[0]}
                   checked
-                />Retrasos y seguimiento manual</label
+                />{t.delay}</label
               ><label
                 class="cursor-pointer rounded-2xl border border-muted-foreground/25 bg-muted/20 p-4 text-sm font-semibold transition hover:border-primary/60 hover:bg-background has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:checked]:shadow-sm"
                 ><input
                   class="sr-only"
                   type="radio"
                   name="impact"
-                  value="Errores o datos duplicados"
-                />Errores o datos duplicados</label
+                  value={impacts[1]}
+                />{t.errors}</label
               ><label
                 class="cursor-pointer rounded-2xl border border-muted-foreground/25 bg-muted/20 p-4 text-sm font-semibold transition hover:border-primary/60 hover:bg-background has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:checked]:shadow-sm"
                 ><input
                   class="sr-only"
                   type="radio"
                   name="impact"
-                  value="Se pierden oportunidades"
-                />Se pierden oportunidades</label
+                  value={impacts[2]}
+                />{t.lost}</label
               ><label
                 class="cursor-pointer rounded-2xl border border-muted-foreground/25 bg-muted/20 p-4 text-sm font-semibold transition hover:border-primary/60 hover:bg-background has-[:checked]:border-primary has-[:checked]:bg-primary/10 has-[:checked]:shadow-sm"
                 ><input
                   class="sr-only"
                   type="radio"
                   name="impact"
-                  value="Un poco de todo"
-                />Un poco de todo</label
+                  value={impacts[3]}
+                />{t.mix}</label
               >
             </div>
           </fieldset>
           <div class="grid gap-4 md:grid-cols-2">
             <input
               name="name"
-              placeholder="Tu nombre (opcional)"
+              placeholder={t.name}
               autocomplete="name"
               class="h-14 rounded-2xl border border-muted-foreground/25 bg-muted/30 px-4 text-base text-foreground placeholder:text-muted-foreground/70 transition focus:border-primary focus:bg-background focus:ring-2 focus:ring-primary/15"
             /><input
               name="company"
-              placeholder="Empresa (opcional)"
+              placeholder={t.company}
               autocomplete="organization"
               class="h-14 rounded-2xl border border-muted-foreground/25 bg-muted/30 px-4 text-base text-foreground placeholder:text-muted-foreground/70 transition focus:border-primary focus:bg-background focus:ring-2 focus:ring-primary/15"
             /><input
               name="email"
               type="email"
               required
-              placeholder="Tu email profesional"
+              placeholder={t.email}
               autocomplete="email"
               class="h-14 rounded-2xl border border-muted-foreground/25 bg-muted/30 px-4 text-base text-foreground placeholder:text-muted-foreground/70 transition focus:border-primary focus:bg-background focus:ring-2 focus:ring-primary/15 md:col-span-2"
             />
@@ -451,8 +451,7 @@
               required
               class="mt-0.5 accent-primary"
             /><span
-              >Acepto recibir este diagnóstico y comunicaciones relacionadas con
-              mi solicitud. Puedo darme de baja cuando quiera.</span
+              >{t.consent}</span
             ></label
           >
           <div
@@ -462,12 +461,12 @@
               type="button"
               data-diagnostic-back
               class="rounded-full px-4 py-3 text-sm font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground"
-              >Volver</button
+              >{t.back}</button
             ><button
               type="submit"
               class="inline-flex min-w-60 items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 font-semibold text-background transition hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20"
               data-diagnostic-submit
-              >Enviarme el diagnóstico completo <span aria-hidden="true">→</span
+              >{t.submit} <span aria-hidden="true">→</span
               ></button
             >
           </div>
@@ -482,14 +481,13 @@
             data-diagnostic-fallback
           >
             <p>
-              Para que no se pierda tu solicitud, puedes continuar con el
-              formulario de contacto.
+              {t.fallback}
             </p>
             <a
               data-diagnostic-contact
-              href="/contact?ref=diagnostico-error"
+              href={contactPath(locale,"diagnostico-error")}
               class="inline-flex rounded-full bg-primary px-4 py-2 font-semibold text-background transition-opacity hover:opacity-90"
-              >Continuar con el formulario de contacto</a
+              >{t.contact}</a
             >
           </div>
         </section>
@@ -501,17 +499,16 @@
         <p
           class="text-xs font-semibold text-primary"
         >
-          Listo
+          {t.done}
         </p><h3 class="text-2xl font-bold text-foreground">
-          Tu diagnóstico va de camino.
+          {t.success}
         </h3><p class="text-muted-foreground">
-          Revisa tu bandeja de entrada. También puedes descargarlo desde el
-          enlace que te hemos enviado.
+          {t.inbox}
         </p><a
           data-diagnostic-report
           href="#"
           class="inline-flex rounded-full bg-primary px-5 py-3 font-semibold text-background"
-          >Ver mi diagnóstico online</a
+          >{t.report}</a
         >
       </div>
     </div>
@@ -528,7 +525,7 @@
     (import.meta.env.DEV
       ? "http://localhost:3000/api/public/diagnostics"
       : "https://app.doscientos.es/api/public/diagnostics");
-  const euro = new Intl.NumberFormat("es-ES", {
+  const euro = new Intl.NumberFormat(document.documentElement.lang+"-ES", {
     style: "currency",
     currency: "EUR",
     maximumFractionDigits: 0,
@@ -536,6 +533,7 @@
   document
     .querySelectorAll<HTMLFormElement>("[data-diagnostic-calculator]")
     .forEach((form) => {
+      const t:typeof import("~/shared/i18n/es/calculator").default.dynamic=JSON.parse(form.dataset.copy!);
       const totalSteps = 3;
       let currentStep = 1;
       const stepEls = form.querySelectorAll<HTMLElement>(
@@ -632,8 +630,8 @@
         if (noteEl)
           noteEl.textContent =
             m.yearlyCost >= 4000
-              ? "Ya hay una oportunidad suficiente para revisar este proceso con números y decidir qué automatizar primero."
-              : "La cifra directa es moderada; también conviene valorar errores, retrasos y oportunidades perdidas.";
+              ? t.high
+              : t.low;
         return m;
       };
       const updateFrequencyCopy = () => {
@@ -641,17 +639,17 @@
         const copy =
           frequency === "monthly"
             ? [
-                "En un mes normal, ¿cuántas veces ocurre?",
-                "Lo convertiremos a una media semanal.",
+                t.month,
+                t.monthHint,
               ]
             : frequency === "weekly"
               ? [
-                  "En una semana normal, ¿cuántas veces ocurre?",
-                  "Una aproximación es suficiente.",
+                  t.week,
+                  t.weekHint,
                 ]
               : [
-                  "En un día normal, ¿cuántas veces ocurre?",
-                  "Calcularemos 5 días laborables por semana.",
+                  t.day,
+                  t.dayHint,
                 ];
         if (frequencyQuestionEl) frequencyQuestionEl.textContent = copy[0];
         if (frequencyHintEl) frequencyHintEl.textContent = copy[1];
@@ -666,7 +664,7 @@
         });
         const percent = Math.round((currentStep / totalSteps) * 100);
         if (stepLabelEl)
-          stepLabelEl.textContent = `Paso ${currentStep} de ${totalSteps}`;
+          stepLabelEl.textContent = `${t.step} ${currentStep} de ${totalSteps}`;
         if (progressPercentEl) progressPercentEl.textContent = `${percent}%`;
         if (progressEl) progressEl.style.width = `${percent}%`;
         const heading = form.querySelector<HTMLElement>(
@@ -684,7 +682,9 @@
         >("input[required], select[required]");
         for (const control of controls) {
           if (!control.checkValidity()) {
+            control.setCustomValidity(control.type==="checkbox"?t.consent:control.type==="email"?t.email:control.validity.valueMissing?t.required:t.invalid);
             control.reportValidity();
+            control.setCustomValidity("");
             control.focus();
             return false;
           }
@@ -694,16 +694,16 @@
       const showSubmissionFallback = (m: ReturnType<typeof values>) => {
         if (errorEl) {
           errorEl.textContent =
-            "Ha habido un error técnico al preparar tu diagnóstico. Si la solicitud se ha registrado, te lo enviaremos en cuanto esté listo.";
+            t.error;
           errorEl.classList.remove("hidden");
         }
         if (contactEl) {
-          const url = new URL("/contact", window.location.origin);
-          url.searchParams.set("subject", "Necesito mi diagnóstico");
+          const url = new URL(contactEl.href);
+          url.searchParams.set("subject", t.subject);
           url.searchParams.set("ref", "diagnostico-error");
           url.searchParams.set("coste", String(m.yearlyCost));
           url.searchParams.set("horas", String(m.yearlyHours));
-          contactEl.href = `${url.pathname}${url.search}`;
+          contactEl.href = `${url.pathname}${url.search}${url.hash}`;
         }
         fallbackEl?.classList.remove("hidden");
       };
@@ -774,13 +774,14 @@
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (!validStep(currentStep)) return;
+        if(currentStep<totalSteps){setStep(currentStep+1);return}
         const m = calculate();
         const button = form.querySelector<HTMLButtonElement>(
           "[data-diagnostic-submit]",
         );
         if (button) {
           button.disabled = true;
-          button.textContent = "Preparando tu diagnóstico…";
+          button.textContent = t.loading;
         }
         if (errorEl) errorEl.classList.add("hidden");
         fallbackEl?.classList.add("hidden");
@@ -826,6 +827,7 @@
             );
           form.classList.add("hidden");
           successEl?.classList.remove("hidden");
+          if(successEl){successEl.tabIndex=-1;successEl.focus()}
           if (reportEl && result.reportUrl) reportEl.href = result.reportUrl;
           trackEvent("diagnostic_completed", {
             conversionStep: "diagnostic_form",
@@ -845,7 +847,7 @@
           showSubmissionFallback(m);
           if (button) {
             button.disabled = false;
-            button.textContent = "Enviarme el diagnóstico completo";
+            button.textContent = t.submit;
           }
         } finally {
           window.clearTimeout(timeout);

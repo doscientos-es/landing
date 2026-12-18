@@ -1,105 +1,56 @@
 ---
-title: 'Web que evoluciona con mantenimiento continuo'
-summary: 'Auditoría y optimización de una web corporativa para reforzar su mantenibilidad, navegación, experiencia móvil, SEO técnico y seguridad.'
-seoTitle: 'Salvadis | Auditoría y puesta a punto técnica web'
-metaDescription: 'Caso de éxito: auditoría técnica de la web de Salvadis, CSS modular, navegación optimizada, CTA móvil funcional y refuerzo de seguridad.'
+title: 'Poner a punto una web sin rehacerla'
+summary: 'Salvadis necesitaba que sus clientes pudieran llamar desde el móvil y que su equipo pudiera mantener la web sin empezar de cero.'
+seoTitle: 'Salvadis | Auditoría y mantenimiento de su web corporativa'
+metaDescription: 'Auditoría de 11 páginas de Salvadis: una navegación más clara, un botón de llamada que funciona en móvil y una base más fácil de mantener.'
 available: true
 client: 'Salvadis'
 endedAt: '2026-09-07'
 timelineLabel: 'Auditoría y optimización web'
 color: '#e8a844'
 link: 'https://www.salvadis.com'
-services_provided:
-  - Auditoría web
-  - Frontend
-  - SEO técnico
-  - Seguridad
 cover: '../../assets/media/projects/salvadis/thumbnail.avif'
 logo: '../../assets/media/projects/salvadis/logo.webp'
+services_provided:
+  - 'Auditoría web'
+  - 'Frontend'
+  - 'SEO técnico'
+  - 'Seguridad'
 ---
 
 import { Image } from 'astro:assets'
 
-import websiteHero from '../../assets/media/projects/salvadis/website-hero.webp'
+import facilities from '../../assets/media/projects/salvadis/website-hero.webp'
 
-Salvadis necesitaba poner orden en una web corporativa que había crecido con el tiempo: estilos concentrados en un único archivo, una navegación mejorable y una CTA de llamada que no respondía correctamente en móvil.
+## El reto: conservar una web que ya funcionaba
 
-**El trabajo no terminó con la puesta a punto inicial: además de mejorar la web, mantenemos la landing y seguimos incorporando mejoras cuando el negocio las necesita.**
+La web de Salvadis había crecido con los años. Cada cambio era más difícil de revisar y, en móvil, el botón de llamada desaparecía durante la navegación. No hacía falta cambiar el diseño entero: hacía falta arreglar lo que estorbaba.
 
-<Image
-  src={websiteHero}
-  alt="Web corporativa de Salvadis dedicada al salvamento y recuperación de productos químicos"
-  class="rounded-2xl my-6"
-/>
+<figure class="not-prose my-8">
+  <Image
+    src={facilities}
+    alt="Vista aérea de las instalaciones que aparecen en la web de Salvadis"
+    widths={[480, 800, 1200]}
+    sizes="(min-width: 1024px) 960px, 94vw"
+    class="w-full rounded-2xl"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+    La portada original se conserva. El trabajo se centró en que la web fuera más fácil de usar y de mantener, sin rehacer su identidad.
+  </figcaption>
+</figure>
 
-<div class="not-prose grid grid-cols-2 sm:grid-cols-4 gap-4 my-8 p-5 rounded-2xl border border-muted bg-accent/40">
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">7</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">módulos CSS</span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">11</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">páginas revisadas</span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">URLs</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      limpias y coherentes
-    </span>
-  </div>
-  <div class="flex flex-col gap-0.5">
-    <span class="text-2xl font-bold leading-none">5/5</span>
-    <span class="text-[11px] uppercase tracking-wide text-muted-foreground">
-      valoración en Google
-    </span>
-  </div>
-</div>
+## Qué hicimos
 
----
+- **Revisamos 11 páginas:** corregimos enlaces y unificamos las direcciones para que fuera más fácil moverse por la web.
+- **Arreglamos el acceso de llamada:** ahora aparece al hacer scroll en móvil sin tapar la página.
+- **Ordenamos el código:** separamos los estilos por bloques y retiramos archivos ajenos al sitio detectados durante la auditoría.
 
-## El punto de partida
+## Qué cambió
 
-La web estaba operativa, pero acumulaba fricción técnica: una hoja de estilos de gran tamaño con reglas duplicadas, dependencias difíciles de localizar y una navegación interna que necesitaba una estructura de URLs más consistente.
+La web mantiene la misma identidad y tiene una base más fácil de revisar cuando hay que cambiar un contenido o mejorar una sección. Tras la puesta a punto, el trabajo continúa con mantenimiento y mejoras puntuales.
 
-Además, la llamada telefónica —una acción comercial esencial desde móvil— no aparecía al hacer scroll como debía. Durante la revisión también detectamos directorios y archivos no relacionados con el sitio que suponían un riesgo de seguridad.
-
----
-
-## La intervención
-
-Empezamos por una auditoría de las once páginas y de los recursos compartidos. Revisamos el `<head>` de cada documento para comprobar metadatos, canonical, Open Graph, favicon y configuración de indexación.
-
-Después reorganizamos la capa de estilos: eliminamos reglas redundantes y separamos el CSS en siete módulos por responsabilidad —base, cabecera, hero, componentes, secciones, CTA y footer, y responsive—. La web conserva el mismo resultado visual, pero su mantenimiento ya no depende de un único archivo monolítico.
-
-En paralelo, actualizamos los enlaces internos y la configuración de Apache para estandarizar una navegación con URLs limpias y consistentes.
-
-## Una web que sigue mejorando
-
-Después de la auditoría inicial, el trabajo continúa. Mantenemos la landing, revisamos que sus piezas principales sigan funcionando y hacemos mejoras evolutivas en contenidos, navegación, experiencia móvil y conversión.
-
-La idea es que Salvadis no tenga que volver a empezar cada vez que necesita cambiar una sección, publicar una nueva información o mejorar una parte de la experiencia: tiene una base ordenada y un equipo que la acompaña.
-
-### CTA de llamada visible en el momento adecuado
-
-Corregimos la lógica de scroll y los estilos del botón de llamada para que en dispositivos móviles aparezca junto al acceso de vuelta arriba, sin tapar el contenido ni desaparecer durante la navegación.
-
-### Limpieza de archivos no autorizados
-
-La auditoría identificó directorios con artefactos de phishing ajenos a Salvadis. Los retiramos de forma selectiva, conservando la configuración legítima del sitio, y eliminamos archivos del sistema que no debían formar parte del despliegue.
-
----
-
-## Resultado
-
-- **CSS modular y mantenible**, organizado por responsabilidad en siete archivos.
-- **Once páginas revisadas** con enlaces internos y recursos compartidos coherentes.
-- **Navegación y URLs estandarizadas**, para una experiencia más clara y una base SEO técnica consistente.
-- **CTA de llamada funcional en móvil**, visible durante el scroll cuando es relevante.
-- **Superficie de riesgo reducida** tras retirar los archivos no autorizados detectados en la auditoría.
-- **Cliente satisfecho**, con una valoración de **5 estrellas en Google** tras la entrega.
-
----
-
-> “Muy buena experiencia con Doscientos. Profesionalidad, cercanía y muy buena atención desde el primer momento. Nos ayudaron con la puesta en marcha de la web y con diferentes cuestiones técnicas, siempre de forma rápida y profesional. Muy satisfechos con el trato y el servicio. Totalmente recomendable.”
+> Muy buena experiencia con Doscientos. Profesionalidad, cercanía y muy buena atención desde el primer momento.
 >
-> — Salvadis, reseña de Google
+> Salvadis, reseña de Google

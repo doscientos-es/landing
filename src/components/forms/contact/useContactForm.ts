@@ -3,14 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { buildAttributionPayload, getMetaAttribution, trackEvent } from '~/shared/lib/attribution'
 import { createRandomId } from '~/shared/lib/random-id'
 
-import {
-  type ContactValues,
-  EMPTY_FORM,
-  ERROR_MESSAGES,
-  FALLBACK_ERROR,
-  type FormStatus,
-  STORAGE_KEY,
-} from './types'
+import { type ContactValues, EMPTY_FORM, type FormStatus, STORAGE_KEY } from './types'
 
 const LEADS_ENDPOINT =
   import.meta.env.PUBLIC_LEADS_ENDPOINT || 'https://app.doscientos.es/api/public/leads'
@@ -19,21 +12,22 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE_RE = /^\+?[\d\s().-]+$/
 const DEDUPE_STORAGE_KEY = `${STORAGE_KEY}:dedupe-key`
 
-function validate(name: string, value: string): string {
+import type form from '~/shared/i18n/es/form'
+import type { Locale } from '~/shared/i18n/routes'
+function validate(t: typeof form, name: string, value: string): string {
   value = value.trim()
   switch (name) {
     case 'name':
-      if (!value.trim()) return 'El nombre es obligatorio'
-      if (value.trim().length < 2) return 'Mínimo 2 caracteres'
+      if (!value.trim()) return t.missingName
+      if (value.trim().length < 2) return t.short
       return ''
     case 'email':
-      if (!value.trim()) return 'El email es obligatorio'
-      if (!EMAIL_RE.test(value)) return 'Email inválido'
+      if (!value.trim()) return t.missingEmail
+      if (!EMAIL_RE.test(value)) return t.invalid
       return ''
     case 'phone':
-      if (!value.trim()) return 'El teléfono es obligatorio'
-      if (!PHONE_RE.test(value) || !/^\d{9,15}$/.test(value.replace(/\D/g, '')))
-        return 'Escribe entre 9 y 15 dígitos, con prefijo si es internacional.'
+      if (!value.trim()) return t.missingPhone
+      if (!PHONE_RE.test(value) || !/^\d{9,15}$/.test(value.replace(/\D/g, ''))) return t.digits
       return ''
     default:
       return ''
@@ -41,9 +35,18 @@ function validate(name: string, value: string): string {
 }
 
 export function useContactForm({
+  text: t,
+  language,
+  thanks,
   stayOnPage = false,
   channel = 'both',
-}: { stayOnPage?: boolean; channel?: 'both' | 'phone' | 'email' } = {}) {
+}: {
+  text: typeof form
+  language: Locale['lead']
+  thanks: string
+  stayOnPage?: boolean
+  channel?: 'both' | 'phone' | 'email'
+}) {
   const [status, setStatus] = useState<FormStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
@@ -151,7 +154,7 @@ export function useContactForm({
   }, [formData])
 
   const validateField = (name: string, value: string) => {
-    const error = validate(name, value)
+    const error = validate(t, name, value)
     setFieldErrors((prev) => {
       const next = { ...prev }
       if (error) next[name] = error
@@ -259,6 +262,7 @@ export function useContactForm({
     const body = {
       ...attribution,
       ...metaAttribution,
+      language,
       name: formData.name.trim(),
       email: channel === 'phone' ? '' : formData.email.trim(),
       phone: channel === 'email' ? '' : formData.phone.trim(),
@@ -297,7 +301,7 @@ export function useContactForm({
           payload: { channel, reason: String(response.status) },
         })
         setStatus('error')
-        setErrorMessage(ERROR_MESSAGES[response.status] ?? FALLBACK_ERROR)
+        setErrorMessage((t.errors as Record<number, string>)[response.status] ?? t.fallback)
         return
       }
 
@@ -370,10 +374,10 @@ export function useContactForm({
       const conversionTrackingEnabled = analyticsConsent && metaAttribution.marketing_consent
       window.location.assign(
         conversionTrackingEnabled && paidGoogleVisit
-          ? '/contact/gracias?conversion=google_ads'
+          ? thanks + '?conversion=google_ads'
           : conversionTrackingEnabled
-            ? '/contact/gracias?conversion=lead'
-            : '/contact/gracias',
+            ? thanks + '?conversion=lead'
+            : thanks,
       )
     } catch (err) {
       trackEvent('form_submit_failed', {
@@ -381,9 +385,7 @@ export function useContactForm({
         payload: { channel, reason: 'network' },
       })
       setStatus('error')
-      setErrorMessage(
-        'No se pudo enviar. Tus datos siguen aquí; comprueba la conexión e inténtalo de nuevo.',
-      )
+      setErrorMessage(t.network)
       console.error('Error completo:', err)
     } finally {
       pendingRequest.current = false

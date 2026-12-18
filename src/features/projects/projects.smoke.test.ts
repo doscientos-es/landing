@@ -63,7 +63,7 @@ describe.skipIf(!hasBuild)('Menos Líos project', () => {
     expect(project).toContain('Menos Líos: del presupuesto al cobro')
     expect(project).toContain('Producto propio')
     expect(project).toContain('https://www.menoslios.com/#demo-producto')
-    expect(project.replace(/\s+/g, ' ')).toContain('Captura de la aplicación con datos de ejemplo.')
+    expect(project.replace(/\s+/g, ' ')).toMatch(/capturas?[^<.]*datos de ejemplo/i)
   })
 })
 
@@ -84,13 +84,16 @@ describe.skipIf(!hasBuild)('Project hero metadata', () => {
     expect(metadata.match(/<li\b/g)).toHaveLength(1)
   })
 
-  it.each([
-    ['optinergia', '2 meses'],
-    ['palumba', '1 semana'],
-  ])('keeps the actual duration of %s', (slug, duration) => {
-    const metadata = readHeroMetadata(slug)
+  it('does not advertise a duration when Optinergia’s previous sources conflict', () => {
+    const metadata = readHeroMetadata('optinergia')
+    expect(metadata).toContain('Optinergia')
+    expect(metadata).not.toContain('Duración')
+  })
+
+  it('keeps the documented duration for Palumba', () => {
+    const metadata = readHeroMetadata('palumba')
     expect(metadata).toContain('Duración')
-    expect(metadata).toContain(duration)
+    expect(metadata).toContain('1 semana')
     expect(metadata.match(/<li\b/g)).toHaveLength(2)
   })
 })

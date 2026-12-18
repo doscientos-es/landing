@@ -1,0 +1,53 @@
+---
+status: published
+sourceRevision: 'ae4692a423e0d32e7bd2723f8ea1adecf88c4f3639df7665767bdc204b0f2d1b'
+title: 'Una app i un tauler per seguir Les Santes de Mataró'
+summary: 'Agenda, mapa de cercaviles i avisos per al públic. Un tauler permet actualitzar el programa i comunicar cancel·lacions sense tocar codi.'
+seoTitle: 'Les Santes de Mataró | App, web i tauler del festival'
+metaDescription: 'El cas de Les Santes de Mataró: app amb agenda i mapa, consulta del programa sense connexió i tauler per actualitzar els actes.'
+services:
+  - 'App mòbil'
+  - 'API'
+  - 'Web'
+  - 'Tauler d’administració'
+---
+
+import { Image } from 'astro:assets'
+import agenda from '../../../assets/media/projects/les-santes/app-agenda.avif'
+import map from '../../../assets/media/projects/les-santes/app-mapa.avif'
+import admin from '../../../assets/media/projects/les-santes/admin-edit-event.avif'
+
+## El repte: saber què passa i on, en plena festa
+
+Per Les Santes, el públic es mou per Mataró entre concerts, correfocs i cercaviles. Un programa estàtic va bé per planificar, però no per consultar un canvi d’última hora o saber per on passa una cercavila. I en un carrer ple de gent la cobertura pot fallar.
+
+## Un programa que cap a la butxaca
+
+L’app permet consultar el programa per dia i tipus d’acte, desar favorits i obrir el mapa sense crear un compte. El mapa mostra **una posició estimada** de les cercaviles a partir del recorregut previst i l’hora de sortida; no és seguiment per GPS. Després de la primera càrrega, es pot consultar el programa sense connexió i veure quan es va actualitzar.
+<div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+<figure class="not-prose m-0 overflow-hidden rounded-2xl bg-muted/35">
+  <Image src={agenda} alt="Agenda de Les Santes amb els actes del dia" loading="lazy"
+    widths={[480, 800, 1200]} sizes="(min-width: 640px) 260px, 220px" class="mx-auto h-auto max-h-[34rem] w-auto max-w-full object-contain" />
+  <figcaption class="px-4 py-3 text-sm text-muted-foreground">Es pot filtrar el programa i desar els actes com a favorits.</figcaption>
+</figure>
+<figure class="not-prose m-0 overflow-hidden rounded-2xl bg-muted/35">
+  <Image src={map} alt="Mapa amb el recorregut d’una cercavila" loading="lazy"
+    widths={[480, 800, 1200]} sizes="(min-width: 640px) 260px, 220px" class="mx-auto h-auto max-h-[34rem] w-auto max-w-full object-contain" />
+  <figcaption class="px-4 py-3 text-sm text-muted-foreground">El recorregut ajuda a orientar-se i l’app estima la posició de la cercavila.</figcaption>
+</figure>
+</div>
+
+[Veure la demo de l’app a YouTube](https://www.youtube.com/watch?v=H1LrHJ9kwK0)
+
+## Un lloc per publicar els canvis
+
+A més de l’app, el projecte inclou un web per consultar informació i descarregar l’app, i un tauler per crear, editar o cancel·lar actes sense tocar codi. Si es cancel·la un acte, l’app en pot mostrar el motiu i avisar les persones que tenen les notificacions activades.
+<figure class="not-prose m-0 overflow-hidden rounded-2xl bg-muted/35">
+  <Image src={admin} alt="Formulari d’edició d’un acte al tauler de Les Santes" loading="lazy"
+    widths={[480, 800, 1200]} sizes="(min-width: 1030px) 920px, 94vw" class="w-full h-auto" />
+  <figcaption class="px-4 py-3 text-sm text-muted-foreground">Des del tauler s’actualitzen els actes que després consulta el públic.</figcaption>
+</figure>
+
+## Què aporta el projecte
+
+El públic té una agenda, un mapa i un arxiu de cartells des de 1892. Qui administra el programa pot mantenir-lo al dia des del tauler, sense refer un PDF cada cop que canvia alguna cosa. El vam desenvolupar com a projecte de codi obert.

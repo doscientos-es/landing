@@ -1,4 +1,9 @@
 ---
+import {route} from "~/shared/i18n/routes";
+import {getHome} from "~/shared/i18n/content";
+const {locale}=route(Astro.url);
+const t=await getHome(locale.code);
+
 import AppLogo from "~/components/ui/AppLogo.astro";
 import { Check, FileText } from "@lucide/astro";
 import Folder from "@lucide/astro/icons/folder";
@@ -55,7 +60,7 @@ const POSITIONS = [
 ];
 
 const chaos = hero.stage.chaos.map((item, i) => ({
-  ...item,
+  ...item, label:item.icon==="file-spreadsheet"?t.orders:item.label,
   app: item.icon === "calendar" ? "calendar" as const : item.icon === "mail" ? "gmail" as const : item.icon === "message-circle" ? "whatsapp" as const : null,
   Icon: ICONS[item.icon as keyof typeof ICONS],
   kind: KINDS[item.icon as keyof typeof KINDS],
@@ -69,12 +74,12 @@ const chaos = hero.stage.chaos.map((item, i) => ({
 >
   <div class="hero-intro relative z-20 max-w-3xl text-center">
     <h1 class="hero-title text-balance" data-hero-static="true">
-      {hero.title}
+      {t.headline}
     </h1>
     <p
       class="hero-subtitle mt-4 max-w-xl mx-auto text-base md:text-lg text-muted-foreground text-balance"
     >
-      {hero.subtitle}
+      {t.subtitle}
     </p>
 
   </div>
@@ -88,7 +93,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
         class="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center items-center w-full max-w-xs sm:max-w-none"
       >
         <HeroActions
-          diagnosticHref="/diagnostico?ref=home-hero"
+          diagnosticHref={locale.routes.diagnostic+"?ref=home-hero"}
           bookingHref={branding.contact.calCom.bookingUrl}
           home
         />
@@ -153,11 +158,11 @@ const chaos = hero.stage.chaos.map((item, i) => ({
                 {kind === "mail" && (
                   <div class="hero-chaos-mail">
                     <span class="hero-chaos-mail-row">
-                      <span class="hero-chaos-mail-label">Para</span>
+                      <span class="hero-chaos-mail-label">{t.to}</span>
                       <span class="hero-chaos-bar" style="width:64%" />
                     </span>
                     <span class="hero-chaos-mail-row">
-                      <span class="hero-chaos-mail-label">Asunto</span>
+                      <span class="hero-chaos-mail-label">{t.subject}</span>
                       <span class="hero-chaos-bar" style="width:48%" />
                     </span>
                     <span
@@ -215,11 +220,11 @@ const chaos = hero.stage.chaos.map((item, i) => ({
         <span class="hero-window-dot"></span>
         <span class="hero-window-dot"></span>
         <span class="hero-window-dot"></span>
-        <span class="hero-window-title">{hero.stage.window.label}</span>
+        <span class="hero-window-title">{t.window}</span>
       </div>
       <div class="hero-window-body">
         {
-          hero.stage.window.rows.map((row) => (
+          t.rows.map((row) => (
             <div class="hero-window-row">
               <span>{row}</span>
               <span class="hero-window-row-status" aria-hidden="true">
@@ -245,7 +250,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
             }</span
           >
           <span class="hero-window-metric-label"
-            >{hero.stage.window.metricLabel}</span
+            >{t.metric}</span
           >
         </div>
       </div>
@@ -268,7 +273,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
           d="M3.2 2.8c-.78-.42-1.68.25-1.47 1.11l4.57 18.5c.2.83 1.35.96 1.74.2l2.35-4.67 4.86-1.38c.8-.23.96-1.29.26-1.74L3.2 2.8Z"
         ></path>
       </svg>
-      <span class="hero-cursor-label">Tú</span>
+      <span class="hero-cursor-label">{t.you}</span>
     </div>
   </div>
 </section>

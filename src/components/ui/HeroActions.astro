@@ -1,4 +1,9 @@
 ---
+import {route} from "~/shared/i18n/routes";
+import {getHome} from "~/shared/i18n/content";
+const {locale}=route(Astro.url);
+const t=await getHome(locale.code);
+
 import { ArrowUpRight } from "@lucide/astro";
 
 interface Props {
@@ -19,12 +24,12 @@ const {
 ---
 
 <a
-  href={diagnosticHref}
+  data-diagnostic-link href={diagnosticHref}
   id={home ? "hero-cta-primary" : undefined}
   class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary sm:w-auto"
 >
 
-  Pedir diagnóstico gratis
+  {t.cta}
 </a>
 <a
   href={bookingHref}
@@ -36,7 +41,7 @@ const {
   target="_blank"
   rel="noopener noreferrer"
 >
-  Agendar videollamada
+  {t.video}
   <ArrowUpRight class="size-3.5 shrink-0" aria-hidden="true" />
   <span class="sr-only">(abre una pestaña nueva)</span>
 </a>

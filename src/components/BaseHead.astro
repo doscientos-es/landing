@@ -2,7 +2,8 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import { ClientRouter } from "astro:transitions";
-import { getLangFromUrl } from "~/shared/i18n/utils";
+import {route, locales, spanish} from "~/shared/i18n/routes";
+import {projectLanguageLinks} from "~/features/projects/model/project-translations";
 import { getMetadata } from "../shared/lib/constants";
 import "../styles/global.css";
 // Section/title scroll-reveal styles (pure CSS). Loaded after global.css so
@@ -16,8 +17,9 @@ interface Props {
   nativeNavigation?: boolean;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const lang = getLangFromUrl(Astro.url);
+const {locale,page,path}=route(Astro.url);
+const canonicalURL = new URL(path, Astro.site);
+const lang = locale.code;
 
 const metadata = getMetadata();
 
@@ -28,11 +30,8 @@ const {
 } = Astro.props;
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
-// Generate alternate language URL (single-locale site)
-const alternateUrl = new URL(
-  Astro.url.pathname.replace(/^\/(ca|en)/, ""),
-  Astro.site,
-);
+const projectLinks = await projectLanguageLinks(Astro.url);
+const alternateUrl=new URL(page ? spanish.routes[page] : (projectLinks.get("es") ?? path), Astro.site);
 ---
 
 <!-- Global Metadata -->
@@ -84,7 +83,10 @@ const alternateUrl = new URL(
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
 
-<!-- Alternate Language URLs (hreflang) -->
+{locales.filter(l=>l!==spanish).map(l=> {
+  const href = page ? l.routes[page] : projectLinks.get(l.code);
+  return href && <link rel="alternate" hreflang={l.code} href={new URL(href,Astro.site)}/>;
+})}
 <link rel="alternate" hreflang="es" href={alternateUrl} />
 <link rel="alternate" hreflang="x-default" href={alternateUrl} />
 

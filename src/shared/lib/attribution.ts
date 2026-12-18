@@ -1,3 +1,4 @@
+import { route, routePath } from '../i18n/routes'
 import { createRandomId } from './random-id'
 
 const CAMPAIGN_KEY = 'doscientos:session-campaign'
@@ -228,10 +229,14 @@ export function inferConversionStep(): string {
   if (ref.startsWith('blog-')) return 'blog_cta'
   if (ref.startsWith('recurso-')) return 'resource_cta'
   if (ref.includes('pack') || path.startsWith('/packs')) return 'pack_cta'
-  if (path === '/contact') return 'contact_form'
+  if (routePath(path).page === 'contact') return 'contact_form'
   if (path.startsWith('/blog')) return 'blog_cta'
   if (path.startsWith('/recursos')) return 'resource_cta'
-  if (path.startsWith('/diagnostico')) return 'diagnostic_form'
+  if (
+    path.startsWith('/diagnostico') ||
+    (typeof document !== 'undefined' && document.body?.dataset.page === 'diagnostic')
+  )
+    return 'diagnostic_form'
   return 'landing_form'
 }
 
@@ -629,11 +634,15 @@ function observeJourney() {
       if (
         !(link instanceof HTMLAnchorElement) ||
         link.hasAttribute('data-cal-booking') ||
+        link.hasAttribute('data-language-option') ||
         event.defaultPrevented
       )
         return
+      if (link.origin !== window.location.origin) return
+      const { page, projectId } = route(new URL(link.href))
+      const isCommercialPage = projectId || (page && page !== 'home' && page !== 'thanks')
       if (
-        link.origin !== window.location.origin ||
+        !isCommercialPage &&
         !/^\/(contact|diagnostico|projects|automatizacion-procesos|open-source|recursos|sobre-nosotros|packs)(\/|$)/.test(
           link.pathname,
         )

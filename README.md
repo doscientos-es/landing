@@ -45,6 +45,22 @@ El banner guarda las preferencias del visitante en `localStorage` bajo la clave 
 
 Para no contaminar las métricas durante pruebas o navegación del equipo, abre cualquier URL con `?internal_traffic=1` (también se acepta `true`). La exclusión se conserva solo en la sesión del navegador y bloquea GA4, Clarity y Meta Pixel incluso si hay consentimiento previo. Para desactivarla, visita una URL con `?internal_traffic=0` o `?internal_traffic=false` y recarga la página.
 
+### Idiomas de la landing
+
+La portada, la solicitud de diagnóstico y su confirmación, Proyectos, Automatización, Qui som y
+el caso de Grúas del Vallès se generan como HTML en castellano y catalán. También se localizan
+Contacto, Opiniones, Software a medida y Migración de Excel y Access. En Opiniones las citas se
+mantienen en su lengua original. El catálogo bilingüe
+traduce las fichas; el resto de casos enlaza a su versión española con un aviso. El footer permite cambiar de idioma; solo «/» detecta la preferencia del navegador cuando
+no hay una elección explícita. Los enlaces a páginas sin equivalente siguen en su idioma original.
+El formulario envía el idioma efectivo al Backoffice; el informe automático de la calculadora
+sigue independiente y en castellano.
+
+Para añadir un idioma, declara primero un borrador en `src/shared/i18n/routes.ts`. Escribe sus
+textos por sección en `src/shared/i18n/<código>/`, añade las rutas por clave de página y verifica
+que Backoffice acepta su código. Solo entonces cambia el estado a público; las rutas, los
+alternates y el selector se derivan de ese registro. No añadas un segundo layout.
+
 ### Branding Centralizado
 
 Toda la configuración de branding está centralizada en `src/config/branding.ts`:
@@ -245,3 +261,22 @@ Antes de publicar, ejecuta `pnpm test:build` localmente.
 ## 👀 Más información
 
 Consulta la [documentación de Astro](https://docs.astro.build) para más detalles.
+
+### Traducir un caso de proyecto
+
+El original en castellano vive en `src/content/projects/<slug>.mdx`. Añade
+`src/content/project-translations/<idioma>/<slug>.mdx` con el mismo slug. Copia el encabezado
+del caso de Grúas como referencia: define el título, resumen y servicios traducidos, el cuerpo
+y, si aportan, las preguntas frecuentes. Las fotos de portada, el cliente y las fechas se toman
+del original. Las capturas internas apuntan a los mismos archivos, con su texto alternativo
+traducido. Evita repetir los datos del proyecto en el encabezado de la traducción.
+
+1. Deja `status: draft` mientras trabajas. No se genera una URL para el borrador.
+2. Una vez revisada, copia el resultado de `node scripts/project-source-revision.mjs <slug>`
+   a `sourceRevision` y cambia el estado a `published`.
+3. El build genera la URL, el selector de idioma, los enlaces alternativos SEO y el sitemap.
+   Si se edita el original, revisa la traducción antes de actualizar la huella. No renueves la
+   huella sin contrastar el contenido: el build detecta y bloquea traducciones desactualizadas.
+
+Para los casos sin traducción, el catálogo sigue enlazando al original con un aviso. No se
+duplican plantillas ni se crean alternates de versiones inexistentes.

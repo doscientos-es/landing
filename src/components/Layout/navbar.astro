@@ -1,9 +1,16 @@
 ---
+import {contactPath, localizedPath, route} from "~/shared/i18n/routes";
+import {getShell} from "~/shared/i18n/content";
+const {locale}=route(Astro.url);
+const contactHref=(ref:string)=>contactPath(locale,ref);
+const t=await getShell(locale.code);
+
 import { ArrowRight, Menu, X } from "@lucide/astro";
 import { branding } from "~/config/branding";
-import { headerNavItems } from "~/data/commercialRoutes";
+import { headerNavItems as items } from "~/data/commercialRoutes";
 
-const mobileNavItems = [{ href: "/", label: "Inicio" }, ...headerNavItems];
+const headerNavItems=items.map((item,i)=>({...item, href: localizedPath(item.href, locale),label:t.nav[i]}));
+const mobileNavItems = [{ href: locale.routes.home, label: t.home }, ...headerNavItems];
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isActive = (href: string) =>
   pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
@@ -14,7 +21,7 @@ const isActive = (href: string) =>
 >
   <a
     id="nav-home-link"
-    href="/"
+    href={locale.routes.home}
     aria-label={branding.name}
     class="nav-pill flex h-full w-auto shrink-0 items-center justify-center gap-2 transition-opacity hover:opacity-80"
   >
@@ -26,7 +33,7 @@ const isActive = (href: string) =>
 
   <nav
     class="hidden h-11 items-center lg:flex"
-    aria-label="Navegación principal"
+    aria-label={t.main}
   >
     {
       headerNavItems.map((item) => (
@@ -44,12 +51,12 @@ const isActive = (href: string) =>
     }
   </nav>
 
-  <a href="/contact?ref=mobile-header" class="lg:hidden ml-auto inline-flex min-h-11 items-center gap-1 rounded-full bg-foreground px-4 text-sm font-medium text-background">Hablemos</a>
+  <a href={contactHref("mobile-header")} class="lg:hidden ml-auto inline-flex min-h-11 items-center gap-1 rounded-full bg-foreground px-4 text-sm font-medium text-background">{t.talk}</a>
   <button
     id="mobile-menu-button"
     type="button"
     class="nav-pill flex size-11 items-center justify-center text-foreground transition-colors hover:bg-accent-surface lg:hidden"
-    aria-label="Abrir menú"
+    aria-label={t.open}
     aria-haspopup="dialog"
     aria-controls="mobile-menu"
     aria-expanded="false"
@@ -59,10 +66,10 @@ const isActive = (href: string) =>
 
   <div id="nav-cta" class="hidden h-10 items-center lg:flex">
     <a
-      href="/contact?ref=nav-cta"
+      href={contactHref("nav-cta")}
       class="flex h-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium leading-none text-background transition-colors hover:bg-foreground/90"
     >
-      Hablemos
+      {t.talk}
       <ArrowRight class="size-4" aria-hidden="true" />
     </a>
   </div>
@@ -77,12 +84,12 @@ const isActive = (href: string) =>
         data-close-menu
         autofocus
         class="nav-pill inline-flex size-11 items-center justify-center transition-colors hover:bg-accent-surface"
-        aria-label="Cerrar menú"
+        aria-label={t.close}
       >
         <X class="size-5" aria-hidden="true" />
       </button>
     </div>
-    <nav class="flex flex-col gap-1" aria-label="Navegación móvil">
+    <nav class="flex flex-col gap-1" aria-label={t.mobile}>
       {
         mobileNavItems.map((item) => (
           <a
@@ -99,10 +106,10 @@ const isActive = (href: string) =>
       }
     </nav>
     <a
-      href="/contact?ref=mobile-nav-cta"
+      href={contactHref("mobile-nav-cta")}
       class="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
     >
-      Hablemos
+      {t.talk}
       <ArrowRight class="size-4" aria-hidden="true" />
     </a>
   </div>
@@ -122,6 +129,13 @@ const isActive = (href: string) =>
     if (!menu || !menuButton) return;
 
     const controller = new AbortController();
+    for(const link of document.querySelectorAll<HTMLAnchorElement>("[data-diagnostic-link]")){
+      const params=new URLSearchParams(link.search)
+      for(const [key,value] of new URLSearchParams(location.search)){
+        if(/^utm_|^(gclid|fbclid|msclkid)$/.test(key))params.set(key,value)
+      }
+      link.search=params.toString()
+    }
     const options = { signal: controller.signal };
     const desktop = window.matchMedia("(min-width: 64rem)");
 

@@ -1,4 +1,10 @@
 ---
+import {route, localizedPath} from "~/shared/i18n/routes";
+import {getShell} from "~/shared/i18n/content";
+const {locale}=route(Astro.url);
+const t=await getShell(locale.code);
+import FooterLanguage from "./FooterLanguage.astro";
+
 import { ArrowUp, Mail, UserRound } from "@lucide/astro";
 import { Icon } from "astro-icon/components";
 import { branding } from "~/config/branding";
@@ -15,10 +21,13 @@ interface Props {
 
 const { showCta = true } = Astro.props;
 const currentYear = new Date().getFullYear();
-const linkColumns = footerLinkColumns;
+import {contactPath,spanish} from "~/shared/i18n/routes";
+const linkColumns=footerLinkColumns.map((column,i)=>({title:t.columns[i],links:column.links.map((link,j)=>({
+label:t.links[i][j],href:link.href===spanish.routes.diagnostic ? locale.routes.diagnostic : link.href==="/contact" ? contactPath(locale) : localizedPath(link.href, locale)
+}))}));
 const whatsappHref = buildTrackedWhatsappUrl({
   phone: branding.contact.whatsapp.number,
-  text: branding.contact.whatsapp.defaultMessage,
+  text: t.whatsapp,
   conversionStep: "whatsapp_footer",
   landingRef: "footer",
 });
@@ -57,11 +66,11 @@ const socialLinks = [
   <div class="shell">
     <div class="directory">
       <div class="contact">
-        <a class="wordmark" href="/" translate="no"><img src={branding.assets.isotype} alt="" width="42" height="24"/>{branding.name}</a>
+        <a class="wordmark" href={locale.routes.home} translate="no"><img src={branding.assets.isotype} alt="" width="42" height="24"/>{branding.name}</a>
         <a href={`mailto:${branding.contact.email}`}><Mail size={17} aria-hidden="true"/>{branding.contact.email}</a>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer"><AppLogo app="whatsapp"/>{branding.contact.whatsapp.displayNumber}</a>
         <a href="https://www.google.com/maps/search/?api=1&query=Carrer+Joan+XXIII%2C+8%2C+08330+Premi%C3%A0+de+Mar%2C+Barcelona" target="_blank" rel="noopener noreferrer"><AppLogo app="maps" size={18}/>{company.officeAddress.streetAddress}, {company.officeAddress.addressLocality}</a>
-        <a href="/doscientos.vcf"><UserRound size={17} aria-hidden="true"/>Guardar contactos de Pol y Gerard</a>
+        <a href="/doscientos.vcf"><UserRound size={17} aria-hidden="true"/>{t.save}</a>
       </div>
       {linkColumns.map(column=>(
         <nav aria-label={column.title}>
@@ -72,19 +81,20 @@ const socialLinks = [
     </div>
     <div class="extras">
       <details>
-        <summary>Dónde trabajamos</summary>
-        <nav aria-label="Zonas">{locations.links.map(link=><a href={link.href}>{link.label}</a>)}</nav>
+        <summary>{t.where}</summary>
+        <nav aria-label={t.zones}>{locations.links.map(link=><a href={link.href}>{link.label}</a>)}</nav>
       </details>
-      <a href="https://stats.uptimerobot.com/N8mNbvwT4g" target="_blank" rel="noopener noreferrer">Estado de los servicios <span data-uptime-widget aria-live="polite"></span></a>
+      <a href="https://stats.uptimerobot.com/N8mNbvwT4g" target="_blank" rel="noopener noreferrer">{t.services} <span data-uptime-widget data-status={JSON.stringify(t.status)} aria-live="polite"></span></a>
       <div class="socials">
         {socialLinks.map(social=><a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}><Icon name={social.icon} width={18} height={18}/></a>)}
       </div>
     </div>
     <div class="legal">
       <span>{copy.footer.copyright.replace("2026",currentYear.toString())}</span>
-      <a href="/legal">Aviso legal</a><a href="/terminos">Términos</a><a href="/privacy">Privacidad</a><a href="/cookies">Cookies</a>
-      <button type="button" onclick="window.__openCookieSettings?.()">Preferencias</button>
-      <a class="up" href="#main-content">Volver arriba <ArrowUp size={16} aria-hidden="true"/></a>
+      <a href="/legal">{t.legal}</a><a href="/terminos">{t.terms}</a><a href="/privacy">{t.privacy}</a><a href="/cookies">Cookies</a>
+      <button type="button" onclick="window.__openCookieSettings?.()">{t.settings}</button>
+      <FooterLanguage />
+      <a class="up" href="#main-content">{t.up} <ArrowUp size={16} aria-hidden="true"/></a>
     </div>
   </div>
   <div class="horizon" aria-hidden="true">
@@ -144,6 +154,7 @@ const socialLinks = [
   const widget = document.querySelector<HTMLElement>("[data-uptime-widget]");
   if (widget && !widget.dataset.requested) {
     widget.dataset.requested="true";
+    const labels=JSON.parse(widget.dataset.status!);
     fetch("https://app.doscientos.es/api/public/uptime-status")
       .then((response) => {
         if (!response.ok) throw new Error("Status not available");
@@ -158,12 +169,12 @@ const socialLinks = [
           const online = status === "UP";
           dot.className = `mr-1.5 inline-block size-2 rounded-full align-[1px] ${online ? "bg-emerald-400" : status === "DOWN" || status === "SEEMS_DOWN" ? "bg-red-400" : "bg-amber-300"}`;
           dot.setAttribute("aria-hidden", "true");
-          item.append(dot, `${monitor.label}: ${online ? "Operativo" : status === "DOWN" || status === "SEEMS_DOWN" ? "Incidencia" : "Sin datos"}`);
+          item.append(dot, `${monitor.label}: ${online ? labels[0] : status === "DOWN" || status === "SEEMS_DOWN" ? labels[1] : labels[2]}`);
           widget.append(item);
         }
       })
       .catch(() => {
-        widget.textContent = "Estado temporalmente no disponible";
+        widget.textContent = labels[3];
       });
   }
   }
