@@ -1,5 +1,3 @@
-
-
 // Clave para persistir el progreso del formulario entre recargas
 export const STORAGE_KEY = 'doscientos:contact-form'
 

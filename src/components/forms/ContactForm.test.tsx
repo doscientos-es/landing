@@ -84,7 +84,7 @@ describe('ContactForm', () => {
     expect(await screen.findByText('Calendario: lead-1')).toBeTruthy()
     const body = JSON.parse(fetchMock.mock.calls[0][1].body)
     expect(body).toMatchObject({ name: 'Ana García', email: 'ana@example.test', company: '' })
-    expect(body).not.toHaveProperty('language')
+    expect(body.language).toBe('es')
   })
 
   it('mantiene los datos tras un error y no envía dos veces mientras espera', async () => {

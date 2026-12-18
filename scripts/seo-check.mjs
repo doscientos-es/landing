@@ -34,13 +34,15 @@ assert(
   'Open Graph and Twitter metadata must be emitted only once by OpenGraph.astro.',
 )
 
-const homePage = read('src/pages/index.astro')
+const homePage = read('src/components/pages/Home.astro')
+const spanishHomeCopy = read('src/shared/i18n/es/home.ts')
 assert(
-  homePage.includes('Software a medida y automatización para pymes | doscientos'),
+  spanishHomeCopy.includes('Software a medida y automatización para pymes | doscientos'),
   'Homepage title must describe the primary services and audience.',
 )
 assert(
-  homePage.includes('pymes de Barcelona y el Maresme') && homePage.includes('precio cerrado'),
+  spanishHomeCopy.includes('pymes de Barcelona y el Maresme') &&
+    spanishHomeCopy.includes('precio cerrado'),
   'Homepage description must include the verified audience, service area, and offer.',
 )
 assert(
@@ -69,8 +71,7 @@ assert(
 )
 const crmResources = read('src/pages/[specificLanding].astro')
 assert(
-  crmResources.includes('"crm-a-medida"') &&
-    crmResources.includes('href: "/projects/optinergia"'),
+  crmResources.includes('"crm-a-medida"') && crmResources.includes('href: "/projects/optinergia"'),
   'Generic CRM landing must link to, not compete with, the energy-advisor CRM landing.',
 )
 

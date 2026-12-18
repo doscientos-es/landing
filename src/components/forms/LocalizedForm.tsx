@@ -1,13 +1,23 @@
 import { Mail, Phone, ArrowRight, CircleAlert, Loader2, Lock } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+import type form from '~/shared/i18n/es/form'
+import type { Locale } from '~/shared/i18n/routes'
+
 import { CalEmbed } from './contact/CalEmbed'
 import { Field } from './contact/Field'
 import { useContactForm } from './contact/useContactForm'
-
-import type {Locale} from '~/shared/i18n/routes'
-import type form from '~/shared/i18n/es/form'
-export default function LocalizedForm({ stayOnPage = false,text:t,thanks,language }: { stayOnPage?: boolean;text:typeof form;thanks:string;language:Locale['lead'] }) {
+export default function LocalizedForm({
+  stayOnPage = false,
+  text: t,
+  thanks,
+  language,
+}: {
+  stayOnPage?: boolean
+  text: typeof form
+  thanks: string
+  language: Locale['lead']
+}) {
   const [channel, setChannel] = useState<'phone' | 'email'>('phone')
   useEffect(() => {
     try {
@@ -34,7 +44,13 @@ export default function LocalizedForm({ stayOnPage = false,text:t,thanks,languag
     handleBlur,
     handleFieldFocus,
     handleSubmit,
-  } = useContactForm({ text:t,language,thanks,stayOnPage, channel: stayOnPage ? 'both' : channel })
+  } = useContactForm({
+    text: t,
+    language,
+    thanks,
+    stayOnPage,
+    channel: stayOnPage ? 'both' : channel,
+  })
 
   if (status === 'success' && !stayOnPage) {
     return (
@@ -75,9 +91,7 @@ export default function LocalizedForm({ stayOnPage = false,text:t,thanks,languag
         <div className="grid gap-4">
           {!stayOnPage && (
             <fieldset>
-              <legend className="mb-2 text-sm font-medium">
-                {t.channel}
-              </legend>
+              <legend className="mb-2 text-sm font-medium">{t.channel}</legend>
               <div className="bg-muted/60 grid grid-cols-2 rounded-full p-1">
                 {(['phone', 'email'] as const).map((method) => {
                   const Icon = method === 'phone' ? Phone : Mail
@@ -176,8 +190,7 @@ export default function LocalizedForm({ stayOnPage = false,text:t,thanks,languag
                 <span aria-hidden="true" className="text-xl group-open:rotate-45">
                   +
                 </span>{' '}
-                {t.details}{' '}
-                <span className="text-muted-foreground font-normal">(opcional)</span>
+                {t.details} <span className="text-muted-foreground font-normal">(opcional)</span>
               </summary>
               <div className="space-y-4 pb-2">
                 <Field

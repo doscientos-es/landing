@@ -45,6 +45,19 @@ El banner guarda las preferencias del visitante en `localStorage` bajo la clave 
 
 Para no contaminar las métricas durante pruebas o navegación del equipo, abre cualquier URL con `?internal_traffic=1` (también se acepta `true`). La exclusión se conserva solo en la sesión del navegador y bloquea GA4, Clarity y Meta Pixel incluso si hay consentimiento previo. Para desactivarla, visita una URL con `?internal_traffic=0` o `?internal_traffic=false` y recarga la página.
 
+### Idiomas de la landing
+
+La portada, la solicitud de diagnóstico y su confirmación se generan como HTML en castellano y
+catalán. El footer permite cambiar de idioma; solo «/» detecta la preferencia del navegador cuando
+no hay una elección explícita. Los enlaces a páginas sin equivalente siguen en su idioma original.
+El formulario envía el idioma efectivo al Backoffice; el informe automático de la calculadora
+sigue independiente y en castellano.
+
+Para añadir un idioma, declara primero un borrador en `src/shared/i18n/routes.ts`. Escribe sus
+textos por sección en `src/shared/i18n/<código>/`, añade las rutas por clave de página y verifica
+que Backoffice acepta su código. Solo entonces cambia el estado a público; las rutas, los
+alternates y el selector se derivan de ese registro. No añadas un segundo layout.
+
 ### Branding Centralizado
 
 Toda la configuración de branding está centralizada en `src/config/branding.ts`:

@@ -1,0 +1,82 @@
+---
+import Globe from "@lucide/astro/icons/globe";
+import { getShell } from "~/shared/i18n/content";
+import { languagePreferenceKey, route, switchRoutes } from "~/shared/i18n/routes";
+
+const { locale } = route(Astro.url);
+const { language } = await getShell(locale.code);
+const options = switchRoutes(Astro.url);
+---
+
+<nav aria-label={language} class="languages" data-language-switch={languagePreferenceKey}>
+  <Globe size={16} aria-hidden="true" />
+  {options.map((option) => (
+    <a
+      href={option.href}
+      lang={option.code}
+      hreflang={option.code}
+      aria-current={option.current ? "page" : undefined}
+      aria-label={option.label}
+      data-language-option={option.code}
+      data-equivalent={option.equivalent || option.current ? "true" : undefined}
+      data-astro-reload
+    >
+      {option.label}
+    </a>
+  ))}
+</nav>
+
+<script>
+  function refreshLanguageLinks() {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-language-option]")) {
+      const current = new URL(location.href);
+      if (link.dataset.equivalent) {
+        current.searchParams.delete("conversion"); // Do not count the same lead again after a locale switch.
+        link.search = current.search;
+        link.hash = current.hash;
+        continue;
+      }
+
+      // Without a translated equivalent, go to the language's home. Carry only marketing attribution.
+      const campaign = new URLSearchParams();
+      for (const [key, value] of current.searchParams) {
+        if (/^utm_|^(gclid|fbclid|msclkid|internal_traffic)$/.test(key)) campaign.set(key, value);
+      }
+      link.search = campaign.toString();
+      link.hash = "";
+    }
+  }
+
+  refreshLanguageLinks();
+  document.addEventListener("astro:page-load", refreshLanguageLinks);
+  window.addEventListener("hashchange", refreshLanguageLinks);
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>("[data-language-option]");
+    if (!link?.dataset.languageOption || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    try {
+      const key = link.closest<HTMLElement>("[data-language-switch]")?.dataset.languageSwitch;
+      if (key) localStorage.setItem(key, link.dataset.languageOption);
+    } catch {
+      // The links still work when browser storage is disabled.
+    }
+  });
+</script>
+
+<style>
+  .languages { display: inline-flex; align-items: center; gap: .25rem; }
+  .languages a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: .5rem;
+    border-radius: .45rem;
+    color: #425548;
+    font-size: .77rem;
+  }
+  .languages a[aria-current="page"] { color: #183324; font-weight: 650; background: #e5eee1; }
+  .languages a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .languages a:focus-visible { outline: 2px solid #335744; outline-offset: 2px; }
+</style>

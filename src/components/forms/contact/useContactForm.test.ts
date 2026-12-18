@@ -1,5 +1,5 @@
 import text from '~/shared/i18n/es/form'
-const defaults = {text,language:'es' as const,thanks:'/contact/gracias'}
+const defaults = { text, language: 'es' as const, thanks: '/contact/gracias' }
 // @vitest-environment jsdom
 
 import { act, renderHook } from '@testing-library/react'
@@ -107,7 +107,7 @@ describe('useContactForm — submit', () => {
       json: async () => ({ leadId: 'funnel-lead' }),
     })
     vi.stubGlobal('fetch', fetchMock)
-    const { result } = renderHook(() => useContactForm({...defaults, stayOnPage: true }))
+    const { result } = renderHook(() => useContactForm({ ...defaults, stayOnPage: true }))
     fillRequiredFields(result)
 
     await act(async () => {
@@ -179,6 +179,7 @@ describe('useContactForm — submit', () => {
         'landing_path',
         'landing_ref',
         'landing_subject',
+        'language',
         'gclid',
         'last_landing_path',
         'last_gclid',
@@ -209,6 +210,7 @@ describe('useContactForm — submit', () => {
     expect(sent.email).toBe('ana@test.es')
     expect(sent.phone).toBe('666 123 456')
     expect(sent.company).toBe('Acme SL')
+    expect(sent.language).toBe('es')
     expect(sent.message).toBe('Lead desde formulario de contacto')
     expect(sent.website).toBe('')
     expect(sent.event_id).toBe('')

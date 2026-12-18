@@ -1,4 +1,4 @@
-import {route} from './routes'
+import { route } from './routes'
 import { ui, defaultLang } from './ui'
 
 export type Language = keyof typeof ui

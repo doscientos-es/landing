@@ -1,4 +1,4 @@
-﻿---
+---
 import AppLogo from "~/components/ui/AppLogo.astro";
 import { ArrowRight, CircleCheck } from "@lucide/astro";
 import List from "@lucide/astro/icons/list";
@@ -11,7 +11,7 @@ import { branding } from "~/config/branding";
 import MainLayout from "~/layouts/MainLayout.astro";
 
 
-import {route} from "~/shared/i18n/routes";
+import {route, spanish} from "~/shared/i18n/routes";
 import {getDiagnostic} from "~/shared/i18n/content";
 const {locale}=route(Astro.url);
 const t=await getDiagnostic(locale.code);
@@ -44,7 +44,9 @@ const form=await getForm(locale.code);
       <div class="intro">
         <h1>{t.heading}</h1>
         <p>{t.intro}</p>
-        <div class="actions"><a href="#formulario">{t.cta}</a><a href="#calculadora-coste">{t.calculate}</a></div>
+        <div class="actions"><a href="#formulario">{t.cta}</a>{locale === spanish
+          ? <a href="#calculadora-coste">{t.calculate}</a>
+          : <a href={spanish.routes.diagnostic + "#calculadora-coste"} hreflang="es">{t.calculate}</a>}</div>
       </div>
       <ol class="columns">
         {steps.map((step,i)=><li class="space-y-3">
@@ -55,7 +57,7 @@ const form=await getForm(locale.code);
     </header>
 
     {/* ── CALCULADORA ──────────────────────────────────────────────── */}
-    <DiagnosticCalculator />
+    {locale === spanish && <DiagnosticCalculator />}
 
     {/* ── QUE OBTIENES ─────────────────────────────────────────────── */}
     <section class="space-y-12">

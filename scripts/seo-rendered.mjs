@@ -7,6 +7,8 @@ const files = readdirSync('dist', { recursive: true })
 const indexable = new Map()
 const titles = new Set()
 const descriptions = new Set()
+const canonicalByRoute = new Map()
+const alternatesByRoute = new Map()
 
 for (const file of files) {
   if (!file.endsWith('index.html')) continue
@@ -23,7 +25,19 @@ for (const file of files) {
   )
   titles.add(title)
   descriptions.add(description)
-  assert.equal(head.match(/<link rel="canonical" href="([^"]*)/)?.[1], origin + route, route)
+  const lang = head.match(/<html lang="([^"]+)"/)?.[1]
+  assert.ok(lang, 'Missing document language on ' + route)
+  const canonical = route === '/' + lang && lang !== 'es' ? origin + route + '/' : origin + route
+  assert.equal(head.match(/<link rel="canonical" href="([^"]*)/)?.[1], canonical, route)
+  canonicalByRoute.set(route, canonical)
+  alternatesByRoute.set(
+    route,
+    new Map(
+      [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(
+        ([, language, url]) => [language, url],
+      ),
+    ),
+  )
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, 'Expected one h1 on ' + route)
   assert.equal(html.match(/<main[ >]/g)?.length, 1, 'Expected one main on ' + route)
   const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)]
@@ -36,7 +50,29 @@ for (const file of files) {
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url)
 assert.ok(indexable.size)
-assert.deepEqual(urls.sort(), [...indexable.keys()].map((route) => origin + route).sort())
+assert.deepEqual(urls.sort(), [...canonicalByRoute.values()].sort())
+for (const [es, ca] of [
+  ['/', '/ca'],
+  ['/diagnostico', '/ca/diagnosi'],
+]) {
+  for (const route of [es, ca]) {
+    const alternates = alternatesByRoute.get(route)
+    assert.equal(
+      alternates?.get('es'),
+      canonicalByRoute.get(es),
+      'Missing ES alternate on ' + route,
+    )
+    assert.equal(
+      alternates?.get('ca'),
+      canonicalByRoute.get(ca),
+      'Missing CA alternate on ' + route,
+    )
+  }
+}
+assert.ok(
+  !sitemap.includes('/ca/contacte/gracies'),
+  'The thank-you page must stay out of the sitemap',
+)
 const reached = new Set(['/'])
 for (const route of reached) {
   for (const link of indexable.get(route) || []) {

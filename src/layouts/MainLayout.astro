@@ -1,5 +1,5 @@
 ---
-import {route,locales} from "~/shared/i18n/routes";
+import {languagePreferenceKey, route, locales} from "~/shared/i18n/routes";
 import {getShell} from "~/shared/i18n/content";
 const {locale,page}=route(Astro.url);
 const shell=await getShell(locale.code);
@@ -87,10 +87,11 @@ const {
 
 <html lang={locale.code} dir="ltr" class="w-full overflow-x-clip">
   <head>
-    {page==="home" && locale.routes.home==="/" && <script is:inline define:vars={{homes}}>
+    {page==="home" && locale.routes.home==="/" && <script is:inline define:vars={{homes, languagePreferenceKey}}>
       if(location.pathname==="/" && !document.prerendering){
         let choice
-        try {choice=localStorage.getItem("doscientos:language")} catch {}
+        // If preferences cannot be recorded, honor the current URL and avoid a switch loop.
+        try {choice=localStorage.getItem(languagePreferenceKey)} catch {choice = document.documentElement.lang}
         const routes=new Map(homes)
         const target=routes.get(choice) || (navigator.languages || [navigator.language])
           .map(tag=>routes.get(tag.toLowerCase().split("-")[0])).find(Boolean)

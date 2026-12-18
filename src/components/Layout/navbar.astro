@@ -1,8 +1,7 @@
 ---
-import {locales,contactPath} from "~/shared/i18n/routes";
-import {route} from "~/shared/i18n/routes";
+import {contactPath, route} from "~/shared/i18n/routes";
 import {getShell} from "~/shared/i18n/content";
-const {locale,page}=route(Astro.url);
+const {locale}=route(Astro.url);
 const contactHref=(ref:string)=>contactPath(locale,ref);
 const t=await getShell(locale.code);
 
@@ -52,12 +51,6 @@ const isActive = (href: string) =>
     }
   </nav>
 
-  {page && <nav aria-label="Idioma" class="flex items-center text-sm ml-auto lg:ml-0 lg:mr-2">
-    {locales.map((l,i)=><>
-      {i>0 && <span aria-hidden="true">/</span>}
-      <a data-astro-reload data-language={l.code} href={l.routes[page]} lang={l.code} hreflang={l.code} aria-label={l.label} aria-current={locale===l?"page":undefined} class="grid size-11 place-items-center aria-[current=page]:underline underline-offset-4 focus-visible:outline-2">{l.code.toUpperCase()}</a>
-    </>)}
-  </nav>}
   <a href={contactHref("mobile-header")} class="lg:hidden ml-auto inline-flex min-h-11 items-center gap-1 rounded-full bg-foreground px-4 text-sm font-medium text-background">{t.talk}</a>
   <button
     id="mobile-menu-button"
@@ -143,14 +136,6 @@ const isActive = (href: string) =>
       }
       link.search=params.toString()
     }
-    for(const link of document.querySelectorAll<HTMLAnchorElement>("[data-language]")){
-      link.search=location.search
-      link.hash=location.hash
-      link.addEventListener("click",()=>{
-        link.hash=location.hash
-        try {localStorage.setItem("doscientos:language",link.dataset.language!)} catch {}
-      },{signal:controller.signal})
-    }
     const options = { signal: controller.signal };
     const desktop = window.matchMedia("(min-width: 64rem)");
 
@@ -179,8 +164,6 @@ const isActive = (href: string) =>
 </script>
 
 <style>
-@media(max-width:440px){.site-nav:has([data-language]) #nav-home-link span{display:none}}
-@media(max-width:350px){.site-nav:has([data-language]){padding-inline:6px}}
   .site-nav {
     top:0;
     padding: env(safe-area-inset-top,0px) max(5vw, (100vw - 1200px)/2) 0;

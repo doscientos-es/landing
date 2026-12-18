@@ -3,14 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { buildAttributionPayload, getMetaAttribution, trackEvent } from '~/shared/lib/attribution'
 import { createRandomId } from '~/shared/lib/random-id'
 
-import {
-  type ContactValues,
-  EMPTY_FORM,
-
-
-  type FormStatus,
-  STORAGE_KEY,
-} from './types'
+import { type ContactValues, EMPTY_FORM, type FormStatus, STORAGE_KEY } from './types'
 
 const LEADS_ENDPOINT =
   import.meta.env.PUBLIC_LEADS_ENDPOINT || 'https://app.doscientos.es/api/public/leads'
@@ -21,7 +14,7 @@ const DEDUPE_STORAGE_KEY = `${STORAGE_KEY}:dedupe-key`
 
 import type form from '~/shared/i18n/es/form'
 import type { Locale } from '~/shared/i18n/routes'
-function validate(t:typeof form,name: string, value: string): string {
+function validate(t: typeof form, name: string, value: string): string {
   value = value.trim()
   switch (name) {
     case 'name':
@@ -34,8 +27,7 @@ function validate(t:typeof form,name: string, value: string): string {
       return ''
     case 'phone':
       if (!value.trim()) return t.missingPhone
-      if (!PHONE_RE.test(value) || !/^\d{9,15}$/.test(value.replace(/\D/g, '')))
-        return t.digits
+      if (!PHONE_RE.test(value) || !/^\d{9,15}$/.test(value.replace(/\D/g, ''))) return t.digits
       return ''
     default:
       return ''
@@ -43,9 +35,18 @@ function validate(t:typeof form,name: string, value: string): string {
 }
 
 export function useContactForm({
-  text:t,language,thanks,stayOnPage = false,
+  text: t,
+  language,
+  thanks,
+  stayOnPage = false,
   channel = 'both',
-}: { text:typeof form; language:Locale["lead"];thanks:string;stayOnPage?: boolean; channel?: 'both' | 'phone' | 'email' }) {
+}: {
+  text: typeof form
+  language: Locale['lead']
+  thanks: string
+  stayOnPage?: boolean
+  channel?: 'both' | 'phone' | 'email'
+}) {
   const [status, setStatus] = useState<FormStatus>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
@@ -153,7 +154,7 @@ export function useContactForm({
   }, [formData])
 
   const validateField = (name: string, value: string) => {
-    const error = validate(t,name, value)
+    const error = validate(t, name, value)
     setFieldErrors((prev) => {
       const next = { ...prev }
       if (error) next[name] = error
@@ -300,7 +301,7 @@ export function useContactForm({
           payload: { channel, reason: String(response.status) },
         })
         setStatus('error')
-        setErrorMessage((t.errors as Record<number,string>)[response.status] ?? t.fallback)
+        setErrorMessage((t.errors as Record<number, string>)[response.status] ?? t.fallback)
         return
       }
 
@@ -373,9 +374,9 @@ export function useContactForm({
       const conversionTrackingEnabled = analyticsConsent && metaAttribution.marketing_consent
       window.location.assign(
         conversionTrackingEnabled && paidGoogleVisit
-          ? thanks+'?conversion=google_ads'
+          ? thanks + '?conversion=google_ads'
           : conversionTrackingEnabled
-            ? thanks+'?conversion=lead'
+            ? thanks + '?conversion=lead'
             : thanks,
       )
     } catch (err) {
@@ -384,9 +385,7 @@ export function useContactForm({
         payload: { channel, reason: 'network' },
       })
       setStatus('error')
-      setErrorMessage(
-        t.network,
-      )
+      setErrorMessage(t.network)
       console.error('Error completo:', err)
     } finally {
       pendingRequest.current = false
