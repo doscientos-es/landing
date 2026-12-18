@@ -3,7 +3,7 @@ import {route, localizedPath} from "~/shared/i18n/routes";
 import {getShell} from "~/shared/i18n/content";
 const {locale}=route(Astro.url);
 const t=await getShell(locale.code);
-import FooterLanguage from "./FooterLanguage.astro";
+import LanguageSelector from "./LanguageSelector.astro";
 
 import { ArrowUp, Mail, UserRound } from "@lucide/astro";
 import { Icon } from "astro-icon/components";
@@ -93,7 +93,7 @@ const socialLinks = [
       <span>{copy.footer.copyright.replace("2026",currentYear.toString())}</span>
       <a href="/legal">{t.legal}</a><a href="/terminos">{t.terms}</a><a href="/privacy">{t.privacy}</a><a href="/cookies">Cookies</a>
       <button type="button" onclick="window.__openCookieSettings?.()">{t.settings}</button>
-      <FooterLanguage />
+      <LanguageSelector />
       <a class="up" href="#main-content">{t.up} <ArrowUp size={16} aria-hidden="true"/></a>
     </div>
   </div>
