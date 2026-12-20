@@ -103,6 +103,7 @@ export default {
   subject: 'Asunto',
   you: 'Tú',
   cta: 'Pedir diagnóstico gratis',
+  newTab: '(abre una pestaña nueva)',
   video: 'Agendar videollamada',
   clients: 'Clientes de doscientos',
 }
