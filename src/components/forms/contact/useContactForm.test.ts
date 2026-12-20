@@ -8,7 +8,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { isInternalTraffic } from '~/shared/lib/attribution'
 
 import { BUDGET_OPTIONS } from './types'
-import { useContactForm } from './useContactForm'
+import ca from '~/shared/i18n/ca/form'
+import { locales } from '~/shared/i18n/routes'
+import { confirmationUrl, useContactForm } from './useContactForm'
 
 vi.mock('canvas-confetti', () => ({ default: vi.fn() }))
 
@@ -97,6 +99,25 @@ describe('useContactForm — submit', () => {
   afterEach(() => {
     vi.restoreAllMocks()
     window.history.replaceState({}, '', '/')
+  })
+
+  it.each(locales)('usa el idioma del formulario y conserva la atribución en $code', async (locale) => {
+    const { thanks } = locale.routes
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubGlobal('fetch', fetchMock)
+    const { result } = renderHook(() =>
+      useContactForm({ text: locale.code === 'ca' ? ca : text, language: locale.lead, thanks }),
+    )
+    fillRequiredFields(result)
+    await act(async () => {
+      await result.current.handleSubmit(makeFormEvent())
+    })
+    const lead = fetchMock.mock.calls.find(([url]) => String(url).includes('/api/public/leads'))
+    expect(JSON.parse(lead?.[1].body)).toMatchObject({ language: locale.code })
+    expect(confirmationUrl(thanks, true, true)).toBe(thanks + '?conversion=google_ads')
+    expect(confirmationUrl(thanks, true, false)).toBe(thanks + '?conversion=lead')
+    expect(confirmationUrl(thanks, false, true)).toBe(thanks)
+    expect(confirmationUrl(thanks, false, false)).toBe(thanks)
   })
 
   it('mantiene el funnel abierto y prepara el calendario tras enviar el lead', async () => {
