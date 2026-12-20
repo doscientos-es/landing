@@ -34,6 +34,11 @@ function validate(t: typeof form, name: string, value: string): string {
   }
 }
 
+export function confirmationUrl(thanks: string, trackingEnabled: boolean, paidGoogleVisit: boolean) {
+  if (!trackingEnabled) return thanks
+  return thanks + (paidGoogleVisit ? '?conversion=google_ads' : '?conversion=lead')
+}
+
 export function useContactForm({
   text: t,
   language,
@@ -372,13 +377,7 @@ export function useContactForm({
           )),
       )
       const conversionTrackingEnabled = analyticsConsent && metaAttribution.marketing_consent
-      window.location.assign(
-        conversionTrackingEnabled && paidGoogleVisit
-          ? thanks + '?conversion=google_ads'
-          : conversionTrackingEnabled
-            ? thanks + '?conversion=lead'
-            : thanks,
-      )
+      window.location.assign(confirmationUrl(thanks, conversionTrackingEnabled, paidGoogleVisit))
     } catch (err) {
       trackEvent('form_submit_failed', {
         conversionStep: 'contact_form',
