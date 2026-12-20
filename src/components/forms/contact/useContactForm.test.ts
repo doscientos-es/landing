@@ -244,6 +244,26 @@ describe('useContactForm — submit', () => {
     expect(sent.dedupeKey).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
   })
 
+  it.each(['phone', 'email'] as const)('envía solo el canal elegido: %s', async (channel) => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ leadId: 'contact-lead' }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const { result } = renderHook(() => useContactForm({ ...defaults, stayOnPage: true, channel }))
+    fillRequiredFields(result)
+    await act(async () => {
+      await result.current.handleSubmit(makeFormEvent())
+    })
+    const lead = fetchMock.mock.calls.find(([url]) => String(url).includes('/api/public/leads'))
+    expect(JSON.parse(lead?.[1].body)).toMatchObject({
+      email: channel === 'email' ? 'ana@test.es' : '',
+      phone: channel === 'phone' ? '666 123 456' : '',
+    })
+    expect(result.current.status).toBe('success')
+    expect(result.current.submittedLeadId).toBe('contact-lead')
+  })
+
   it('reutiliza dedupeKey al reintentar un envío que falló', async () => {
     const fetchMock = vi
       .fn()

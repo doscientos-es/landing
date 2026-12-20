@@ -1,10 +1,5 @@
 ---
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Sparkles,
-} from "@lucide/astro";
-import AppLogo from "~/components/ui/AppLogo.astro";
+import { ArrowRight, ArrowUpRight, MapPin, MessageCircle, ClipboardList } from "@lucide/astro";
 import ContactForm from "~/components/forms/LocalizedForm";
 import { getContact, getForm, getShell } from "~/shared/i18n/content";
 import { route, spanish } from "~/shared/i18n/routes";
@@ -23,99 +18,65 @@ const whatsappHref = buildTrackedWhatsappUrl({
 });
 ---
 
-<MainLayout showFooterCta={false}
-  title={t.title}
-  description={t.description}
->
-  <section class="px-5 mx-auto w-full">
-    <div class="w-full">
-      <div class="mx-auto max-w-5xl pt-24 md:pt-36 grid items-start gap-8 lg:gap-x-20 lg:grid-cols-2">
-        <header class="space-y-4">
-          <h1 class="text-[clamp(2.4rem,5vw,4.4rem)] font-medium tracking-[-.058em] leading-[1.04] text-balance">{t.heading}</h1>
-          <p class="text-muted-foreground text-pretty leading-relaxed md:text-lg">{t.intro}</p>
-        </header>
-        <section id="formulario" aria-label={t.formLabel} class="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:rounded-2xl lg:border lg:border-muted lg:p-7 lg:bg-white">
-          <ContactForm client:load text={form} language={locale.lead} thanks={locale.routes.thanks} />
-        </section>
+<MainLayout showFooterCta={false} title={t.title} description={t.description}>
+  <section class="mx-auto w-full max-w-5xl px-5 pt-24 pb-16 md:pt-36 md:pb-24">
+    <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-6">
+      <header class="space-y-5 lg:pt-4">
+        <h1 class="text-[clamp(2.4rem,5vw,4.4rem)] font-medium tracking-[-.058em] leading-[1.04] text-balance">{t.heading}</h1>
+        <p class="max-w-md text-muted-foreground text-pretty leading-relaxed md:text-lg">{t.intro}</p>
+      </header>
 
-        <section aria-labelledby="contact-options-title" class="w-full space-y-3 lg:col-start-1">
-          <h2 id="contact-options-title" class="px-1 text-base font-semibold">{t.options}</h2>
-          <article
-            class="flex flex-col gap-2 border-t border-muted py-4"
-          >
-            <div class="flex items-center gap-4">
-              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
-                <AppLogo app="whatsapp" size={23}/>
-              </span>
-              <h3 class="text-base font-medium text-foreground">
-                WhatsApp
-              </h3>
-            </div>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-1 text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
-            >
-              {t.chat}
-              <ArrowUpRight class="size-4" aria-hidden="true" />
-            </a>
-          </article>
+      <section id="formulario" aria-label={t.formLabel} class="min-w-0 rounded-2xl border border-muted bg-white p-5 sm:p-8 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+        <ContactForm client:load text={form} language={locale.lead} thanks={locale.routes.thanks} />
+      </section>
 
-          <article
-            class="flex flex-col gap-2 border-t border-muted py-4"
+      <aside aria-labelledby="contact-options-title" class="min-w-0 lg:col-start-1">
+        <h2 id="contact-options-title" class="mb-3 text-sm font-medium text-muted-foreground">{t.options}</h2>
+
+        <div class="divide-y divide-muted border-y border-muted">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex min-h-14 items-center gap-3 py-3 text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
           >
-            <div class="flex items-center gap-4">
-              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
-                <AppLogo app="maps" size={22}/>
-              </span>
-              <h3 class="text-base font-bold text-foreground">
-                {t.office}
-              </h3>
-            </div>
-            <address class="flex-1 break-words not-italic text-sm leading-relaxed text-muted-foreground">
-              <p class="font-medium text-foreground">
-                {company.officeAddress.streetAddress}, {company.officeAddress.postalCode} {company.officeAddress.addressLocality}, {company.officeAddress.addressRegion}
-              </p>
-              <p class="mt-2">
-                {t.appointment}
-              </p>
+            <MessageCircle class="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span class="flex-1">{t.chat}</span>
+            <ArrowUpRight class="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+          </a>
+          <a
+            href={locale.routes.diagnostic + "?ref=contact-alternative"}
+            class="group flex min-h-14 items-center gap-3 py-3 text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            <ClipboardList class="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span class="flex-1">
+              {t.diagnostic}
+              <span class="mt-1 block text-xs font-normal leading-relaxed text-muted-foreground">{t.diagnosticIntro}</span>
+            </span>
+            <ArrowRight class="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="mt-8 flex items-start gap-3 text-sm">
+          <MapPin class="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <div class="min-w-0 space-y-1">
+            <h2 class="font-medium text-foreground">{t.office}</h2>
+            <address class="not-italic leading-relaxed text-muted-foreground">
+              {company.officeAddress.streetAddress}, {company.officeAddress.postalCode} {company.officeAddress.addressLocality}, {company.officeAddress.addressRegion}
             </address>
+            <p class="leading-relaxed text-muted-foreground">{t.appointment}</p>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Carrer+Joan+XXIII%2C+8%2C+08330+Premi%C3%A0+de+Mar%2C+Barcelona"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-1 text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
+              class="inline-flex min-h-10 items-center gap-1 text-sm text-muted-foreground underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
             >
               {t.directions}
-              <ArrowUpRight class="size-4" aria-hidden="true" />
+              <ArrowUpRight class="size-3.5" aria-hidden="true" />
             </a>
-          </article>
-
-          <article
-            class="flex flex-col gap-2 border-t border-muted py-4"
-          >
-            <div class="flex items-center gap-4">
-              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent-surface text-primary">
-                <Sparkles class="size-5" aria-hidden="true" />
-              </span>
-              <h3 class="text-base font-bold text-foreground">
-                {t.diagnostic}
-              </h3>
-            </div>
-            <p class="flex-1 text-sm leading-relaxed text-muted-foreground">
-              {t.diagnosticIntro}
-            </p>
-            <a
-              href={locale.routes.diagnostic + "?ref=contact-alternative"}
-              class="inline-flex min-h-11 w-fit items-center gap-2 rounded-md px-1 text-sm font-semibold text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
-            >
-              {t.diagnosticCta}
-              <ArrowRight class="size-4" aria-hidden="true" />
-            </a>
-          </article>
-        </section>
-      </div>
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 </MainLayout>
