@@ -42,24 +42,6 @@ const reasons = [
 // Perfiles que buscamos — candidaturas abiertas, no ofertas cerradas.
 const roles = [
   {
-    title: "Frontend Engineer",
-    location: "Remoto / Barcelona",
-    description:
-      "Interfaces rápidas y accesibles con React y Astro. Te obsesiona la experiencia de usuario y el detalle.",
-  },
-  {
-    title: "Backend Engineer",
-    location: "Remoto / Barcelona",
-    description:
-      "APIs, bases de datos e infraestructura. Piensas en escalabilidad y en código que aguanta producción.",
-  },
-  {
-    title: "Product Designer",
-    location: "Remoto / Barcelona",
-    description:
-      "Diseño de producto de principio a fin. Del problema al prototipo, con criterio y velocidad.",
-  },
-  {
     title: "Marketing & Growth",
     location: "Remoto",
     description:
@@ -118,7 +100,7 @@ const applyMailto = `mailto:${branding.contact.email}?subject=${encodeURICompone
     <!-- Hero -->
     <header class="intro px-6 pt-32">
       <h1>Trabaja con nosotros</h1>
-      <p>Somos un estudio pequeño. Buscamos personas que quieran diseñar, construir y dar a conocer productos que se usan a diario.</p>
+      <p>Somos un estudio pequeño. Ahora queremos sumar perfiles de marketing, social media y desarrollo de negocio para dar a conocer productos que se usan a diario.</p>
     </header>
 
     <!-- Por qué trabajar aquí -->
@@ -149,7 +131,7 @@ const applyMailto = `mailto:${branding.contact.email}?subject=${encodeURICompone
     <section class="w-full">
       <SectionHeader
         title="Perfiles que buscamos"
-        description="No siempre tenemos vacantes abiertas, pero siempre leemos a buena gente. Si encajas, escríbenos."
+        description="Ahora buscamos perfiles de marketing, social media y desarrollo de negocio. Las vacantes de desarrollo y diseño de producto ya están cubiertas."
       />
       <div class="grid md:grid-cols-3 gap-6 mt-12">
         {
@@ -213,11 +195,11 @@ const applyMailto = `mailto:${branding.contact.email}?subject=${encodeURICompone
       >
         <div class="space-y-3 max-w-xl">
           <h2 class="text-3xl lg:text-4xl font-bold">
-            ¿No ves tu perfil pero encajas?
+            ¿Te interesa alguno de estos perfiles?
           </h2>
           <p class="text-neutral-400 text-lg">
-            Mándanos una candidatura espontánea. Si aportas valor, encontraremos
-            la forma de trabajar juntos.
+            Cuéntanos tu experiencia en marketing, social media o desarrollo de
+            negocio y cómo podrías aportar al equipo.
           </p>
         </div>
         <a href={applyMailto}>
