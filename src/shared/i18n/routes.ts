@@ -11,6 +11,7 @@ export const pages = [
   'reviews',
   'customSoftware',
   'spreadsheetMigration',
+  'ownedSoftware',
 ] as const
 export type Page = (typeof pages)[number]
 type Entry = { code: string; label: string; prefix: string } & (
@@ -35,6 +36,7 @@ export const registry = [
       reviews: '/ca/opinions',
       customSoftware: '/ca/programari-a-mida',
       spreadsheetMigration: '/ca/migracio-excel-access',
+      ownedSoftware: '/ca/programari-propi',
     },
   },
   {
@@ -54,6 +56,7 @@ export const registry = [
       reviews: '/opiniones',
       customSoftware: '/software-a-medida-para-empresas',
       spreadsheetMigration: '/migracion-excel-access',
+      ownedSoftware: '/software-propio',
     },
   },
   { code: 'en', label: 'English', prefix: '/en', status: 'draft' },

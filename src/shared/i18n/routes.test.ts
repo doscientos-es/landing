@@ -34,6 +34,7 @@ it('resolves equivalent pages by key and excludes drafts', () => {
       reviews: '/en/opiniones',
       customSoftware: '/en/software-a-medida-para-empresas',
       spreadsheetMigration: '/en/migracion-excel-access',
+      ownedSoftware: '/en/our-software',
     },
   } as const
   expect(published([...locales, en])).toHaveLength(3)

@@ -216,6 +216,12 @@ export const GET: APIRoute = async ({ site }) => {
       priority: '0.7',
       changefreq: 'monthly',
     },
+    {
+      url: 'software-propio',
+      source: 'src/components/pages/OwnedSoftware.astro',
+      priority: '0.7',
+      changefreq: 'monthly',
+    },
     // Páginas SEO locales
     {
       url: 'desarrollo-web-barcelona',

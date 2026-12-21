@@ -9,6 +9,7 @@ type Sections = {
   about: typeof import('./es/about').default
   projects: typeof import('./es/projects').default
   home: typeof import('./es/home').default
+  ownedSoftware: typeof import('./es/ownedSoftware').default
   diagnostic: typeof import('./es/diagnostic').default
   shell: typeof import('./es/shell').default
   form: typeof import('./es/form').default
@@ -28,6 +29,7 @@ export const getCustomSoftware = (code: Code) => load(code, 'customSoftware')
 export const getSpreadsheetMigration = (code: Code) => load(code, 'spreadsheetMigration')
 
 export const getHome = (code: Code) => load(code, 'home')
+export const getOwnedSoftware = (code: Code) => load(code, 'ownedSoftware')
 export const getDiagnostic = (code: Code) => load(code, 'diagnostic')
 export const getShell = (code: Code) => load(code, 'shell')
 export const getForm = (code: Code) => load(code, 'form')
