@@ -69,38 +69,6 @@ const description =
         </a>
       ))}</div>
     </section>
-    <section class="spread split scroll-mt-24" id="audit" aria-labelledby="audit-title">
-      <div>
-        <h2 id="audit-title" translate="no">Doscientos Audit</h2>
-        <p>{t.audit.description}</p>
-        <p>{t.audit.packages}</p>
-      </div>
-      <div>
-        <p>{t.audit.permission}</p>
-        <a class="more underline underline-offset-4 touch-manipulation" href="https://github.com/doscientos-es/audit/blob/main/LICENSE">
-          {t.audit.license} <ArrowUpRight aria-hidden="true" />
-        </a>
-        <ul class="mt-4">
-          <li>
-            <a class="more touch-manipulation" href="https://github.com/doscientos-es/audit">
-              {t.audit.repository} <ArrowUpRight aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <a class="more touch-manipulation" href="https://www.npmjs.com/package/@doscientos/audit-core">
-              <span class="wrap-anywhere" translate="no">@doscientos/audit-core</span>
-              <ArrowUpRight class="shrink-0" aria-hidden="true" />
-            </a>
-          </li>
-          <li>
-            <a class="more touch-manipulation" href="https://www.npmjs.com/package/@doscientos/audit-supabase">
-              <span class="wrap-anywhere" translate="no">@doscientos/audit-supabase</span>
-              <ArrowUpRight class="shrink-0" aria-hidden="true" />
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
     <figure class="quote">
       <blockquote>«{t.quote}»</blockquote>
       <figcaption>{review.author} · <AppLogo app="google" size={16}/> {t.source}</figcaption>
@@ -128,6 +96,10 @@ const description =
         <a class="service" href="/open-source#deca">
           <h3>DeCA <ArrowUpRight aria-hidden="true"/></h3>
           <p>{t.deca}</p>
+        </a>
+        <a class="service" href={locale.routes.ownedSoftware}>
+          <h3>{t.ownedSoftware} <ArrowUpRight aria-hidden="true"/></h3>
+          <p>{t.ownedSoftwareDescription}</p>
         </a>
         <a class="service" href="/open-source">
           <h3>{t.open} <ArrowUpRight aria-hidden="true"/></h3>
