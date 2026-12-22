@@ -1,194 +1,494 @@
 ---
-import { ArrowRight, Check, MessageSquare } from '@lucide/astro'
+import { ArrowRight, ArrowUpRight, Check, CircleCheck } from '@lucide/astro'
+import ArrowDown from '@lucide/astro/icons/arrow-down'
+import Plus from '@lucide/astro/icons/plus'
+import { Image } from 'astro:assets'
+import team from '~/assets/media/branding/team/team1-2.webp'
+import store from '~/assets/media/projects/cash-movil-canarias/thumbnail.webp'
+import ClientsCarousel from '~/components/sections/ClientsCarousel.astro'
+import { brandTokenStyle, loadPublishedBrandTokens } from '~/config/brand-kit'
+import { testimonials } from '~/data/testimonials'
 import MainLayout from '~/layouts/MainLayout.astro'
 
-const title = 'Software a medida por 349 €/mes | doscientos'
-const description =
-  'Software adaptado a tu empresa por 349 €/mes, sin pago inicial de implantación. Incluye soporte directo y una revisión mensual de 30 minutos con tu equipo.'
-const cta = '/contact?ref=oferta-349#formulario'
-const steps = [
+const brandStyle = brandTokenStyle(await loadPublishedBrandTokens())
+const commitment = 12
+const rolloverMonths = 3
+const plans = [
   {
-    title: 'Vemos cómo trabajáis',
-    text: 'Nos enseñáis un caso real. Identificamos qué se repite, dónde se pierde información y qué proceso vale la pena simplificar primero.',
+    name: 'Esencial',
+    price: 349,
+    hours: 1,
+    extra: 75,
+    goal: 'Para centralizar tus pedidos y mantener la aplicación al día.',
+    changes: 'Filtros, campos y formularios',
+    followUp: 'Revisión mensual de 30 minutos',
+    example: 'Añadir un filtro para ver qué pedidos llevan retraso.',
   },
   {
-    title: 'Acordamos qué entra',
-    text: 'Dejamos por escrito el alcance inicial, qué herramientas mantenéis y qué estará listo para que vuestro equipo lo pruebe.',
+    name: 'Evolución',
+    price: 650,
+    hours: 5,
+    extra: 65,
+    goal: 'Para automatizar tareas y añadir funciones a medida que creces.',
+    changes: 'Nuevas funciones y automatizaciones',
+    followUp: 'Seguimiento mensual',
+    example: 'Avisar a ventas cuando un pedido esté listo para salir.',
+    featured: true,
   },
   {
-    title: 'Lo ponemos en marcha',
-    text: 'Desarrollamos la aplicación, la probamos con vuestro equipo y os acompañamos para incorporarla al día a día.',
+    name: 'Avanzado',
+    price: 990,
+    hours: 10,
+    extra: 55,
+    goal: 'Para conectar herramientas y ampliar la aplicación a más áreas.',
+    changes: 'Funciones, módulos e integraciones',
+    followUp: 'Seguimiento quincenal',
+    example: 'Conectar los pedidos entregados con tu programa de facturación.',
   },
 ]
+const euros = new Intl.NumberFormat('es-ES', {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 0,
+  useGrouping: 'always',
+})
+const fromPrice = euros.format(plans[0].price)
+const title = `Software a medida desde ${fromPrice}/mes | doscientos`
+const description =
+  `Tu aplicación a medida desde ${fromPrice}/mes sin coste de implantación. Compara los tres planes de desarrollo, alojamiento, soporte y mejoras para tu empresa.`
+const contact = '/contact?ref=oferta-349'
+const askAbout = (plan: typeof plans[number]) => {
+  const subject = `Software a medida · Plan ${plan.name} · ${euros.format(plan.price)}/mes`
+  return `${contact}&subject=${encodeURIComponent(subject)}#formulario`
+}
+
+const steps = [
+  {
+    title: 'Nos enseñas cómo trabajáis',
+    text: 'Elegimos un ejemplo, como un pedido, y lo seguimos desde el primer correo hasta la entrega. Vemos qué datos copiáis varias veces y dónde perdéis tiempo.',
+  },
+  {
+    title: 'Acordamos la primera versión',
+    text: 'Te proponemos qué simplificar, qué herramientas conservar y qué plan encaja. Antes de empezar dejamos por escrito el alcance, el plazo y la cuota.',
+  },
+  {
+    title: 'Lo probamos con tu equipo',
+    text: 'Construimos la aplicación y repetimos el proceso con quienes la van a usar. Una vez en marcha, revisamos juntos qué mejorar cada mes.',
+  },
+]
+const customer = testimonials.find(({ href }) => href === '/projects/cash-movil-canarias')
 const faqs = [
   {
-    question: '¿Tengo que cambiar los programas que ya uso?',
-    answer: 'No necesariamente. Primero vemos qué funciona bien y qué os está frenando. Conservamos lo que os sirve y acordamos cualquier integración antes de empezar.',
+    question: '¿Qué incluye la cuota desde el primer día?',
+    answer: 'La cuota cubre el diseño, el desarrollo y la puesta en marcha de la primera versión acordada. También incluye el alojamiento, el mantenimiento, el soporte directo y las horas de mejora de tu plan. La implantación cuesta 0 €.',
   },
   {
-    question: '¿Qué pasa si necesitamos una funcionalidad nueva?',
-    answer: 'La valoramos juntos en la revisión mensual. Si queda fuera del alcance acordado, os pasamos un presupuesto antes de desarrollarla.',
+    question: '¿Para qué sirven las horas de mejora?',
+    answer: 'Las dedicamos a los cambios que apruebes una vez que uses la aplicación. El desarrollo inicial, las revisiones y la corrección de errores están incluidos y no descuentan horas de tu plan.',
   },
   {
-    question: '¿El código es nuestro?',
-    answer: 'Sí. El código de la aplicación que desarrollamos para vuestro negocio es vuestro. Podéis seguir trabajando con nosotros o llevar la aplicación a otro equipo técnico.',
+    question: '¿La revisión de Esencial se descuenta de la hora de ajustes?',
+    answer: 'No. Cada mes tienes 30 minutos para revisar con nosotros qué funciona y qué conviene cambiar. Si lo prefieres, lo vemos por mensaje. La hora de ajustes queda entera para hacer los cambios.',
+  },
+  {
+    question: '¿Qué pasa si una mejora requiere más horas?',
+    answer: 'Primero estimamos el trabajo. Puedes dividirlo en fases o aprobar horas adicionales al precio de tu plan. Si pides algo fuera del alcance, te damos un presupuesto antes de hacerlo. Tú decides si seguimos.',
+  },
+  {
+    question: '¿Podemos mantener las herramientas que ya usamos?',
+    answer: 'Sí. Revisamos qué os funciona y qué datos necesitáis compartir. Antes de empezar, concretamos qué conexiones y migraciones entran en la primera versión y qué quedaría para más adelante.',
+  },
+  {
+    question: '¿Y si un mes no necesito cambios?',
+    answer: `Puedes acumular las horas de mejora durante ${rolloverMonths} meses. Por ejemplo, con Evolución puedes reunir hasta ${plans[1].hours * rolloverMonths} horas en ese tiempo y dedicarlas a una mejora más grande.`,
+  },
+  {
+    question: '¿Cuánto dura el compromiso?',
+    answer: `Los tres planes tienen un compromiso inicial de ${commitment} meses. Pagas mes a mes, sin adelantar el importe anual ni pagar una implantación aparte. Pedir información no te compromete a contratar.`,
+  },
+  {
+    question: '¿De quién es el código de la aplicación?',
+    answer: 'El código que desarrollamos para tu empresa es tuyo. Puedes seguir trabajando con doscientos o llevarte la aplicación a otro equipo técnico.',
   },
 ]
 ---
 
-<MainLayout title={title} description={description} showFooterCta={false} type="service" faqs={faqs}>
-  <div class="offer">
-    <section class="offer-hero" aria-labelledby="offer-title">
-      <div class="offer-intro">
-        <p class="offer-kicker"><span aria-hidden="true"></span> SOFTWARE A MEDIDA PARA PYMES</p>
-        <h1 id="offer-title">Tu software, a la medida de tu equipo.</h1>
-        <p class="offer-lead">
-          Si un pedido empieza en un correo, sigue en Excel y acaba en un WhatsApp, tu equipo
-          no debería tener que reconstruirlo cada vez. Creamos una aplicación que sigue vuestra
-          forma de trabajar y reúne la información en un solo sitio.
+<MainLayout
+  title={title}
+  description={description}
+  showFooterCta={false}
+  type="service"
+  service={{ name: 'Software a medida por suscripción', description, url: '/349' }}
+  faqs={faqs}
+>
+  <div class="offer" style={brandStyle}>
+    <section class="hero" aria-labelledby="offer-title">
+      <div class="panorama" aria-hidden="true">
+        {['distant', 'middle', 'near'].map((layer) => (
+          <img src={`/forest/${layer}.webp`} width="3000" height="750" alt="" fetchpriority="high" />
+        ))}
+        <svg viewBox="0 0 165 80" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M5 38q9 -1 15 6q4 -7 14 -9M54 11q12 1 17 10q5 -9 18 -10M98 48q8 -1 13 5q3 -6 11 -7M134 22q6 0 10 5q3 -5 10 -6"/>
+        </svg>
+      </div>
+      <div class="hero-copy wrap">
+        <p class="badge"><CircleCheck size={16} aria-hidden="true" /> Sin coste de implantación</p>
+        <h1 id="offer-title">
+          Software a medida<br />
+          desde <span>{fromPrice}/mes<svg viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M3 13Q156 -8 352 7C362 9 362 14 352 14Q182 7 11 22Q-3 22 3 13Z" fill="currentColor"/>
+          </svg></span>
+        </h1>
+        <p class="lead">
+          Creamos una aplicación para que tu equipo gestione pedidos, clientes y tareas sin saltar de Excel al correo y a WhatsApp.
         </p>
-        <div class="offer-actions">
-          <a class="offer-button" href={cta}>Cuéntanos qué necesitas <ArrowRight size={19} aria-hidden="true" /></a>
-          <a class="offer-link" href="#como-funciona">Cómo funciona</a>
+        <div class="actions-row">
+          <a class="button" href={contact + '#formulario'}>Cuéntanos tu caso <ArrowRight size={19} aria-hidden="true" /></a>
+          <a class="button secondary" href="#planes">Comparar planes <ArrowDown size={17} aria-hidden="true" /></a>
         </div>
       </div>
-      <aside class="offer-price" aria-label="Qué incluye la cuota">
-        <p class="offer-label">DESARROLLO Y ACOMPAÑAMIENTO</p>
-        <p class="offer-amount">349&nbsp;€<span> / mes</span></p>
-        <p class="offer-upfront">Sin pago inicial de implantación</p>
-        <ul role="list">
-          <li><Check size={18} aria-hidden="true" /> Aplicación a medida con alcance acordado</li>
-          <li><Check size={18} aria-hidden="true" /> Mantenimiento y soporte directo con Doscientos</li>
-          <li><Check size={18} aria-hidden="true" /> Revisión mensual de 30 minutos con tu equipo</li>
-          <li><Check size={18} aria-hidden="true" /> El código de tu aplicación es tuyo</li>
-        </ul>
-      </aside>
     </section>
 
-    <section class="offer-band" aria-labelledby="review-title">
-      <div class="offer-band-title">
-        <MessageSquare size={24} aria-hidden="true" />
-        <p class="offer-label">30 MINUTOS AL MES</p>
-        <h2 id="review-title">Revisión de uso y prioridades</h2>
-      </div>
-      <div class="offer-band-body">
-        <p>
-          Nos sentamos con vuestro equipo para ver qué usa, dónde se atasca y qué mejora
-          merece la pena priorizar. Así sabéis qué está funcionando y qué conviene hacer después.
-        </p>
-        <ul role="list">
-          <li><Check size={17} aria-hidden="true" /> Revisamos el estado de la aplicación.</li>
-          <li><Check size={17} aria-hidden="true" /> Escuchamos a quienes la usan cada día.</li>
-          <li><Check size={17} aria-hidden="true" /> Acordamos el siguiente paso.</li>
-        </ul>
-      </div>
-    </section>
+    <div class="clients">
+      <p>Empresas que han confiado en doscientos</p>
+      <ClientsCarousel />
+    </div>
 
-    <section id="como-funciona" class="offer-section" aria-labelledby="steps-title">
-      <p class="offer-label">DE LA PRIMERA CONVERSACIÓN AL DÍA A DÍA</p>
-      <h2 id="steps-title">Cómo empezamos</h2>
-      <ol class="offer-steps">
-        {steps.map((step, index) => (
-          <li>
-            <span class="offer-step-number" aria-hidden="true">{`0${index + 1}`}</span>
-            <h3>{step.title}</h3>
-            <p>{step.text}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <div class="wrap">
+      <section id="planes" aria-labelledby="plans-title">
+        <header class="plans-heading">
+          <h2 id="plans-title">¿Qué plan encaja con tu equipo?</h2>
+          <p>Los tres planes incluyen el desarrollo de tu aplicación. Las horas mensuales son para los cambios que necesites después de ponerla en marcha.</p>
+          <p class="conditions">Compromiso de {commitment} meses <span aria-hidden="true">·</span> Horas acumulables durante {rolloverMonths} meses</p>
+        </header>
+        <div class="plans">
+          {plans.map((plan) => (
+            <article class:list={['plan', { featured: plan.featured }]}>
+              <header>
+                <h3>{plan.name}</h3>
+                {plan.featured && <span>Recomendado</span>}
+              </header>
+              <p class="goal">{plan.goal}</p>
+              <p class="price">{euros.format(plan.price)}<span>/mes</span></p>
+              <p class="total">{euros.format(plan.price * commitment)} en {commitment} meses · IVA aparte</p>
+              <a class="button" href={askAbout(plan)}>
+                Consultar {plan.name} <ArrowRight size={17} aria-hidden="true" />
+              </a>
+              <ul role="list">
+                <li><Check aria-hidden="true" size={18} /><strong>{plan.hours}&nbsp;h de {plan.hours === 1 ? 'ajustes' : 'mejoras'} al mes</strong></li>
+                <li><Check aria-hidden="true" size={18} />{plan.changes}</li>
+                <li><Check aria-hidden="true" size={18} />{plan.followUp}</li>
+                <li><Check aria-hidden="true" size={18} />Hora adicional a {euros.format(plan.extra)}</li>
+              </ul>
+              <div class="example">
+                <p>Ejemplo de mejora</p>
+                <p>{plan.example}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="terms">Precios sin IVA. Estimamos cada mejora y solo facturamos horas extra con tu aprobación.</p>
+        <div class="included">
+          <h3>En todos los planes</h3>
+          <ul role="list">
+            {['Aplicación a medida', 'Alojamiento y mantenimiento', 'Soporte directo', 'El código es tuyo'].map((item) => (
+              <li><CircleCheck size={19} aria-hidden="true" />{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-    <section class="offer-section offer-faq" aria-labelledby="faq-title">
-      <div>
-        <p class="offer-label">ANTES DE EMPEZAR</p>
+      <section id="como-funciona" class="split process" aria-labelledby="process-title">
+        <div>
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2 id="process-title">Partimos de un caso real de tu empresa</h2>
+          <ol>
+            {steps.map((step, index) => (
+              <li>
+                <span aria-hidden="true">{index + 1}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <figure>
+          <Image src={team} alt="Pol y Gerard revisando un proyecto en el portátil" widths={[480, 800, 1100]} sizes="(max-width: 800px) 90vw, 42vw" loading="lazy" />
+          <figcaption>Pol y Gerard · Equipo de <span translate="no">doscientos</span></figcaption>
+        </figure>
+      </section>
+
+      {customer && (
+        <section class="split case" aria-labelledby="case-title">
+          <div class="screen">
+            <Image src={store} alt="Tienda de CashMóvil Canarias conectada al inventario" widths={[480, 800, 1100]} sizes="(max-width: 800px) 90vw, 42vw" loading="lazy" />
+          </div>
+          <div>
+            <p class="eyebrow">Caso real · CashMóvil Canarias</p>
+            <h2 id="case-title">Un solo inventario para la tienda y la web</h2>
+            <p>Antes ajustaban las existencias a mano. Ahora, cuando venden un móvil en la tienda, la web refleja el cambio y el equipo puede consultar las reparaciones del cliente en el mismo panel.</p>
+            <figure>
+              <blockquote>«{customer.quote}»</blockquote>
+              <figcaption>{customer.author}</figcaption>
+            </figure>
+            <a class="text-link" href={customer.href}>Ver el proyecto <ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
+        </section>
+      )}
+
+      <section class="split faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Preguntas frecuentes</h2>
-      </div>
-      <div>
-        {faqs.map(({ question, answer }) => (
-          <details>
-            <summary>{question}</summary>
-            <p>{answer}</p>
-          </details>
-        ))}
-      </div>
-    </section>
+        <div>
+          {faqs.map(({ question, answer }) => (
+            <details>
+              <summary>{question}<Plus size={21} aria-hidden="true" /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
-    <section class="offer-close" aria-labelledby="close-title">
-      <div>
-        <h2 id="close-title">¿Qué tarea os quita más tiempo?</h2>
-        <p>Cuéntanos un ejemplo y vemos si tiene sentido empezar por ahí.</p>
-      </div>
-      <a class="offer-button" href={cta}>Cuéntanos qué necesitas <ArrowRight size={19} aria-hidden="true" /></a>
-    </section>
+      <section class="closing" aria-labelledby="close-title">
+        <h2 id="close-title">¿Qué tarea le quita tiempo a tu equipo?</h2>
+        <p>Cuéntanos cómo la hacéis hoy. Te diremos qué simplificaríamos primero y qué plan encaja con tu empresa.</p>
+        <a class="button" href={contact + '#formulario'}>Cuéntanos tu caso <ArrowRight size={19} aria-hidden="true" /></a>
+      </section>
+    </div>
   </div>
 </MainLayout>
 
 <style>
   .offer {
-    width: min(91%, 75rem);
-    margin-inline: auto;
-    padding: clamp(6.5rem, 11vw, 9.5rem) 0 clamp(3rem, 8vw, 6rem);
+    --line: color-mix(in srgb, var(--primary) 15%, transparent);
+    --soft: color-mix(in srgb, var(--primary) 6%, var(--background));
+    --gutter: clamp(3.75rem, 7.5vw, 6.5rem);
+    font-family: var(--font-sans);
+    line-height: 1.6;
     color: var(--foreground);
   }
-  .offer-hero, .offer-band, .offer-faq, .offer-close { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .offer-hero { align-items: center; padding-bottom: clamp(3rem, 7vw, 6rem); }
-  .offer-kicker, .offer-label {
-    display: flex; align-items: center; gap: .55rem;
-    color: #355643; font-size: .75rem; font-weight: 700; letter-spacing: .10em; line-height: 1.55;
+  .wrap { width: min(90%, 72rem); margin-inline: auto; }
+  .offer :is(h1, h2, h3) { text-wrap: balance; scroll-margin-top: 1rem; }
+  .offer h2 { font-size: clamp(2rem, 3.65vw, 3.125rem); line-height: 1.09; letter-spacing: -.055em; font-weight: 540; }
+  .offer h3 { font-weight: 600; font-size: 1.2rem; letter-spacing: -.035em; }
+  .offer p { text-wrap: pretty; }
+  .offer :is(summary, a) { scroll-margin-block: 1rem; touch-action: manipulation; }
+  .offer :is(a, summary):focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px var(--primary-foreground);
   }
-  .offer-kicker span { width: .56rem; height: .56rem; border-radius: 50%; background: #347747; flex: none; }
-  h1, h2, h3 { margin: 0; text-wrap: balance; }
-  h1 { margin-top: 1rem; font-size: clamp(2.6rem, 7vw, 5.3rem); font-weight: 520; letter-spacing: -.071em; line-height: 1.02; }
-  h2 { font-size: clamp(2rem, 4vw, 3.45rem); font-weight: 520; letter-spacing: -.06em; line-height: 1.08; }
-  h3 { font-size: 1.24rem; font-weight: 640; letter-spacing: -.025em; line-height: 1.3; }
-  .offer-lead { max-width: 39rem; margin-top: 1.25rem; font-size: clamp(1.05rem, 2vw, 1.2rem); }
-  .offer-lead, .offer-section li p, .offer-faq details p { color: var(--muted-foreground); }
-  p, li { line-height: 1.62; overflow-wrap: anywhere; }
-  .offer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-top: 1.5rem; }
-  .offer-button, .offer-link, summary {
-    min-height: 44px; touch-action: manipulation;
+  .offer :global(svg) { flex-shrink: 0; }
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(7.7rem, 9.5vw, 9.25rem) 0 clamp(10.5rem, 15.5vw, 16.25rem);
+    background: linear-gradient(var(--background), #f1f7ee 70%, #e1efdc);
   }
-  .offer-button, .offer-link {
-    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
-    font-weight: 650; text-decoration: none; line-height: 1.3;
+  .panorama {
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(15rem, 26vw, 28rem);
+    z-index: -1;
+    background: radial-gradient(ellipse 42% 55% at 54% 66%, #fff8cc, transparent);
+    pointer-events: none;
   }
-  .offer-button { background: #173d2b; color: #fff; padding: .8rem 1rem; border-radius: .65rem; }
-  .offer-button:hover { background: #092d1b; color: #fff; }
-  .offer-link { color: #234a34; padding: .5rem .3rem; }
-  .offer-link:hover { text-decoration: underline; }
-  a:focus-visible, summary:focus-visible { outline: 2px solid #197144; outline-offset: 4px; }
-  .offer-price {
-    padding: clamp(1.25rem, 4vw, 2.45rem); border: 1px solid #c9dbcd; border-radius: 1.25rem;
-    background: #e8f3e8; color: #172f21; box-shadow: 0 .45rem 1.3rem #214e2312;
+  .panorama img { position: absolute; bottom: 0; width: 100%; height: 100%; }
+  .panorama svg { position: absolute; left: 16%; top: 16%; width: clamp(5rem, 8vw, 9rem); color: var(--primary); }
+  .hero-copy { text-align: center; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--primary);
+    background: color-mix(in srgb, var(--accent) 23%, var(--primary-foreground));
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: .32rem .86rem;
+    font-weight: 560;
+    font-size: .88rem;
   }
-  .offer-amount { margin-top: .6rem; font-size: clamp(3rem, 6vw, 4.65rem); line-height: 1.1; font-weight: 630; font-variant-numeric: tabular-nums; letter-spacing: -.06em; }
-  .offer-amount span { font-size: .35em; font-weight: 500; letter-spacing: 0; }
-  .offer-upfront { margin-top: .35rem; font-weight: 650; }
-  .offer-price ul, .offer-band ul { list-style: none; margin: 1rem 0 0; padding: 1rem 0 0; border-top: 1px solid #abc8b1; }
-  .offer-price li, .offer-band li { display: flex; gap: .6rem; align-items: flex-start; }
-  .offer-price li + li, .offer-band li + li { margin-top: .4rem; }
-  li :global(svg) { flex-shrink: 0; margin-top: .27rem; }
-  .offer-band { background: #f0f5ef; border: 1px solid #d5e0d4; color: #172f21; border-radius: 1.15rem; padding: clamp(1.25rem, 5vw, 3.4rem); align-items: start; gap: 1rem 3rem; }
-  .offer-band-title > :global(svg) { color: #355643; margin-bottom: .65rem; }
-  .offer-band h2, .offer-section h2 { margin-top: .5rem; }
-  .offer-band-body { padding-top: .25rem; }
-  .offer-section { padding-top: clamp(3.2rem, 7vw, 6rem); scroll-margin-top: 6rem; }
-  .offer-steps { padding: 0; margin: 1.6rem 0 0; list-style: none; display: grid; gap: 1rem; }
-  .offer-steps li { min-width: 0; padding: 1.15rem; border: 1px solid var(--muted); border-radius: .9rem; }
-  .offer-step-number { display: block; color: #355643; font-variant-numeric: tabular-nums; font-size: .8rem; font-weight: 700; margin-bottom: .6rem; }
-  .offer-steps p, .offer-faq details p, .offer-close p { margin-top: .55rem; }
-  details { border-bottom: 1px solid var(--muted); }
-  summary { align-content: center; padding: .6rem 0; font-weight: 650; cursor: pointer; }
-  .offer-faq details p { margin: 0 0 1rem; }
-  .offer-close {
-    align-items: center; margin-top: clamp(3rem, 7vw, 6rem); padding: clamp(1.25rem, 5vw, 3rem);
-    background: #e8f3e8; color: #172f21; border: 1px solid #c9dbcd; border-radius: 1.15rem;
-    justify-items: start; gap: 1.2rem;
+  .offer h1 {
+    margin-top: 1.3rem;
+    font-size: clamp(3.35rem, 6.65vw, 6rem);
+    font-weight: 540;
+    letter-spacing: -.051em;
+    line-height: 1.04;
   }
-  @media (min-width: 48rem) {
-    .offer-hero { grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); gap: clamp(1.5rem, 5vw, 5rem); }
-    .offer-band, .offer-faq { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
-    .offer-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .offer-close { grid-template-columns: minmax(0, 1fr) auto; }
+  h1 span { display: inline-block; position: relative; white-space: nowrap; color: var(--primary); }
+  h1 svg { position: absolute; left: 0; width: 102%; height: .19em; bottom: -.115em; z-index: -1; color: var(--accent); }
+  .offer .lead {
+    max-width: 41rem;
+    margin: clamp(1.6rem, 2.4vw, 2.2rem) auto 0;
+    font-size: clamp(1.06rem, 1.55vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    letter-spacing: -.018em;
+    text-wrap: balance;
+  }
+  .actions-row { display: flex; gap: .75rem; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 1.7rem; }
+  .button, .text-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    gap: .75rem;
+    line-height: 1.3;
+    font-weight: 560;
+    letter-spacing: -.018em;
+    transition: color .18s, background-color .18s, border-color .18s;
+  }
+  .button {
+    border: 1px solid transparent;
+    border-radius: 100px;
+    padding: .95rem 1.45rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .button:hover { background: var(--accent-foreground); }
+  .secondary { color: var(--primary); background: var(--primary-foreground); border-color: var(--line); }
+  .secondary:hover { background: var(--soft); border-color: var(--primary); }
+  .clients { background: var(--primary-foreground); text-align: center; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+  .clients p { font-size: .92rem; color: var(--ink-soft); font-weight: 500; }
+  .clients :global(.clients-section > div) { padding-block: 1.25rem 0; }
+  .clients :global(.clients-section ul) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 59rem; margin-inline: auto; gap: 1rem .5rem; }
+  .clients :global(.clients-section .client-logo-wrapper) { opacity: .94; max-width: 100%; }
+  .clients :global(.clients-section .client-logo-wrapper img) { transform: none; }
+
+  #planes { margin-top: var(--gutter); scroll-margin-top: 1.5rem; }
+  .plans-heading, .terms { text-align: center; }
+  .plans-heading p, .closing p {
+    max-width: 39rem;
+    margin: 1rem auto 0;
+    color: var(--ink-soft);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    text-wrap: balance;
+  }
+  .plans-heading .conditions { font-size: .96rem; font-weight: 580; color: var(--primary); }
+  .conditions span { padding-inline: .4rem; }
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-top: 2.4rem;
+  }
+  .plan {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 7;
+    row-gap: 0;
+    padding: clamp(1.35rem, 2.2vw, 2rem);
+    border-radius: calc(var(--radius) * 2);
+    border: 1px solid var(--line);
+    background: var(--primary-foreground);
+    --detail: var(--ink-soft);
+    --icon: var(--primary);
+  }
+  .plan.featured {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    --detail: color-mix(in srgb, currentColor 82%, var(--primary));
+    --line: color-mix(in srgb, currentColor 22%, transparent);
+    --icon: var(--accent);
+  }
+  .plan header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .55rem; }
+  .plan h3 { font-size: 1.5rem; line-height: 1.15; }
+  .plan header span { font-size: .76rem; background: var(--accent); color: var(--accent-foreground); padding: .24rem .7rem; font-weight: 600; border-radius: 100px; }
+  .goal { margin-top: .9rem; color: var(--detail); line-height: 1.5; }
+  .price { margin-top: 1.6rem; font-size: clamp(2.65rem, 4.1vw, 3.5rem); font-variant-numeric: tabular-nums; letter-spacing: -.068em; font-weight: 570; line-height: 1.1; }
+  .price span { color: var(--detail); margin-left: .35rem; font-size: 1.05rem; font-weight: 480; letter-spacing: -.02em; }
+  .total { color: var(--detail); margin-top: .35rem; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .plan .button { margin-block: 1.5rem; padding: .8rem 1rem; font-size: .97rem; }
+  .featured .button { background: var(--accent); color: var(--accent-foreground); }
+  .featured .button:hover { background: var(--primary-foreground); }
+  .featured .button:focus-visible { outline-color: var(--primary-foreground); box-shadow: none; }
+  .plan ul { display: grid; align-content: start; gap: .72rem; }
+  .plan li, .included li { display: flex; gap: .64rem; font-size: .94rem; line-height: 1.45; }
+  .plan li :global(svg), .included :global(svg) { color: var(--icon, var(--primary)); margin-top: .1rem; }
+  .example { border-top: 1px solid var(--line); padding-top: 1.1rem; margin-top: 1.45rem; font-size: .94rem; line-height: 1.5; }
+  .example p:first-child { font-weight: 600; margin-bottom: .28rem; }
+  .example p + p { color: var(--detail); }
+  .terms { margin-block: 1.4rem 1.8rem; font-size: .92rem; color: var(--ink-soft); }
+  .included, .included ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  .included { padding: 1.55rem 2rem; background: var(--soft); border-radius: calc(var(--radius) * 1.6); }
+  .included h3 { font-size: 1.1rem; }
+  .included ul { flex: 1; margin-left: 1.6rem; }
+
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.3rem, 7vw, 6.25rem); align-items: center; margin-top: var(--gutter); }
+  .eyebrow { color: var(--primary); margin-bottom: .9rem; font-weight: 630; font-size: .85rem; }
+  .process ol { display: grid; gap: 1.6rem; margin-top: 2rem; }
+  .process li { display: flex; gap: 1rem; }
+  .process li > span { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--accent-foreground); background: var(--accent); font-weight: 600; }
+  .process li p, .case h2 + p, .faq p { color: var(--ink-soft); margin-top: .5rem; }
+  .process figure { position: relative; }
+  .process img { width: 100%; aspect-ratio: 1 / 1.04; object-fit: cover; object-position: center 78%; border-radius: calc(var(--radius) * 2); }
+  .process figcaption { position: absolute; left: 1.25rem; bottom: 1.25rem; right: 1.25rem; width: fit-content; color: var(--primary); background: var(--primary-foreground); padding: .5rem .85rem; border-radius: var(--radius); font-size: .86rem; font-weight: 530; }
+  .screen { display: flex; align-items: end; padding: 8% 7% 0; aspect-ratio: 1.13; background: var(--soft); border-radius: calc(var(--radius) * 2); overflow: hidden; }
+  .screen img { width: 100%; align-self: flex-start; border-radius: var(--radius); box-shadow: 0 1rem 2.5rem #24331f1a, 0 0 0 1px var(--line); }
+  .case h2 + p { margin-top: 1.2rem; }
+  .case figure { padding-left: 1.2rem; margin: 1.8rem 0 1.1rem; border-left: 3px solid var(--accent); }
+  blockquote { font-size: 1.13rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 510; }
+  .case figcaption { color: var(--ink-soft); font-size: .9rem; margin-top: .75rem; }
+  .text-link { color: var(--primary); text-decoration: underline; text-underline-offset: .3em; }
+  .text-link:hover { color: var(--foreground); }
+  .faq { border-top: 1px solid var(--line); padding-top: var(--gutter); grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); align-items: start; }
+  details { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 0; font-size: 1.09rem; font-weight: 540; line-height: 1.4; letter-spacing: -.02em; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] summary { color: var(--primary); }
+  summary :global(svg) { margin-right: .4rem; transition: transform .18s; }
+  details[open] summary :global(svg) { transform: rotate(45deg); }
+  .faq p { margin: 0 0 1.3rem; max-width: 63ch; }
+  .closing { margin-top: var(--gutter); text-align: center; background: var(--soft); padding: clamp(2.5rem, 5vw, 4.5rem) 1.4rem; border-radius: calc(var(--radius) * 2); }
+  .closing h2 { margin-inline: auto; max-width: 20ch; }
+  .closing .button { margin-top: 1.75rem; }
+
+  @media (max-width: 72rem) {
+    .plans { gap: .8rem; }
+    .plan { padding: 1.25rem; }
+    .included { flex-direction: column; }
+    .included ul { margin-left: 0; justify-content: center; }
+  }
+  @media (max-width: 59rem) {
+    .plans { grid-template-columns: 1fr; gap: 1.25rem; max-width: 35rem; margin-inline: auto; }
+    .plan { grid-template-rows: auto; grid-row: auto; padding: clamp(1.25rem, 5vw, 2rem); }
+    .included { max-width: 35rem; margin-inline: auto; align-items: start; padding: 1.3rem; }
+    .included ul { display: grid; }
+    .process img { aspect-ratio: 3 / 4; }
+    .panorama svg { left: 8%; }
+  }
+  @media (max-width: 50rem) {
+    .split { grid-template-columns: 1fr; max-width: 35rem; margin-inline: auto; gap: 2rem; }
+    .process img { aspect-ratio: 1.15; object-position: center 81%; }
+    .screen { order: 2; aspect-ratio: 1.4; }
+    .faq { gap: 1rem; }
+    .offer .lead { max-width: 33rem; }
+    .hero { padding-block: 7.1rem 9rem; }
+    .panorama { height: 13rem; }
+    .panorama svg { top: 23%; width: 3.5rem; }
+  }
+  @media (max-width: 43rem) {
+    .clients :global(.clients-section ul) { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 27rem; }
+    .clients :global(.clients-section .client-logo-wrapper) { max-width: min(100%, 23vw); }
+  }
+  @media (max-width: 36rem) {
+    .hero { padding-block: 6.6rem 7.7rem; }
+    .panorama { height: 10rem; }
+    .panorama svg { display: none; }
+    .offer h1 { font-size: clamp(2rem, 10.15vw, 3.35rem); line-height: 1.08; margin-top: 1.2rem; }
+    .badge { font-size: .81rem; }
+    .offer .lead { font-size: 1rem; line-height: 1.55; margin: 1.4rem auto 0; max-width: 23rem; }
+    .actions-row { margin-top: 1.45rem; gap: .55rem; }
+    .actions-row .button { width: min(100%, 20rem); padding-block: .85rem; }
+    .clients { padding: 1.5rem 0; }
+    .clients p { font-size: .86rem; }
+    .plans-heading .conditions { max-width: 18rem; font-size: .9rem; }
+    .conditions span { display: block; height: 0; overflow: hidden; }
+    .plans { margin-top: 1.65rem; }
+    .process figcaption { font-size: .77rem; bottom: .8rem; left: .8rem; right: .8rem; }
+    .faq summary { font-size: 1rem; }
   }
 </style>
