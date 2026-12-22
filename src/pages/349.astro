@@ -18,6 +18,7 @@ const plans = [
     name: 'Esencial',
     price: 349,
     hours: 1,
+    work: 'ajustes',
     extra: 75,
     goal: 'Para centralizar tus pedidos y mantener la aplicación al día.',
     changes: 'Filtros, campos y formularios',
@@ -26,8 +27,9 @@ const plans = [
   },
   {
     name: 'Evolución',
-    price: 650,
+    price: 749,
     hours: 5,
+    work: 'mejoras',
     extra: 65,
     goal: 'Para automatizar tareas y añadir funciones a medida que creces.',
     changes: 'Nuevas funciones y automatizaciones',
@@ -36,13 +38,15 @@ const plans = [
     featured: true,
   },
   {
-    name: 'Avanzado',
-    price: 990,
-    hours: 10,
+    name: 'Equipo técnico',
+    price: 1495,
+    hours: 100,
+    work: 'cambios',
+    upTo: true,
     extra: 55,
-    goal: 'Para conectar herramientas y ampliar la aplicación a más áreas.',
+    goal: 'Para desarrollar nuevas funciones y conectar sistemas con apoyo semanal.',
     changes: 'Funciones, módulos e integraciones',
-    followUp: 'Seguimiento quincenal',
+    followUp: 'Seguimiento semanal',
     example: 'Conectar los pedidos entregados con tu programa de facturación.',
   },
 ]
@@ -73,7 +77,7 @@ const steps = [
   },
   {
     title: 'Lo probamos con tu equipo',
-    text: 'Construimos la aplicación y repetimos el proceso con quienes la van a usar. Una vez en marcha, revisamos juntos qué mejorar cada mes.',
+    text: 'Construimos la aplicación y repetimos el proceso con quienes la van a usar. Una vez en marcha, revisamos juntos qué mejorar en cada reunión de seguimiento.',
   },
 ]
 const customer = testimonials.find(({ href }) => href === '/projects/cash-movil-canarias')
@@ -89,6 +93,10 @@ const faqs = [
   {
     question: '¿La revisión de Esencial se descuenta de la hora de ajustes?',
     answer: 'No. Cada mes tienes 30 minutos para revisar con nosotros qué funciona y qué conviene cambiar. Si lo prefieres, lo vemos por mensaje. La hora de ajustes queda entera para hacer los cambios.',
+  },
+  {
+    question: '¿Cómo funciona el seguimiento de Equipo técnico?',
+    answer: `Cada semana revisamos contigo los avances y decidimos qué desarrollar a continuación. Dispones de hasta ${plans[2].hours} horas de cambios al mes para añadir funciones, crear módulos o conectar la aplicación con otras herramientas.`,
   },
   {
     question: '¿Qué pasa si una mejora requiere más horas?',
@@ -175,7 +183,7 @@ const faqs = [
                 Consultar {plan.name} <ArrowRight size={17} aria-hidden="true" />
               </a>
               <ul role="list">
-                <li><Check aria-hidden="true" size={18} /><strong>{plan.hours}&nbsp;h de {plan.hours === 1 ? 'ajustes' : 'mejoras'} al mes</strong></li>
+                <li><Check aria-hidden="true" size={18} /><strong>{plan.upTo && 'Hasta '}{plan.hours}&nbsp;h de {plan.work} al mes</strong></li>
                 <li><Check aria-hidden="true" size={18} />{plan.changes}</li>
                 <li><Check aria-hidden="true" size={18} />{plan.followUp}</li>
                 <li><Check aria-hidden="true" size={18} />Hora adicional a {euros.format(plan.extra)}</li>
