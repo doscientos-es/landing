@@ -21,7 +21,7 @@ export interface CommercialRoute {
 }
 
 export const diagnosticRoute = {
-  href: '/diagnostico-procesos',
+  href: '/diagnostico',
   label: 'Diagnóstico de procesos',
   description: 'Te decimos qué automatizar primero, qué evitar y si merece la pena construir.',
 } satisfies Omit<CommercialRoute, 'priority'>

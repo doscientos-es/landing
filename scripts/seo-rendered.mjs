@@ -23,6 +23,15 @@ for (const file of files) {
     description && !descriptions.has(description),
     'Missing or repeated description on ' + route,
   )
+  assert.ok(title.length <= 60, `Title over 60 characters (${title.length}) on ${route}: ${title}`)
+  assert.ok(
+    title.endsWith(' | Doscientos'),
+    `Title must end with " | Doscientos" on ${route}: ${title}`,
+  )
+  assert.ok(
+    description.length >= 110 && description.length <= 155,
+    `Description must be 110-155 characters (${description.length}) on ${route}`,
+  )
   titles.add(title)
   descriptions.add(description)
   const lang = head.match(/<html lang="([^"]+)"/)?.[1]

@@ -179,7 +179,7 @@ export const specificLandings: SpecificLanding[] = [
     label: 'Automatizar Excel',
     title: 'Automatización de Excel para Pymes | Doscientos',
     description:
-      'Automatización de Excel para pymes: convertimos hojas de cálculo críticas en sistemas internos y paneles de control para que tu equipo no copie datos a mano.',
+      'Automatización de Excel para pymes: convertimos hojas críticas en sistemas internos y paneles de control. Deja de copiar datos a mano y pide diagnóstico.',
     eyebrow: 'Excel infinito, menos trabajo manual',
     heroTitle: 'Automatización de Excel: tu empresa ya no debería',
     heroHighlight: 'operar desde el Excel bueno',
@@ -1050,7 +1050,7 @@ export const specificLandings: SpecificLanding[] = [
     label: 'Software para empresas de servicios',
     title: 'Software para Empresas de Servicios y Técnicos | Doscientos',
     description:
-      'Software para empresas de servicios con técnicos en calle: presupuestos, trabajos, partes, facturación y cobros en un solo sistema. Estándar con Menos Líos o a medida cuando tu proceso tiene reglas propias.',
+      'Software para Empresas de Servicios con técnicos en calle: presupuestos, partes, facturación y cobros en un solo sistema. Menos Líos o a medida.',
     eyebrow: 'Software para empresas de servicios',
     heroTitle: 'Tu empresa de servicios',
     heroHighlight: 'sin papeles ni WhatsApp suelto',

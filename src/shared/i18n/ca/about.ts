@@ -1,7 +1,7 @@
 export default {
   title: 'Qui Som: Estudi de Programari a Barcelona | Doscientos',
   description:
-    'Som un estudi de desenvolupament web i automatització a Barcelona. Més de cinc anys d’experiència en producte, pressupost tancat i una primera versió en sis setmanes.',
+    'Qui Som: estudi de desenvolupament web i automatització a Barcelona, amb més de cinc anys en producte, pressupost tancat i primera versió en sis setmanes.',
   heading: 'Som en Pol i en Gerard',
   intro:
     'Des del nostre estudi a Premià de Mar dissenyem i desenvolupem programari a mida. Treballes directament amb nosaltres, des de la primera conversa fins al llançament.',

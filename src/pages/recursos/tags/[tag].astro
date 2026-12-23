@@ -39,7 +39,7 @@ const { posts, category } = Astro.props as {
 
 <MainLayout
   title={`Recursos sobre ${category.label} | Doscientos`}
-  description={category.description}
+  description={`${category.description} Guías y recursos sobre ${category.label} para empresas.`}
 >
   <div class="min-h-screen py-32 px-6">
     <div class="max-w-6xl mx-auto space-y-12">

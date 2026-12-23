@@ -16,6 +16,26 @@
       "permanent": true
     },
     {
+      "source": "/diagnostico-procesos",
+      "destination": "/diagnostico",
+      "permanent": true
+    },
+    {
+      "source": "/trabaja-con-nosotros",
+      "destination": "/jobs",
+      "permanent": true
+    },
+    {
+      "source": "/careers",
+      "destination": "/jobs",
+      "permanent": true
+    },
+    {
+      "source": "/carrer",
+      "destination": "/jobs",
+      "permanent": true
+    },
+    {
       "source": "/presentaci%C3%B3n",
       "destination": "/presentacion",
       "permanent": true

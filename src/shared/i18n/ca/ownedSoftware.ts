@@ -1,7 +1,7 @@
 export default {
   heading: 'Programari propi',
   description:
-    'Eines desenvolupades per Doscientos per resoldre necessitats concretes de programari de negoci.',
+    'Programari Propi de Doscientos: eines pròpies desenvolupades per resoldre necessitats concretes de programari de negoci. Descobreix-les i prova-les.',
   audit: {
     description:
       'Una biblioteca TypeScript per registrar canvis i accions de negoci. Permet consultar qui ha canviat una tarifa o ha reassignat una comanda, quan ha passat i quins camps han canviat.',

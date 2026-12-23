@@ -111,7 +111,7 @@ assert(
 
 const commercialRoutes = read('src/data/commercialRoutes.ts')
 for (const href of [
-  '/diagnostico-procesos',
+  '/diagnostico',
   '/automatizacion-procesos',
   '/automatizar-excel',
   '/crm-renovaciones',
@@ -136,7 +136,7 @@ assert(
   'sitemap.xml.ts must use the shared commercial route registry.',
 )
 assert(
-  sitemap.includes("route.href !== '/diagnostico-procesos'"),
+  sitemap.includes("route.href !== '/diagnostico'"),
   'sitemap.xml.ts must avoid duplicating the diagnostic route.',
 )
 
