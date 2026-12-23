@@ -181,7 +181,7 @@ export const specificLandings: SpecificLanding[] = [
     description:
       'Convertimos hojas de cálculo críticas en sistemas internos, automatizaciones y paneles de control para que tu equipo deje de copiar datos a mano.',
     eyebrow: 'Excel infinito, menos trabajo manual',
-    heroTitle: 'Tu empresa ya no debería',
+    heroTitle: 'Automatización de Excel: tu empresa ya no debería',
     heroHighlight: 'operar desde el Excel bueno',
     heroDescription:
       'Si una hoja decide ventas, operaciones, cobros o seguimiento, no necesitas otro parche. Necesitas convertir ese proceso en un sistema fiable, con responsables, avisos y datos claros.',
@@ -287,8 +287,8 @@ export const specificLandings: SpecificLanding[] = [
     description:
       'Sistemas internos para administradores de fincas: incidencias, propietarios, proveedores, documentos, avisos y seguimiento en una fuente de verdad.',
     eyebrow: 'Fincas, incidencias y documentación',
-    heroTitle: 'Menos WhatsApp perdido',
-    heroHighlight: 'más control de cada finca',
+    heroTitle: 'Software para administradores de fincas:',
+    heroHighlight: 'menos WhatsApp perdido y más control',
     heroDescription:
       'Creamos software interno para que el equipo vea incidencias, documentos, proveedores, propietarios y tareas pendientes sin depender de hilos infinitos.',
     primaryCta: 'Diagnosticar mi operativa',
@@ -402,11 +402,11 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'crm-asesoria-energetica',
     label: 'CRM asesoría energética',
-    title: 'CRM para asesorías energéticas | doscientos',
+    title: 'CRM para el sector energético y asesorías | doscientos',
     description:
-      'CRM a medida para asesorías energéticas: clientes, CUPS, contratos, renovaciones, incidencias, documentos y seguimiento comercial.',
+      'CRM a medida para el sector energético y asesorías energéticas: clientes, CUPS, contratos, renovaciones, incidencias y seguimiento comercial.',
     eyebrow: 'Energía, contratos y renovaciones',
-    heroTitle: 'Un CRM para asesorías energéticas',
+    heroTitle: 'Un CRM para el sector energético y asesorías',
     heroHighlight: 'que viven entre contratos y vencimientos',
     heroDescription:
       'Centralizamos clientes, contratos, CUPS, renovaciones, incidencias y documentos para que cada comercial sepa qué toca hacer hoy. En Optinergia entregamos seis módulos en dos semanas.',
@@ -612,11 +612,11 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'crm-a-medida',
     label: 'CRM a medida',
-    title: 'CRM a medida para empresas de servicios | Doscientos',
+    title: 'CRM a medida y personalizado para empresas | doscientos',
     description:
       'CRM a medida para ordenar clientes, oportunidades, tareas y documentos cuando un CRM estándar ya no encaja con tu forma de trabajar.',
     eyebrow: 'Clientes, operaciones y siguiente acción',
-    heroTitle: 'Un CRM que entiende',
+    heroTitle: 'CRM a medida: un CRM que entiende',
     heroHighlight: 'cómo trabaja tu empresa',
     heroDescription:
       'Construimos el espacio de trabajo que falta entre el Excel, el email y las herramientas que el equipo ya utiliza. Con contexto, responsables y una siguiente acción clara.',
