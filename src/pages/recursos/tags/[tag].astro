@@ -38,6 +38,7 @@ const { posts, category } = Astro.props as {
 ---
 
 <MainLayout
+  robots="noindex, follow"
   title={`Recursos sobre ${category.label} | Doscientos`}
   description={`${category.description} Guías y recursos sobre ${category.label} para empresas.`}
 >
