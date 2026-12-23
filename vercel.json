@@ -18,22 +18,22 @@
     {
       "source": "/diagnostico-procesos",
       "destination": "/diagnostico",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/trabaja-con-nosotros",
       "destination": "/jobs",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/careers",
       "destination": "/jobs",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/carrer",
       "destination": "/jobs",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/presentaci%C3%B3n",
