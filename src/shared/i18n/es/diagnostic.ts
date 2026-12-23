@@ -1,5 +1,5 @@
 export default {
-  title: 'Diagnóstico de procesos para pymes | doscientos',
+  title: 'Diagnóstico de procesos para pymes | Doscientos',
   description:
     'Diagnóstico gratis en 20 minutos: revisamos tu proceso, calculamos el coste oculto y te decimos qué automatizar primero o si no merece la pena construir.',
   steps: [

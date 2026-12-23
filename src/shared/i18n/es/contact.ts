@@ -1,5 +1,5 @@
 export default {
-  title: 'Contacto - Agenda una llamada gratuita | doscientos',
+  title: 'Contacto - Agenda una llamada gratuita | Doscientos',
   description:
     'Contacta con doscientos, agencia de software a medida en Premià de Mar. Atendemos empresas del Maresme y Barcelona; reuniones presenciales en nuestra oficina con cita previa.',
   heading: 'Hablemos de tu proyecto',

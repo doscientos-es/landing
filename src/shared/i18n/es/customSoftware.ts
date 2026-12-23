@@ -1,5 +1,5 @@
 export default {
-  title: 'Software a medida para empresas | Doscientos',
+  title: 'Software a Medida para Empresas | Doscientos',
   description:
     'Herramientas internas y productos digitales para empresas que necesitan resolver una operación concreta sin imponer software genérico al equipo.',
   name: 'Software a medida para empresas',

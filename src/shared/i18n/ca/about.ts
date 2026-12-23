@@ -1,5 +1,5 @@
 export default {
-  title: 'Qui som | doscientos, estudi de desenvolupament web a Barcelona',
+  title: 'Qui som | Doscientos, estudi de desenvolupament web a Barcelona',
   description:
     'Som un estudi de desenvolupament web i automatització a Barcelona. Més de cinc anys d’experiència en producte, pressupost tancat i una primera versió en sis setmanes.',
   heading: 'Som en Pol i en Gerard',

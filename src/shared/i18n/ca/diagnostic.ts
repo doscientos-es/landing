@@ -1,5 +1,5 @@
 export default {
-  title: 'Diagnosi de processos per a pimes | doscientos',
+  title: 'Diagnosi de processos per a pimes | Doscientos',
   description:
     'En 20 minuts revisem el procés, calculem què et costa i t’expliquem què automatitzaríem primer o si val més deixar-ho com està. Diagnosi gratuïta.',
   steps: [

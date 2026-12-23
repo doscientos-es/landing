@@ -1,5 +1,5 @@
 export default {
-  title: 'Opiniones de clientes | 5,0 · 10 reseñas en Google | doscientos',
+  title: 'Opiniones de clientes | 5,0 · 10 reseñas en Google | Doscientos',
   description:
     'Opiniones de clientes de Doscientos: 5,0 sobre 5 en 10 reseñas de Google. Salvadis, Cyberimpulsa, Natura Studio y más cuentan cómo fue trabajar con nosotros.',
   heading: 'Opiniones de clientes de',

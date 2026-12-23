@@ -1,5 +1,5 @@
 export default {
-  title: 'Opinions de clients | 5,0 · 10 ressenyes a Google | doscientos',
+  title: 'Opinions de clients | 5,0 · 10 ressenyes a Google | Doscientos',
   description:
     'Què diuen els clients de Doscientos? Salvadis, Cyberimpulsa i Natura Studio expliquen com ha estat treballar amb nosaltres. 5,0 sobre 5 a Google.',
   heading: 'Opinions de clients de',

@@ -37,7 +37,7 @@ assert(
 const homePage = read('src/components/pages/Home.astro')
 const spanishHomeCopy = read('src/shared/i18n/es/home.ts')
 assert(
-  spanishHomeCopy.includes('Software a medida y automatización para pymes | doscientos'),
+  spanishHomeCopy.includes('Software a Medida y Automatización para Pymes | Doscientos'),
   'Homepage title must describe the primary services and audience.',
 )
 assert(
@@ -52,8 +52,8 @@ assert(
 
 const barcelonaPage = read('src/pages/desarrollo-web-barcelona.astro')
 assert(
-  barcelonaPage.includes('Agencia de desarrollo web en Barcelona | doscientos') &&
-    barcelonaPage.includes('Agencia de desarrollo web en Barcelona para empresas'),
+  barcelonaPage.includes('Agencia de Desarrollo Web en Barcelona | Doscientos') &&
+    barcelonaPage.includes('Agencia de Desarrollo Web en Barcelona para empresas'),
   'Barcelona landing metadata must target agency and web development searches with a clear offer.',
 )
 assert(
@@ -79,8 +79,8 @@ const specificLandings = read('src/data/specificLandings.ts')
 assert(
   specificLandings.includes("slug: 'crm-asesoria-energetica'") &&
     specificLandings.includes('En Optinergia entregamos seis módulos en dos semanas.') &&
-    specificLandings.includes("title: 'Automatización de Excel para pymes | doscientos'") &&
-    specificLandings.includes("title: 'Software a medida y ERP para empresas | doscientos'"),
+    specificLandings.includes("title: 'Automatización de Excel para Pymes | Doscientos'") &&
+    specificLandings.includes("title: 'Software a Medida y ERP para Empresas | Doscientos'"),
   'Existing service landings must target CRM energy, Excel automation, and ERP queries.',
 )
 

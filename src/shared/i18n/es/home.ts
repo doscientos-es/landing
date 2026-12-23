@@ -19,9 +19,9 @@ export default {
   ],
   quote: 'Profesionalidad, cercanía y muy buena atención',
   source: 'Reseña de Google',
-  title: 'Software a medida y automatización para pymes | doscientos',
+  title: 'Software a Medida y Automatización para Pymes | Doscientos',
   description:
-    'Software a medida para pymes de Barcelona y el Maresme, desde Premià de Mar. CRM, ERP y automatizaciones con precio cerrado y alcance claro.',
+    'Software a Medida para pymes de Barcelona y el Maresme, desde Premià de Mar. CRM, ERP y automatizaciones con precio cerrado y alcance claro.',
   recent: 'Proyectos recientes',
   all: 'Todos los proyectos',
   work: 'Qué hacemos',

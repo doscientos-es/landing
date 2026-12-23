@@ -1,5 +1,5 @@
 export default {
-  title: 'Projectes i casos reals | doscientos',
+  title: 'Projectes i casos reals | Doscientos',
   description:
     'Descobreix projectes reals de producte digital, automatització i programari a mida: quin era el repte, què vam construir i què va canviar.',
   heading: 'Projectes de l’estudi',
