@@ -1,5 +1,5 @@
 export default {
-  title: 'Contacte: demana una primera trucada gratuïta | Doscientos',
+  title: 'Contacte: Demana una Trucada Gratuïta | Doscientos',
   description:
     'Contacta amb doscientos, estudi de programari a mida a Premià de Mar. Treballem amb empreses del Maresme i de Barcelona i fem reunions presencials amb cita prèvia.',
   heading: 'Parlem del teu projecte',

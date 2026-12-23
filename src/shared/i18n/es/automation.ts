@@ -1,5 +1,5 @@
 export default {
-  title: 'Automatización de Procesos para Pymes en Cataluña | Doscientos',
+  title: 'Automatización de Procesos para Pymes | Doscientos',
   description:
     'Automatización de Procesos para pymes en Cataluña: citas, facturas y renovaciones. Prueba tres ejemplos y pide un diagnóstico gratuito.',
   heading: 'Automatización de procesos para pymes',

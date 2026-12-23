@@ -69,7 +69,7 @@ export const packs: Pack[] = [
       'Hosting incluido',
       'Soporte incluido',
     ],
-    metaTitle: 'Web para barbería desde 290€ | Reservas online y galería | Doscientos',
+    metaTitle: 'Web para Barbería desde 290€ | Doscientos',
     metaDescription:
       'Página web profesional para barberías: reservas con Booksy, galería de trabajos, WhatsApp e Instagram. Desde 290€ + 26€/mes con dominio, hosting y soporte incluidos.',
     heroTitle: 'La web que llena la agenda de tu barbería',
@@ -149,7 +149,7 @@ export const packs: Pack[] = [
       'Hosting incluido',
       'Soporte incluido',
     ],
-    metaTitle: 'Web para restaurante desde 290€ | Carta digital y reservas | Doscientos',
+    metaTitle: 'Web para Restaurante desde 290€ | Doscientos',
     metaDescription:
       'Página web para restaurantes con carta digital, galería de platos, llamada directa, WhatsApp y Google Maps. Desde 290€ + 26€/mes con dominio, hosting y soporte incluidos.',
     heroTitle: 'La carta de tu restaurante, siempre a un toque',
@@ -229,7 +229,7 @@ export const packs: Pack[] = [
       'Hosting incluido',
       'Soporte incluido',
     ],
-    metaTitle: 'Web para gimnasio desde 290€ | Tarifas, horarios y altas | Doscientos',
+    metaTitle: 'Web para Gimnasio desde 290€ | Doscientos',
     metaDescription:
       'Página web para gimnasios y centros deportivos: tarifas, horarios, galería de instalaciones, formulario de alta y WhatsApp. Desde 290€ + 26€/mes con todo incluido.',
     heroTitle: 'La web que convierte curiosos en socios',
@@ -307,7 +307,7 @@ export const packs: Pack[] = [
       'Hosting incluido',
       'Soporte incluido',
     ],
-    metaTitle: 'Web para asesorías y profesionales desde 350€ | Doscientos',
+    metaTitle: 'Web para Asesorías y Profesionales desde 350€ | Doscientos',
     metaDescription:
       'Página web profesional para abogados, asesorías, consultorías y autónomos: página de servicios, formulario de contacto, WhatsApp y Google Maps. Desde 350€ + 34€/mes.',
     heroTitle: 'La web que transmite la confianza que tu cliente busca',
@@ -387,7 +387,7 @@ export const packs: Pack[] = [
       'Hosting incluido',
       'Soporte incluido',
     ],
-    metaTitle: 'Web para clínica desde 350€ | Capta pacientes online | Doscientos',
+    metaTitle: 'Web para Clínica desde 350€ | Doscientos',
     metaDescription:
       'Página web para clínicas y centros de salud: servicios, presentación del equipo, formulario de contacto, WhatsApp y Google Maps. Desde 350€ + 34€/mes con todo incluido.',
     heroTitle: 'La web que ayuda a nuevos pacientes a confiar en tu clínica',

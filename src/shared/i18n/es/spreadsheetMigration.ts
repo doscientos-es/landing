@@ -1,5 +1,5 @@
 export default {
-  title: 'Migrar Excel o Access a una herramienta web | Doscientos',
+  title: 'Migrar Excel o Access a una Herramienta Web | Doscientos',
   description:
     'Modernizamos procesos críticos que dependen de Excel, Access o herramientas antiguas con una migración progresiva y orientada a la continuidad operativa.',
   name: 'Migración de Excel y Access',

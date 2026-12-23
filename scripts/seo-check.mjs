@@ -122,7 +122,7 @@ for (const href of [
 
 const aiReviewPage = read('src/pages/revision-app-ia.astro')
 assert(
-  aiReviewPage.includes('Auditoría de aplicaciones de IA') &&
+  aiReviewPage.includes('Auditoría de Aplicaciones de IA') &&
     aiReviewPage.includes('permisos') &&
     aiReviewPage.includes('privacidad') &&
     aiReviewPage.includes('/contact?subject=') &&

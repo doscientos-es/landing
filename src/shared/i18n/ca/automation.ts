@@ -1,5 +1,5 @@
 export default {
-  title: 'Automatització de processos per a pimes a Catalunya | Doscientos',
+  title: 'Automatització de Processos per a Pimes | Doscientos',
   description:
     'Automatitzem cites, factures i renovacions per a pimes a Catalunya. Prova tres exemples, consulta preus i terminis i demana una diagnosi gratuïta.',
   heading: 'Automatització de processos per a pimes',

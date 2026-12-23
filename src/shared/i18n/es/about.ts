@@ -1,7 +1,7 @@
 import { branding } from '~/config/branding'
 
 export default {
-  title: 'Sobre nosotros | Doscientos, agencia de desarrollo web en Barcelona',
+  title: 'Sobre Nosotros: Estudio de Software en BCN | Doscientos',
   description:
     'doscientos es una agencia de desarrollo web y automatización en Barcelona formada por ingenieros con más de 5 años de experiencia en producto. Precio cerrado y entrega en 6 semanas.',
   heading: 'Somos Pol y Gerard',

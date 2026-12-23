@@ -1048,7 +1048,7 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'software-empresas-de-servicios',
     label: 'Software para empresas de servicios',
-    title: 'Software para Empresas de Servicios con Técnicos en Calle | Doscientos',
+    title: 'Software para Empresas de Servicios y Técnicos | Doscientos',
     description:
       'Software para empresas de servicios con técnicos en calle: presupuestos, trabajos, partes, facturación y cobros en un solo sistema. Estándar con Menos Líos o a medida cuando tu proceso tiene reglas propias.',
     eyebrow: 'Software para empresas de servicios',

@@ -1,4 +1,4 @@
-﻿---
+---
 import { ArrowUpRight } from "@lucide/astro";
 import { getCollection, render } from "astro:content";
 import BlogCTA from "~/components/blog/BlogCTA.astro";
@@ -56,13 +56,15 @@ const modifiedTime = post.data.updatedDate
     : post.data.updatedDate
   : publishedTime;
 
+const withBrand = (value: string) =>
+  /\|\s*Doscientos$/.test(value) ? value : `${value} | Doscientos`;
 const ctaVariant: BlogCtaVariant =
   commercialBlogCtaBySlug[post.id] ?? "diagnostic";
 ---
 
 <MainLayout
-  title={post.data.title}
-  description={post.data.description}
+  title={withBrand(post.data.seoTitle ?? post.data.title)}
+  description={post.data.seoDescription ?? post.data.description}
   type="article"
   article={{
     publishedTime,

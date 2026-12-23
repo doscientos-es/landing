@@ -19,7 +19,7 @@ export default {
   ],
   quote: 'Professionalitat, proximitat i molt bona atenció',
   source: 'Ressenya de Google',
-  title: 'Programari a mida i automatització per a pimes | Doscientos',
+  title: 'Programari a Mida i Automatització per a Pimes | Doscientos',
   description:
     'Fem programari a mida per a pimes de Barcelona i el Maresme des de Premià de Mar. CRM, ERP i automatitzacions amb preu i abast pactats.',
   recent: 'Projectes recents',

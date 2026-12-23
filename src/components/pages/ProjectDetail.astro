@@ -36,7 +36,8 @@ const publishedTime =
     : project.data.endedAt;
 
 // SEO: title y meta description optimizados con fallback al contenido base
-const seoTitle = (translated ? translated.seoTitle : project.data.seoTitle) ?? `${title} | Doscientos`;
+const rawSeoTitle = (translated ? translated.seoTitle : project.data.seoTitle) ?? title;
+const seoTitle = /\|\s*Doscientos$/.test(rawSeoTitle) ? rawSeoTitle : `${rawSeoTitle} | Doscientos`;
 const metaDescription = (translated ? translated.metaDescription : project.data.metaDescription) ?? summary;
 const { timeline, timelineUnit } = project.data;
 const units = timelineUnit === "semana" ? t.week : t.month;
