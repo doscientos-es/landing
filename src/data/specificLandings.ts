@@ -71,7 +71,7 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'crm-renovaciones',
     label: 'CRM de renovaciones',
-    title: 'CRM de renovaciones para pymes | doscientos',
+    title: 'CRM de Renovaciones para Pymes | Doscientos',
     description:
       'CRM a medida para controlar contratos, vencimientos, incidencias y seguimiento comercial. Evita renovaciones perdidas con una cola de trabajo clara.',
     eyebrow: 'Contratos, vencimientos y seguimiento',
@@ -177,11 +177,11 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'automatizar-excel',
     label: 'Automatizar Excel',
-    title: 'Automatización de Excel para pymes | doscientos',
+    title: 'Automatización de Excel para Pymes | Doscientos',
     description:
-      'Convertimos hojas de cálculo críticas en sistemas internos, automatizaciones y paneles de control para que tu equipo deje de copiar datos a mano.',
+      'Automatización de Excel para pymes: convertimos hojas críticas en sistemas internos y paneles de control. Deja de copiar datos a mano y pide diagnóstico.',
     eyebrow: 'Excel infinito, menos trabajo manual',
-    heroTitle: 'Tu empresa ya no debería',
+    heroTitle: 'Automatización de Excel: tu empresa ya no debería',
     heroHighlight: 'operar desde el Excel bueno',
     heroDescription:
       'Si una hoja decide ventas, operaciones, cobros o seguimiento, no necesitas otro parche. Necesitas convertir ese proceso en un sistema fiable, con responsables, avisos y datos claros.',
@@ -283,12 +283,12 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'software-administradores-fincas',
     label: 'Administradores de fincas',
-    title: 'Software para administradores de fincas | doscientos',
+    title: 'Software para Administradores de Fincas | Doscientos',
     description:
-      'Sistemas internos para administradores de fincas: incidencias, propietarios, proveedores, documentos, avisos y seguimiento en una fuente de verdad.',
+      'Software para Administradores de Fincas: incidencias, propietarios, proveedores, documentos, avisos y seguimiento en una fuente de verdad.',
     eyebrow: 'Fincas, incidencias y documentación',
-    heroTitle: 'Menos WhatsApp perdido',
-    heroHighlight: 'más control de cada finca',
+    heroTitle: 'Software para administradores de fincas:',
+    heroHighlight: 'menos WhatsApp perdido y más control',
     heroDescription:
       'Creamos software interno para que el equipo vea incidencias, documentos, proveedores, propietarios y tareas pendientes sin depender de hilos infinitos.',
     primaryCta: 'Diagnosticar mi operativa',
@@ -402,11 +402,11 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'crm-asesoria-energetica',
     label: 'CRM asesoría energética',
-    title: 'CRM para asesorías energéticas | doscientos',
+    title: 'CRM para el Sector Energético y Asesorías | Doscientos',
     description:
-      'CRM a medida para asesorías energéticas: clientes, CUPS, contratos, renovaciones, incidencias, documentos y seguimiento comercial.',
+      'CRM a Medida para el Sector Energético y Asesorías Energéticas: clientes, CUPS, contratos, renovaciones, incidencias y seguimiento comercial.',
     eyebrow: 'Energía, contratos y renovaciones',
-    heroTitle: 'Un CRM para asesorías energéticas',
+    heroTitle: 'Un CRM para el sector energético y asesorías',
     heroHighlight: 'que viven entre contratos y vencimientos',
     heroDescription:
       'Centralizamos clientes, contratos, CUPS, renovaciones, incidencias y documentos para que cada comercial sepa qué toca hacer hoy. En Optinergia entregamos seis módulos en dos semanas.',
@@ -506,7 +506,7 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'automatizacion-empresas-servicios',
     label: 'Empresas de servicios',
-    title: 'Automatización para empresas de servicios | doscientos',
+    title: 'Automatización para Empresas de Servicios | Doscientos',
     description:
       'Automatizamos presupuestos, partes de trabajo, avisos, documentos, seguimiento y reporting para empresas de servicios que operan a mano.',
     eyebrow: 'Servicios, operaciones y seguimiento',
@@ -612,11 +612,11 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'crm-a-medida',
     label: 'CRM a medida',
-    title: 'CRM a medida para empresas de servicios | Doscientos',
+    title: 'CRM a Medida y Personalizado para Empresas | Doscientos',
     description:
-      'CRM a medida para ordenar clientes, oportunidades, tareas y documentos cuando un CRM estándar ya no encaja con tu forma de trabajar.',
+      'CRM a Medida para ordenar clientes, oportunidades, tareas y documentos cuando un CRM estándar ya no encaja con tu forma de trabajar.',
     eyebrow: 'Clientes, operaciones y siguiente acción',
-    heroTitle: 'Un CRM que entiende',
+    heroTitle: 'CRM a medida: un CRM que entiende',
     heroHighlight: 'cómo trabaja tu empresa',
     heroDescription:
       'Construimos el espacio de trabajo que falta entre el Excel, el email y las herramientas que el equipo ya utiliza. Con contexto, responsables y una siguiente acción clara.',
@@ -780,7 +780,7 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'software-a-medida-para-empresas',
     label: 'Software a medida para empresas',
-    title: 'Software a medida y ERP para empresas | doscientos',
+    title: 'Software a Medida y ERP para Empresas | Doscientos',
     description:
       'Desarrollamos software a medida y módulos ERP para empresas que necesitan conectar su operación sin imponer herramientas genéricas.',
     eyebrow: 'Producto digital y operación interna',
@@ -914,7 +914,7 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'migracion-excel-access',
     label: 'Migración de Excel y Access',
-    title: 'De Excel y Access a un software a medida, sin parar tu empresa | Doscientos',
+    title: 'De Excel y Access a un Software a Medida, sin Parar tu Empresa | Doscientos',
     description:
       'Modernizamos procesos críticos que dependen de Excel, Access o herramientas antiguas con una migración progresiva y orientada a la continuidad operativa.',
     eyebrow: 'Modernización sin apagar la operación',
@@ -1048,9 +1048,9 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'software-empresas-de-servicios',
     label: 'Software para empresas de servicios',
-    title: 'Software para empresas de servicios con técnicos en calle | Doscientos',
+    title: 'Software para Empresas de Servicios y Técnicos | Doscientos',
     description:
-      'Software para empresas de servicios con técnicos en calle: presupuestos, trabajos, partes, facturación y cobros en un solo sistema. Estándar con Menos Líos o a medida cuando tu proceso tiene reglas propias.',
+      'Software para Empresas de Servicios con técnicos en calle: presupuestos, partes, facturación y cobros en un solo sistema. Menos Líos o a medida.',
     eyebrow: 'Software para empresas de servicios',
     heroTitle: 'Tu empresa de servicios',
     heroHighlight: 'sin papeles ni WhatsApp suelto',

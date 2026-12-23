@@ -1,7 +1,7 @@
 export default {
   heading: 'Software propio',
   description:
-    'Herramientas desarrolladas por Doscientos para resolver necesidades concretas de software de negocio.',
+    'Software Propio de Doscientos: herramientas desarrolladas por nosotros para resolver necesidades concretas de software de negocio. Descubre y prueba.',
   audit: {
     description:
       'Una librería TypeScript para registrar cambios y acciones de negocio. Permite consultar quién cambió una tarifa o reasignó un pedido, cuándo ocurrió y qué campos cambiaron.',

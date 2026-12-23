@@ -37,7 +37,7 @@ assert(
 const homePage = read('src/components/pages/Home.astro')
 const spanishHomeCopy = read('src/shared/i18n/es/home.ts')
 assert(
-  spanishHomeCopy.includes('Software a medida y automatización para pymes | doscientos'),
+  spanishHomeCopy.includes('Software a Medida y Automatización para Pymes | Doscientos'),
   'Homepage title must describe the primary services and audience.',
 )
 assert(
@@ -52,8 +52,8 @@ assert(
 
 const barcelonaPage = read('src/pages/desarrollo-web-barcelona.astro')
 assert(
-  barcelonaPage.includes('Agencia de desarrollo web en Barcelona | doscientos') &&
-    barcelonaPage.includes('Agencia de desarrollo web en Barcelona para empresas'),
+  barcelonaPage.includes('Agencia de Desarrollo Web en Barcelona | Doscientos') &&
+    barcelonaPage.includes('Agencia de Desarrollo Web en Barcelona para empresas'),
   'Barcelona landing metadata must target agency and web development searches with a clear offer.',
 )
 assert(
@@ -79,8 +79,8 @@ const specificLandings = read('src/data/specificLandings.ts')
 assert(
   specificLandings.includes("slug: 'crm-asesoria-energetica'") &&
     specificLandings.includes('En Optinergia entregamos seis módulos en dos semanas.') &&
-    specificLandings.includes("title: 'Automatización de Excel para pymes | doscientos'") &&
-    specificLandings.includes("title: 'Software a medida y ERP para empresas | doscientos'"),
+    specificLandings.includes("title: 'Automatización de Excel para Pymes | Doscientos'") &&
+    specificLandings.includes("title: 'Software a Medida y ERP para Empresas | Doscientos'"),
   'Existing service landings must target CRM energy, Excel automation, and ERP queries.',
 )
 
@@ -111,7 +111,7 @@ assert(
 
 const commercialRoutes = read('src/data/commercialRoutes.ts')
 for (const href of [
-  '/diagnostico-procesos',
+  '/diagnostico',
   '/automatizacion-procesos',
   '/automatizar-excel',
   '/crm-renovaciones',
@@ -122,7 +122,7 @@ for (const href of [
 
 const aiReviewPage = read('src/pages/revision-app-ia.astro')
 assert(
-  aiReviewPage.includes('Auditoría de aplicaciones de IA') &&
+  aiReviewPage.includes('Auditoría de Aplicaciones de IA') &&
     aiReviewPage.includes('permisos') &&
     aiReviewPage.includes('privacidad') &&
     aiReviewPage.includes('/contact?subject=') &&
@@ -136,7 +136,7 @@ assert(
   'sitemap.xml.ts must use the shared commercial route registry.',
 )
 assert(
-  sitemap.includes("route.href !== '/diagnostico-procesos'"),
+  sitemap.includes("route.href !== '/diagnostico'"),
   'sitemap.xml.ts must avoid duplicating the diagnostic route.',
 )
 

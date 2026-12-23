@@ -16,6 +16,26 @@
       "permanent": true
     },
     {
+      "source": "/diagnostico-procesos",
+      "destination": "/diagnostico",
+      "statusCode": 301
+    },
+    {
+      "source": "/trabaja-con-nosotros",
+      "destination": "/jobs",
+      "statusCode": 301
+    },
+    {
+      "source": "/careers",
+      "destination": "/jobs",
+      "statusCode": 301
+    },
+    {
+      "source": "/carrer",
+      "destination": "/jobs",
+      "statusCode": 301
+    },
+    {
       "source": "/presentaci%C3%B3n",
       "destination": "/presentacion",
       "permanent": true

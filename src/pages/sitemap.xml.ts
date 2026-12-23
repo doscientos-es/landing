@@ -3,13 +3,11 @@ import { execFileSync } from 'node:child_process'
 import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'
 
-import changelog from '~/data/changelog.json'
 import { commercialRoutes } from '~/data/commercialRoutes'
 import { packs } from '~/data/packs'
 import { projectPath } from '~/features/projects/model/project-paths'
 import { publishedProjectTranslations } from '~/features/projects/model/project-translations'
 import { locales, pages, spanish } from '~/shared/i18n/routes'
-import { getResourceCategories, resourceCategories } from '~/shared/lib/resourceCategories'
 
 // Fecha de fallback cuando no hay historial git disponible (clones superficiales)
 const FALLBACK_DATE = '2025-01-01'
@@ -69,21 +67,6 @@ export const GET: APIRoute = async ({ site }) => {
     }
   })
 
-  const resourceCategoryUrls = resourceCategories.map((category) => {
-    const lastmods = blogPosts
-      .filter((post) =>
-        getResourceCategories(post.data.tags).some(({ slug }) => slug === category.slug),
-      )
-      .map((post) => (post.data.updatedDate ?? post.data.publishDate).toISOString().split('T')[0])
-
-    return {
-      url: `recursos/tags/${category.slug}`,
-      priority: '0.5',
-      changefreq: 'monthly',
-      lastmod: maxDate(lastmods, FALLBACK_DATE),
-    }
-  })
-
   // Generar URLs de packs — lastmod = último cambio en los datos de packs
   const packsDataLastmod = gitLastmod('src/data/packs.ts')
   const packUrls = packs.map((pack) => ({
@@ -98,7 +81,7 @@ export const GET: APIRoute = async ({ site }) => {
     FALLBACK_DATE,
   )
   const commercialRouteUrls = commercialRoutes
-    .filter((route) => route.href !== '/diagnostico-procesos')
+    .filter((route) => route.href !== '/diagnostico')
     .map((route) => ({
       url: route.href.replace(/^\//, ''),
       priority: route.priority === 'primary' ? '0.95' : '0.9',
@@ -198,19 +181,6 @@ export const GET: APIRoute = async ({ site }) => {
       changefreq: 'monthly',
     },
     {
-      url: 'marca',
-      source: 'src/pages/marca.astro',
-      priority: '0.6',
-      changefreq: 'monthly',
-    },
-    {
-      url: 'changelog',
-      source: 'src/pages/changelog.astro',
-      priority: '0.5',
-      changefreq: 'monthly',
-      lastmod: changelog.releases[0]?.date,
-    },
-    {
       url: 'open-source',
       source: 'src/pages/open-source.astro',
       priority: '0.7',
@@ -267,30 +237,6 @@ export const GET: APIRoute = async ({ site }) => {
       changefreq: 'monthly',
       lastmod: packsDataLastmod,
     },
-    {
-      url: 'legal',
-      source: 'src/pages/legal.astro',
-      priority: '0.3',
-      changefreq: 'yearly',
-    },
-    {
-      url: 'terminos',
-      source: 'src/pages/terminos.astro',
-      priority: '0.3',
-      changefreq: 'yearly',
-    },
-    {
-      url: 'privacy',
-      source: 'src/pages/privacy.astro',
-      priority: '0.3',
-      changefreq: 'yearly',
-    },
-    {
-      url: 'cookies',
-      source: 'src/pages/cookies.astro',
-      priority: '0.3',
-      changefreq: 'yearly',
-    },
   ].map((page) => ({
     ...page,
     lastmod: page.lastmod ?? gitLastmod(page.source),
@@ -320,7 +266,6 @@ export const GET: APIRoute = async ({ site }) => {
       lastmod: translation.filePath ? gitLastmod(translation.filePath) : FALLBACK_DATE,
     })),
     ...blogUrls,
-    ...resourceCategoryUrls,
     ...packUrls,
   ]
 

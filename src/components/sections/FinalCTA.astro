@@ -7,7 +7,7 @@ const t=await getShell(locale.code);
 import { ArrowUpRight } from "@lucide/astro";
 ---
 <section id="final-cta" class="mx-auto w-[90%] max-w-[1200px] py-16 md:py-24 flex flex-wrap items-center justify-between gap-8">
-  <h2 class="text-balance text-[clamp(2.6rem,5.6vw,5rem)] max-w-[11em] leading-[1.04] tracking-[-.06em] font-medium">{t.question}</h2>
+  <p class="font-heading text-balance text-[clamp(2.6rem,5.6vw,5rem)] max-w-[11em] leading-[1.04] tracking-[-.05em] font-medium">{t.question}</p>
   <a href={contactPath(locale,"footer")} class="inline-flex items-center gap-6 rounded-full bg-foreground text-background px-6 min-h-14 font-medium hover:bg-primary transition-colors">
     {t.talk} <ArrowUpRight aria-hidden="true" class="size-5"/>
   </a>

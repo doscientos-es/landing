@@ -69,9 +69,9 @@ export const packs: Pack[] = [
       'Hosting incluido',
       'Soporte incluido',
     ],
-    metaTitle: 'Web para barbería desde 290€ | Reservas online y galería | doscientos',
+    metaTitle: 'Web para Barbería desde 290€ | Doscientos',
     metaDescription:
-      'Página web profesional para barberías: reservas con Booksy, galería de trabajos, WhatsApp e Instagram. Desde 290€ + 26€/mes con dominio, hosting y soporte incluidos.',
+      'Web para Barbería con reservas Booksy, galería de trabajos, WhatsApp e Instagram. Desde 290€ + 26€/mes con dominio, hosting y soporte incluidos.',
     heroTitle: 'La web que llena la agenda de tu barbería',
     heroSubtitle:
       'Una página rápida y profesional que convierte visitas en reservas, conectada a tu sistema de citas.',
@@ -149,9 +149,9 @@ export const packs: Pack[] = [
       'Hosting incluido',
       'Soporte incluido',
     ],
-    metaTitle: 'Web para restaurante desde 290€ | Carta digital y reservas | doscientos',
+    metaTitle: 'Web para Restaurante desde 290€ | Doscientos',
     metaDescription:
-      'Página web para restaurantes con carta digital, galería de platos, llamada directa, WhatsApp y Google Maps. Desde 290€ + 26€/mes con dominio, hosting y soporte incluidos.',
+      'Web para Restaurantes con carta digital, galería de platos, llamada directa, WhatsApp y Google Maps. Desde 290€ + 26€/mes con hosting y soporte.',
     heroTitle: 'La carta de tu restaurante, siempre a un toque',
     heroSubtitle:
       'Una web rápida con tu carta digital, fotos que abren el apetito y contacto directo para reservar mesa.',
@@ -229,9 +229,9 @@ export const packs: Pack[] = [
       'Hosting incluido',
       'Soporte incluido',
     ],
-    metaTitle: 'Web para gimnasio desde 290€ | Tarifas, horarios y altas | doscientos',
+    metaTitle: 'Web para Gimnasio desde 290€ | Doscientos',
     metaDescription:
-      'Página web para gimnasios y centros deportivos: tarifas, horarios, galería de instalaciones, formulario de alta y WhatsApp. Desde 290€ + 26€/mes con todo incluido.',
+      'Web para Gimnasios y centros deportivos: tarifas, horarios, galería, formulario de alta y WhatsApp. Desde 290€ + 26€/mes con todo incluido.',
     heroTitle: 'La web que convierte curiosos en socios',
     heroSubtitle:
       'Tarifas claras, horarios al día y un formulario de alta directo para captar socios sin fricción.',
@@ -307,9 +307,9 @@ export const packs: Pack[] = [
       'Hosting incluido',
       'Soporte incluido',
     ],
-    metaTitle: 'Web para asesorías y profesionales desde 350€ | doscientos',
+    metaTitle: 'Web para Asesorías y Profesionales desde 350€ | Doscientos',
     metaDescription:
-      'Página web profesional para abogados, asesorías, consultorías y autónomos: página de servicios, formulario de contacto, WhatsApp y Google Maps. Desde 350€ + 34€/mes.',
+      'Web para Abogados, asesorías y autónomos: servicios, formulario de contacto, WhatsApp y Google Maps. Desde 350€ + 34€/mes con todo incluido.',
     heroTitle: 'La web que transmite la confianza que tu cliente busca',
     heroSubtitle:
       'Una presencia online seria y clara que explica tus servicios y convierte visitas en consultas.',
@@ -387,9 +387,9 @@ export const packs: Pack[] = [
       'Hosting incluido',
       'Soporte incluido',
     ],
-    metaTitle: 'Web para clínica desde 350€ | Capta pacientes online | doscientos',
+    metaTitle: 'Web para Clínica desde 350€ | Doscientos',
     metaDescription:
-      'Página web para clínicas y centros de salud: servicios, presentación del equipo, formulario de contacto, WhatsApp y Google Maps. Desde 350€ + 34€/mes con todo incluido.',
+      'Web para Clínicas y centros de salud: servicios, equipo, formulario, WhatsApp y Google Maps. Desde 350€ + 34€/mes con todo incluido. Pide la tuya.',
     heroTitle: 'La web que ayuda a nuevos pacientes a confiar en tu clínica',
     heroSubtitle:
       'Una presencia clara y cercana que explica tus tratamientos, presenta a tu equipo y facilita pedir cita.',

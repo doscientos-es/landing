@@ -61,6 +61,8 @@ const blog = defineCollection({
     z.object({
       title: z.string(),
       description: z.string(),
+      seoTitle: z.string().optional(),
+      seoDescription: z.string().optional(),
       publishDate: z.string().transform((str) => new Date(str)),
       updatedDate: z
         .string()

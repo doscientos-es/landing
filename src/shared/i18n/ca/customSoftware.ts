@@ -1,5 +1,5 @@
 export default {
-  title: 'Programari a mida per a empreses | Doscientos',
+  title: 'Programari a Mida per a Empreses | Doscientos',
   description:
     'Creem eines internes i productes digitals per a empreses que volen resoldre un procés concret sense obligar l’equip a adaptar-se a un programa genèric.',
   name: 'Programari a mida per a empreses',

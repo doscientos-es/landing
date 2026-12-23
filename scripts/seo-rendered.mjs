@@ -23,6 +23,15 @@ for (const file of files) {
     description && !descriptions.has(description),
     'Missing or repeated description on ' + route,
   )
+  assert.ok(title.length <= 60, `Title over 60 characters (${title.length}) on ${route}: ${title}`)
+  assert.ok(
+    title.endsWith(' | Doscientos'),
+    `Title must end with " | Doscientos" on ${route}: ${title}`,
+  )
+  assert.ok(
+    description.length >= 110 && description.length <= 155,
+    `Description must be 110-155 characters (${description.length}) on ${route}`,
+  )
   titles.add(title)
   descriptions.add(description)
   const lang = head.match(/<html lang="([^"]+)"/)?.[1]
@@ -49,6 +58,9 @@ for (const file of files) {
 
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url)
+const offerHead = readFileSync('dist/349/index.html', 'utf8').split('</head>')[0]
+assert.match(offerHead, /<meta name="robots" content="noindex, follow"/i)
+assert.ok(!urls.includes(origin + '/349'), 'The shareable offer must stay out of the sitemap')
 assert.ok(indexable.size)
 assert.deepEqual(urls.sort(), [...canonicalByRoute.values()].sort())
 for (const [es, ca] of [

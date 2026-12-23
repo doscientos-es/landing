@@ -1,5 +1,5 @@
 export default {
-  title: 'Migra d’Excel o Access a una eina web | Doscientos',
+  title: 'Migra d’Excel o Access a una Eina Web | Doscientos',
   description:
     'Modernitzem els processos crítics que depenen d’Excel, Access o eines antigues. Fem la migració per fases perquè pugueu continuar treballant.',
   name: 'Migració d’Excel i Access',
