@@ -18,7 +18,7 @@ describe('tarjetas de contacto', () => {
     expect(contacts).toHaveLength(branding.team.length)
     const expectedContacts = [
       { name: 'Pol (doscientos)', phone: '+34624140151' },
-      { name: 'Gerard (doscientos)', phone: '+34671171525' },
+      { name: 'Gerard (doscientos)', phone: '+34685282020' },
     ]
     expect(contacts).toHaveLength(expectedContacts.length)
     for (const [index, member] of branding.team.entries()) {
