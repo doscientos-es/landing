@@ -1,52 +1,15 @@
 ---
-import {route} from "~/shared/i18n/routes";
-import {getHome} from "~/shared/i18n/content";
-const {locale}=route(Astro.url);
-const t=await getHome(locale.code);
-
-import { ArrowUpRight } from "@lucide/astro";
-
-interface Props {
-  diagnosticHref: string;
-  bookingHref: string;
-  home?: boolean;
-  bookingPlacement?: string;
-  bookingRef?: string;
-}
-
-const {
-  diagnosticHref,
-  bookingHref,
-  home = false,
-  bookingPlacement = home ? "home_hero" : undefined,
-  bookingRef = home ? "home-hero" : undefined,
-} = Astro.props;
+import { route, contactPath } from "~/shared/i18n/routes";
+import { getHome } from "~/shared/i18n/content";
+const { locale } = route(Astro.url);
+const t = await getHome(locale.code);
 ---
 
 <a
-  data-diagnostic-link href={diagnosticHref}
-  id={home ? "hero-cta-primary" : undefined}
-  class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary sm:w-auto"
+  data-contact-link
+  href={contactPath(locale, "home-hero") + "#formulario"}
+  id="hero-cta-primary"
+  class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
 >
-
   {t.cta}
-</a>
-<a
-  href={bookingHref}
-  id={home ? "hero-cta-secondary" : undefined}
-  data-cal-booking={bookingPlacement ? true : undefined}
-  data-cal-booking-placement={bookingPlacement}
-  data-cal-booking-ref={bookingRef}
-  class:list={[
-    "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-5 py-3 text-sm font-medium transition-colors",
-    home
-      ? "text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:underline"
-      : "border border-muted text-foreground hover:bg-muted/50",
-  ]}
-  target="_blank"
-  rel="noopener noreferrer"
->
-  {t.video}
-  <ArrowUpRight class="size-3.5 shrink-0" aria-hidden="true" />
-  <span class="sr-only">{t.newTab}</span>
 </a>

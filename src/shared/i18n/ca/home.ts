@@ -103,8 +103,6 @@ export default {
   to: 'Per a',
   subject: 'Assumpte',
   you: 'Tu',
-  cta: 'Demana una diagnosi gratuïta',
-  newTab: '(s’obre en una pestanya nova)',
-  video: 'Reserva una videotrucada',
+  cta: 'Explica’ns el teu projecte',
   clients: 'Clients de doscientos',
 } satisfies typeof import('../es/home').default
