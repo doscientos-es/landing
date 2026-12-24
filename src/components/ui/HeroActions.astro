@@ -37,7 +37,12 @@ const {
   data-cal-booking={bookingPlacement ? true : undefined}
   data-cal-booking-placement={bookingPlacement}
   data-cal-booking-ref={bookingRef}
-  class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-muted px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted/50"
+  class:list={[
+    "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-5 py-3 text-sm font-medium transition-colors",
+    home
+      ? "text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:underline"
+      : "border border-muted text-foreground hover:bg-muted/50",
+  ]}
   target="_blank"
   rel="noopener noreferrer"
 >
