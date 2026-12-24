@@ -4,10 +4,9 @@ import ArrowDown from '@lucide/astro/icons/arrow-down'
 import Plus from '@lucide/astro/icons/plus'
 import { Image } from 'astro:assets'
 import team from '~/assets/media/branding/team/team1-2.webp'
-import store from '~/assets/media/projects/cash-movil-canarias/thumbnail.webp'
+import kacheEnvios from '~/assets/media/projects/kache-envios/thumbnail.avif'
 import ClientsCarousel from '~/components/sections/ClientsCarousel.astro'
 import { brandTokenStyle, loadPublishedBrandTokens } from '~/config/brand-kit'
-import { testimonials } from '~/data/testimonials'
 import MainLayout from '~/layouts/MainLayout.astro'
 
 const brandStyle = brandTokenStyle(await loadPublishedBrandTokens())
@@ -19,7 +18,6 @@ const plans = [
     price: 349,
     hours: 1,
     work: 'ajustes',
-    extra: 75,
     goal: 'Para centralizar tus pedidos y mantener la aplicación al día.',
     changes: 'Filtros, campos y formularios',
     followUp: 'Revisión mensual de 30 minutos',
@@ -30,7 +28,6 @@ const plans = [
     price: 749,
     hours: 5,
     work: 'mejoras',
-    extra: 65,
     goal: 'Para automatizar tareas y añadir funciones a medida que creces.',
     changes: 'Nuevas funciones y automatizaciones',
     followUp: 'Seguimiento mensual',
@@ -39,11 +36,9 @@ const plans = [
   },
   {
     name: 'Equipo técnico',
-    price: 1495,
-    hours: 100,
-    work: 'cambios',
-    upTo: true,
-    extra: 55,
+    price: 1700,
+    hours: 40,
+    unlimitedChanges: true,
     goal: 'Para desarrollar nuevas funciones y conectar sistemas con apoyo semanal.',
     changes: 'Funciones, módulos e integraciones',
     followUp: 'Seguimiento semanal',
@@ -80,7 +75,6 @@ const steps = [
     text: 'Construimos la aplicación y repetimos el proceso con quienes la van a usar. Una vez en marcha, revisamos juntos qué mejorar en cada reunión de seguimiento.',
   },
 ]
-const customer = testimonials.find(({ href }) => href === '/projects/cash-movil-canarias')
 const faqs = [
   {
     question: '¿Qué incluye la cuota desde el primer día?',
@@ -95,12 +89,12 @@ const faqs = [
     answer: 'No. Cada mes tienes 30 minutos para revisar con nosotros qué funciona y qué conviene cambiar. Si lo prefieres, lo vemos por mensaje. La hora de ajustes queda entera para hacer los cambios.',
   },
   {
-    question: '¿Cómo funciona el seguimiento de Equipo técnico?',
-    answer: `Cada semana revisamos contigo los avances y decidimos qué desarrollar a continuación. Dispones de hasta ${plans[2].hours} horas de cambios al mes para añadir funciones, crear módulos o conectar la aplicación con otras herramientas.`,
+    question: '¿Qué significa «cambios ilimitados» en Equipo técnico?',
+    answer: `Puedes pedir tantos cambios como necesites. El plan cubre hasta ${plans[2].hours} horas de trabajo al mes entre todas las solicitudes. Cada semana revisamos contigo los avances y decidimos qué cambios hacer primero.`,
   },
   {
     question: '¿Qué pasa si una mejora requiere más horas?',
-    answer: 'Primero estimamos el trabajo. Puedes dividirlo en fases o aprobar horas adicionales al precio de tu plan. Si pides algo fuera del alcance, te damos un presupuesto antes de hacerlo. Tú decides si seguimos.',
+    answer: 'Podemos dividir la mejora en fases y continuar el mes siguiente. Si necesitas algo fuera del alcance acordado, te enviamos un presupuesto y esperamos tu aprobación antes de empezar.',
   },
   {
     question: '¿Podemos mantener las herramientas que ya usamos?',
@@ -184,10 +178,14 @@ const faqs = [
                 Consultar {plan.name} <ArrowRight size={17} aria-hidden="true" />
               </a>
               <ul role="list">
-                <li><Check aria-hidden="true" size={18} /><strong>{plan.upTo && 'Hasta '}{plan.hours}&nbsp;h de {plan.work} al mes</strong></li>
+                <li>
+                  <Check aria-hidden="true" size={18} />
+                  <strong>{plan.unlimitedChanges
+                    ? `Cambios ilimitados hasta ${plan.hours}\u00a0h al mes`
+                    : `${plan.hours}\u00a0h de ${plan.work} al mes`}</strong>
+                </li>
                 <li><Check aria-hidden="true" size={18} />{plan.changes}</li>
                 <li><Check aria-hidden="true" size={18} />{plan.followUp}</li>
-                <li><Check aria-hidden="true" size={18} />Hora adicional a {euros.format(plan.extra)}</li>
               </ul>
               <div class="example">
                 <p>Ejemplo de mejora</p>
@@ -196,7 +194,7 @@ const faqs = [
             </article>
           ))}
         </div>
-        <p class="terms">Precios sin IVA. Estimamos cada mejora y solo facturamos horas extra con tu aprobación.</p>
+        <p class="terms">Precios sin IVA. Te indicamos cuánto tiempo estimamos para cada mejora y tú decides qué priorizar.</p>
         <div class="included">
           <h3>En todos los planes</h3>
           <ul role="list">
@@ -229,23 +227,18 @@ const faqs = [
         </figure>
       </section>
 
-      {customer && (
-        <section class="split case" aria-labelledby="case-title">
-          <div class="screen">
-            <Image src={store} alt="Tienda de CashMóvil Canarias conectada al inventario" widths={[480, 800, 1100]} sizes="(max-width: 800px) 90vw, 42vw" loading="lazy" />
-          </div>
-          <div>
-            <p class="eyebrow">Caso real · CashMóvil Canarias</p>
-            <h2 id="case-title">Un solo inventario para la tienda y la web</h2>
-            <p>Antes ajustaban las existencias a mano. Ahora, cuando venden un móvil en la tienda, la web refleja el cambio y el equipo puede consultar las reparaciones del cliente en el mismo panel.</p>
-            <figure>
-              <blockquote>«{customer.quote}»</blockquote>
-              <figcaption>{customer.author}</figcaption>
-            </figure>
-            <a class="text-link" href={customer.href}>Ver el proyecto <ArrowUpRight size={17} aria-hidden="true" /></a>
-          </div>
-        </section>
-      )}
+      <section class="split case" aria-labelledby="case-title">
+        <div class="screen">
+          <Image src={kacheEnvios} alt="Portal móvil para las familias y panel de cartas de porte de Kache Envíos" widths={[480, 800, 1200]} sizes="(max-width: 800px) 90vw, 42vw" loading="lazy" />
+        </div>
+        <div>
+          <p class="eyebrow">Caso real · <span translate="no">Kache Envíos</span></p>
+          <h2 id="case-title">El viaje de cada mascota en una sola aplicación</h2>
+          <p>Las familias reservan el transporte y siguen el viaje desde el móvil. Con los datos de la reserva, el equipo de Kache Envíos organiza las recogidas y entregas, prepara la documentación y gestiona el cobro y la factura.</p>
+          <p>Para repetir una ruta, el equipo recupera las paradas guardadas y solo ajusta lo que cambia ese día.</p>
+          <a class="text-link" href="/projects/kache-envios">Ver el proyecto de Kache Envíos <ArrowUpRight size={17} aria-hidden="true" /></a>
+        </div>
+      </section>
 
       <section class="split faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Preguntas frecuentes</h2>
@@ -435,12 +428,10 @@ const faqs = [
   .process figure { position: relative; }
   .process img { width: 100%; aspect-ratio: 1 / 1.04; object-fit: cover; object-position: center 78%; border-radius: calc(var(--radius) * 2); }
   .process figcaption { position: absolute; left: 1.25rem; bottom: 1.25rem; right: 1.25rem; width: fit-content; color: var(--primary); background: var(--primary-foreground); padding: .5rem .85rem; border-radius: var(--radius); font-size: .86rem; font-weight: 530; }
-  .screen { display: flex; align-items: end; padding: 8% 7% 0; aspect-ratio: 1.13; background: var(--soft); border-radius: calc(var(--radius) * 2); overflow: hidden; }
-  .screen img { width: 100%; align-self: flex-start; border-radius: var(--radius); box-shadow: 0 1rem 2.5rem #24331f1a, 0 0 0 1px var(--line); }
+  .screen { background: var(--soft); border-radius: calc(var(--radius) * 2); }
+  .screen img { width: 100%; height: auto; }
   .case h2 + p { margin-top: 1.2rem; }
-  .case figure { padding-left: 1.2rem; margin: 1.8rem 0 1.1rem; border-left: 3px solid var(--accent); }
-  blockquote { font-size: 1.13rem; line-height: 1.5; letter-spacing: -.02em; font-weight: 510; }
-  .case figcaption { color: var(--ink-soft); font-size: .9rem; margin-top: .75rem; }
+  .case p + p { padding-left: 1.2rem; margin: 1.5rem 0 1rem; border-left: 3px solid var(--accent); font-weight: 510; }
   .text-link { color: var(--primary); text-decoration: underline; text-underline-offset: .3em; }
   .text-link:hover { color: var(--foreground); }
   .faq { border-top: 1px solid var(--line); padding-top: var(--gutter); grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); align-items: start; }
@@ -472,7 +463,7 @@ const faqs = [
   @media (max-width: 50rem) {
     .split { grid-template-columns: 1fr; max-width: 35rem; margin-inline: auto; gap: 2rem; }
     .process img { aspect-ratio: 1.15; object-position: center 81%; }
-    .screen { order: 2; aspect-ratio: 1.4; }
+    .screen { order: 2; }
     .faq { gap: 1rem; }
     .offer .lead { max-width: 33rem; }
     .hero { padding-block: 7.1rem 9rem; }
