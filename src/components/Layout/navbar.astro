@@ -3,6 +3,8 @@ import {contactPath, localizedPath, route} from "~/shared/i18n/routes";
 import {getShell} from "~/shared/i18n/content";
 const {locale}=route(Astro.url);
 const contactHref=(ref:string)=>contactPath(locale,ref);
+interface Props { minimal?: boolean }
+const { minimal = false }: Props = Astro.props;
 const t=await getShell(locale.code);
 
 import { ArrowRight, Menu, X } from "@lucide/astro";
@@ -32,6 +34,7 @@ const isActive = (href: string) =>
     <span class="text-xl tracking-tight font-semibold">{branding.name}</span>
   </a>
 
+  {minimal ? <LanguageSelector /> : <>
   <nav
     class="hidden h-11 items-center lg:flex"
     aria-label={t.main}
@@ -74,9 +77,10 @@ const isActive = (href: string) =>
       <ArrowRight class="size-4" aria-hidden="true" />
     </a>
   </div>
+  </>}
 </header>
 
-<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="mobile-menu-title">
+{!minimal && <dialog id="mobile-menu" class="mobile-menu" aria-labelledby="mobile-menu-title">
   <div class="mx-auto flex min-h-full w-full max-w-md flex-col gap-6 py-6">
     <div class="flex items-center justify-between gap-4 border-b border-muted pb-3">
       <p id="mobile-menu-title" class="font-heading tracking-tighter text-xl font-semibold">Menú</p>
@@ -117,7 +121,7 @@ const isActive = (href: string) =>
       <LanguageSelector placement="menu" />
     </div>
   </div>
-</dialog>
+</dialog>}
 
 <script>
   let cleanupNavbar: (() => void) | undefined;
@@ -133,10 +137,10 @@ const isActive = (href: string) =>
     if (!menu || !menuButton) return;
 
     const controller = new AbortController();
-    for(const link of document.querySelectorAll<HTMLAnchorElement>("[data-diagnostic-link]")){
+    for(const link of document.querySelectorAll<HTMLAnchorElement>("[data-contact-link]")){
       const params=new URLSearchParams(link.search)
       for(const [key,value] of new URLSearchParams(location.search)){
-        if(/^utm_|^(gclid|fbclid|msclkid)$/.test(key))params.set(key,value)
+        if(/^utm_|^(gclid|fbclid|msclkid|internal_traffic)$/.test(key))params.set(key,value)
       }
       link.search=params.toString()
     }

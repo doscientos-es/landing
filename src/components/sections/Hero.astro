@@ -9,7 +9,6 @@ import { Check, FileText } from "@lucide/astro";
 import Folder from "@lucide/astro/icons/folder";
 import PencilLine from "@lucide/astro/icons/pencil-line";
 import { copy } from "~/shared/lib/copy";
-import { branding } from "~/config/branding";
 import HeroActions from "~/components/ui/HeroActions.astro";
 
 const { hero } = copy;
@@ -92,15 +91,11 @@ const chaos = hero.stage.chaos.map((item, i) => ({
       <div
         class="flex flex-col sm:flex-row gap-0 sm:gap-3 justify-center items-center w-full max-w-xs sm:max-w-none"
       >
-        <HeroActions
-          diagnosticHref={locale.routes.diagnostic+"?ref=home-hero"}
-          bookingHref={branding.contact.calCom.bookingUrl}
-          home
-        />
+        <HeroActions />
       </div>
 
       <script is:inline>
-        ["hero-cta-primary", "hero-cta-secondary"].forEach((id) => {
+        ["hero-cta-primary"].forEach((id) => {
           document.getElementById(id)?.addEventListener("click", () => {
             if (window.__DOS_CONSENT?.analytics && "gtag" in window) {
               window.gtag("event", "cta_click", {
@@ -747,7 +742,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     #hero-stage {min-height:268px}
   }
   @media(max-width:767px){
-    #hero{min-height:0;padding:5.75rem 1.15rem 0;gap:1rem}
+    #hero{min-height:0;padding:clamp(6.5rem,15svh,8.25rem) 1.15rem 0;gap:1.25rem}
     .hero-title{max-width:12em;font-size:clamp(2.15rem,10vw,3.7rem);line-height:1.05}
     .hero-subtitle{margin-top:.75rem;line-height:1.45}
     .tide{width:170vw}

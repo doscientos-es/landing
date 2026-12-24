@@ -4,7 +4,7 @@ export default {
   heading: 'Hemos recibido tu solicitud',
   reply:
     'Te contactaremos para hablar de tu proyecto. Si ya tienes clara tu disponibilidad, también puedes reservar una hora ahora.',
-  book: 'Elegir una hora',
+  book: 'Agendar videollamada',
   tab: '(abre una pestaña nueva)',
   home: 'Volver al inicio',
 }

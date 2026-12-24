@@ -1,6 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, MapPin } from "@lucide/astro";
-import ClipboardList from "@lucide/astro/icons/clipboard-list";
+import { ArrowUpRight, MapPin, UserRound } from "@lucide/astro";
 import MessageCircle from "@lucide/astro/icons/message-circle";
 import ContactForm from "~/components/forms/LocalizedForm";
 import { getContact, getForm, getShell } from "~/shared/i18n/content";
@@ -20,7 +19,7 @@ const whatsappHref = buildTrackedWhatsappUrl({
 });
 ---
 
-<MainLayout showFooterCta={false} title={t.title} description={t.description}>
+<MainLayout focusedContact showFooterCta={false} title={t.title} description={t.description}>
   <section class="mx-auto w-full max-w-5xl px-5 pt-24 pb-16 md:pt-36 md:pb-24">
     <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-6">
       <header class="space-y-5 lg:pt-4">
@@ -28,7 +27,7 @@ const whatsappHref = buildTrackedWhatsappUrl({
         <p class="max-w-md text-muted-foreground text-pretty leading-relaxed md:text-lg">{t.intro}</p>
       </header>
 
-      <section id="formulario" aria-label={t.formLabel} class="min-w-0 rounded-2xl border border-muted bg-white p-5 sm:p-8 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+      <section id="formulario" aria-label={t.formLabel} class="scroll-mt-24 min-w-0 rounded-2xl border border-muted bg-white p-5 sm:p-8 lg:col-start-2 lg:row-start-1 lg:row-span-2">
         <ContactForm client:load text={form} language={locale.lead} thanks={locale.routes.thanks} />
       </section>
 
@@ -46,16 +45,9 @@ const whatsappHref = buildTrackedWhatsappUrl({
             <span class="flex-1">{t.chat}</span>
             <ArrowUpRight class="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </a>
-          <a
-            href={locale.routes.diagnostic + "?ref=contact-alternative"}
-            class="group flex min-h-14 items-center gap-3 py-3 text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            <ClipboardList class="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span class="flex-1">
-              {t.diagnostic}
-              <span class="mt-1 block text-xs font-normal leading-relaxed text-muted-foreground">{t.diagnosticIntro}</span>
-            </span>
-            <ArrowRight class="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          <a href="/doscientos.vcf" download="doscientos.vcf" class="group flex min-h-11 items-center gap-3 py-2 text-sm text-muted-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
+            <UserRound class="size-5 shrink-0" aria-hidden="true" />
+            <span>{shell.save}</span>
           </a>
         </div>
 

@@ -8,6 +8,7 @@ import "../styles/studio.css";
 import { getMetadata } from "~/shared/lib/constants";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Layout/footer.astro";
+import ContactFooter from "../components/Layout/ContactFooter.astro";
 import Navbar from "../components/Layout/navbar.astro";
 import AttributionScript from "../components/analytics/AttributionScript.astro";
 import GoogleAnalytics from "../components/analytics/GoogleAnalytics.astro";
@@ -30,6 +31,7 @@ interface Props {
   nativeNavigation?: boolean;
   showFooterCta?: boolean;
   showNavigation?: boolean;
+  focusedContact?: boolean;
   showFooter?: boolean;
   openLegalLinksInNewTab?: boolean;
   type?: "organization" | "website" | "article" | "service" | "project";
@@ -75,6 +77,7 @@ const {
   nativeNavigation,
   showFooterCta = true,
   showNavigation = true,
+  focusedContact = false,
   showFooter = true,
   openLegalLinksInNewTab = false,
   type = "website",
@@ -166,11 +169,11 @@ const {
       {shell.skip}
     </a>
     <ReadingProgress />
-    {showNavigation && <Navbar />}
+    {showNavigation && <Navbar minimal={focusedContact} />}
     <main id="main-content" tabindex="-1" class:list={["flex flex-col w-full gap-20 pb-20", { "studio-page": showNavigation && page!=="home" && page!=="automation" && page!=="contact" }]}>
       <slot />
     </main>
-    {showFooter && <Footer showCta={showFooterCta} />}
+    {showFooter && (focusedContact ? <ContactFooter /> : <Footer showCta={showFooterCta} />)}
     <slot name="footer" />
     <CookieBanner openLegalLinksInNewTab={openLegalLinksInNewTab} />
   </body>
