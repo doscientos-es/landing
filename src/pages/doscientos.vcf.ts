@@ -29,9 +29,9 @@ function foldVCardLine(line: string) {
 
 function createVCard(member: (typeof branding.team)[number]) {
   const address = company.officeAddress
-  const [givenName, ...familyName] = member.name.split(' ')
   const note = [
-    'Teléfono y correo generales de doscientos.',
+    `Nombre completo: ${member.name}`,
+    'Correo general de doscientos.',
     `Perfil: ${member.link}`,
     `LinkedIn: ${branding.social.linkedin}`,
     `Instagram: ${branding.social.instagram}`,
@@ -41,11 +41,11 @@ function createVCard(member: (typeof branding.team)[number]) {
   const lines = [
     'BEGIN:VCARD',
     'VERSION:3.0',
-    `FN:${escapeVCardText(member.name)}`,
-    `N:${escapeVCardText(familyName.join(' '))};${escapeVCardText(givenName)};;;`,
+    `FN:${escapeVCardText(member.contactName)}`,
+    `N:;${escapeVCardText(member.contactName)};;;`,
     `ORG:${escapeVCardText(branding.name)}`,
     `TITLE:${escapeVCardText(member.role)}`,
-    `TEL;TYPE=CELL,WORK:+${branding.contact.whatsapp.number}`,
+    `TEL;TYPE=CELL,WORK:+${member.phone}`,
     `EMAIL;TYPE=INTERNET,WORK:${branding.contact.email}`,
     `URL:${branding.url}`,
     `ADR;TYPE=WORK:;;${[address.streetAddress, address.addressLocality, address.addressRegion, address.postalCode, address.addressCountry].map(escapeVCardText).join(';')}`,
