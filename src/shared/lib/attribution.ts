@@ -1,3 +1,5 @@
+import { branding } from '~/config/branding'
+
 import { route, routePath } from '../i18n/routes'
 import { createRandomId } from './random-id'
 
@@ -383,7 +385,7 @@ export function buildDirectWhatsappUrl(trackingHref: string): string | null {
     const url = new URL(trackingHref)
     if (!url.pathname.endsWith('/api/public/whatsapp-click')) return null
     const phone = (url.searchParams.get('phone') || '').replace(/\D/g, '')
-    const target = new URL(`https://wa.me/${phone || '34671171525'}`)
+    const target = new URL(`https://wa.me/${phone || branding.contact.whatsapp.number}`)
     const text = url.searchParams.get('text')
     if (text) target.searchParams.set('text', text)
     return target.toString()

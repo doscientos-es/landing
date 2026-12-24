@@ -144,6 +144,11 @@ describe('buildAttributedCalendarBookingUrl', () => {
 })
 
 describe('buildDirectWhatsappUrl', () => {
+  it('uses the same company phone for a missing WhatsApp destination', () => {
+    const result = buildDirectWhatsappUrl('https://app.example/api/public/whatsapp-click')
+    expect(result).toBe('https://wa.me/34624140151')
+  })
+
   it('removes tracking parameters while preserving the WhatsApp destination and message', () => {
     const result = buildDirectWhatsappUrl(
       'https://app.example/api/public/whatsapp-click?phone=%2B34%20611%20222%20333&text=Hola&visitor_id=visitor',

@@ -1,3 +1,24 @@
+const team = [
+  {
+    name: 'Pol Gubau Amores',
+    contactName: 'Pol (doscientos)',
+    phone: '34624140151',
+    role: 'Director Técnico',
+    bio: 'Ingeniero frontend especializado en producto, diseño de interfaces y arquitectura web. Ha trabajado en equipos de producto de empresas tecnológicas europeas.',
+    image: '/assets/team/pol.avif',
+    link: 'https://www.polgubau.com',
+  },
+  {
+    name: 'Gerard Martínez Alcocer',
+    contactName: 'Gerard (doscientos)',
+    phone: '34671171525',
+    role: 'Director Comercial',
+    bio: 'Ingeniero backend y DevOps con experiencia en startups tecnológicas europeas, migraciones a la nube y sistemas críticos.',
+    image: '/assets/team/gerard.avif',
+    link: 'https://www.linkedin.com/in/gerard-martinez-alcocer/',
+  },
+] as const
+
 export const branding = {
   // Información de marca
   name: 'doscientos',
@@ -6,22 +27,7 @@ export const branding = {
   domain: 'doscientos.es',
   url: 'https://doscientos.es',
 
-  team: [
-    {
-      name: 'Pol Gubau Amores',
-      role: 'Director Técnico',
-      bio: 'Ingeniero frontend especializado en producto, diseño de interfaces y arquitectura web. Ha trabajado en equipos de producto de empresas tecnológicas europeas.',
-      image: '/assets/team/pol.avif',
-      link: 'https://www.polgubau.com',
-    },
-    {
-      name: 'Gerard Martínez Alcocer',
-      role: 'Director Comercial',
-      bio: 'Ingeniero backend y DevOps con experiencia en startups tecnológicas europeas, migraciones a la nube y sistemas críticos.',
-      image: '/assets/team/gerard.avif',
-      link: 'https://www.linkedin.com/in/gerard-martinez-alcocer/',
-    },
-  ],
+  team,
   // Contacto
   contact: {
     calCom: {
@@ -29,7 +35,7 @@ export const branding = {
       path: 'doscientos/30min',
     },
     whatsapp: {
-      number: '34624140151',
+      number: team[0].phone,
       displayNumber: '+34 624 14 01 51',
       defaultMessage:
         'Hola, quiero saber más sobre las soluciones de automatización, IA y desarrollo web que ofrecéis.',
