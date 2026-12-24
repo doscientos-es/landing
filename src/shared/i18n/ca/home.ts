@@ -90,9 +90,8 @@ export default {
     },
   ],
   faq: 'Preguntes freqüents',
-  headline: 'Programari a mida per treballar a la teva manera',
-  subtitle:
-    'Torneu a teclejar comandes per quadrar factures? Connectem les eines del teu equip perquè no hàgiu de buscar informació entre correus i fulls de càlcul.',
+  headline: 'Programari a mida per simplificar la feina',
+  subtitle: 'Automatitzem tasques i connectem les eines que ja utilitzes.',
   window: 'El teu programari · doscientos',
   rows: [
     'Comanda confirmada sense copiar dades',

@@ -90,9 +90,8 @@ export default {
     },
   ],
   faq: 'Preguntas frecuentes',
-  headline: 'Software a medida para tu forma de trabajar',
-  subtitle:
-    'Diseñamos herramientas que conectan pedidos, facturas y clientes para que tu equipo deje de copiar datos de un sitio a otro.',
+  headline: 'Software a medida para simplificar el trabajo',
+  subtitle: 'Automatizamos tareas y conectamos las herramientas que ya utilizas.',
   window: 'Tu software · doscientos',
   rows: [
     'Pedido confirmado sin copiar datos',

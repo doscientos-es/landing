@@ -90,7 +90,7 @@ const chaos = hero.stage.chaos.map((item, i) => ({
   >
     <div id="hero-scroll-reveal" class="flex flex-col items-center w-full">
       <div
-        class="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center items-center w-full max-w-xs sm:max-w-none"
+        class="flex flex-col sm:flex-row gap-0 sm:gap-3 justify-center items-center w-full max-w-xs sm:max-w-none"
       >
         <HeroActions
           diagnosticHref={locale.routes.diagnostic+"?ref=home-hero"}
@@ -747,13 +747,11 @@ const chaos = hero.stage.chaos.map((item, i) => ({
     #hero-stage {min-height:268px}
   }
   @media(max-width:767px){
-    #hero{min-height:0;padding:7rem 1.15rem 0;gap:1.5rem}
+    #hero{min-height:0;padding:5.75rem 1.15rem 0;gap:1rem}
     .hero-title{max-width:12em;font-size:clamp(2.15rem,10vw,3.7rem);line-height:1.05}
-    .hero-subtitle{margin-top:1rem}
+    .hero-subtitle{margin-top:.75rem;line-height:1.45}
     .tide{width:170vw}
-    #hero-content,#hero-scroll-reveal :global(a){width:100%;max-width:22rem}
-    #hero{padding-top:6.25rem}
-    .hero-subtitle{line-height:1.45}
+    #hero-content,#hero-scroll-reveal :global(#hero-cta-primary){width:100%;max-width:22rem}
     #hero-window{box-shadow:0 12px 30px #18372416}
     #hero-window {width:min(380px,100%)}
     .hero-window-body {padding:.8rem}
