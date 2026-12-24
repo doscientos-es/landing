@@ -11,7 +11,7 @@ const team = [
   {
     name: 'Gerard Martínez Alcocer',
     contactName: 'Gerard (doscientos)',
-    phone: '34671171525',
+    phone: '34685282020',
     role: 'Director Comercial',
     bio: 'Ingeniero backend y DevOps con experiencia en startups tecnológicas europeas, migraciones a la nube y sistemas críticos.',
     image: '/assets/team/gerard.avif',
