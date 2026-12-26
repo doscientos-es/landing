@@ -28,16 +28,17 @@ export default defineConfig({
 
   integrations: [mdx(), metaTags(), react(), icon({ iconDir: 'src/assets/icons' })],
   markdown: {
-    processor: unified(),
-    rehypePlugins: [
-      rehypeHeadingIds,
-      [
-        rehypeExternalLinks,
-        {
-          rel: ['noopener', 'noreferrer'],
-        },
+    processor: unified({
+      rehypePlugins: [
+        rehypeHeadingIds,
+        [
+          rehypeExternalLinks,
+          {
+            rel: ['noopener', 'noreferrer'],
+          },
+        ],
       ],
-    ],
+    }),
   },
   vite: {
     plugins: [tailwindcss()],

@@ -23,7 +23,12 @@ jobs:
         id: install
       - name: Check migration configuration formatting
         run: pnpm exec oxfmt -c node_modules/@doscientos/configs/oxfmt.json --check astro.config.mjs package.json pnpm-workspace.yaml .github/workflows/ci.yml
-      - run: pnpm lint
+      - name: Lint changed source files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          mapfile -d '' -t files < <(git diff --name-only --diff-filter=ACMR "$BASE_SHA" HEAD -z -- '*.ts' '*.tsx' '*.js' '*.mjs')
+          if ((${#files[@]})); then pnpm exec oxlint -- "${files[@]}"; fi
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm check
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

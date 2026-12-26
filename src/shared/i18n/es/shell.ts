@@ -5,7 +5,14 @@ export default {
   nav: ['Automatizar', 'Proyectos', 'Nosotros', 'Menos Líos'],
   columns: ['Servicios', 'Estudio', 'Explora'],
   links: [
-    ['Automatización', 'Software a medida', 'Packs de webs', 'Mantenimiento', 'Diagnóstico gratis'],
+    [
+      'Automatización',
+      'Software a medida',
+      'Packs de webs',
+      'Mantenimiento',
+      'Diagnóstico gratis',
+      'Equipo técnico',
+    ],
     ['Proyectos', 'Nosotros', 'Opiniones', 'Trabaja con nosotros', 'Contacto'],
     [
       'Recursos',
