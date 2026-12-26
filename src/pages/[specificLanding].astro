@@ -437,6 +437,14 @@ const showCostCalculator = currentLanding.slug === "automatizar-excel";
           <a href={contactHref} class="inline-flex">
             <Button size="lg" withArrow>Pedir diagnóstico gratuito</Button>
           </a>
+          {currentLanding.priceBlock.offer && (
+            <a
+              href={currentLanding.priceBlock.offer.href}
+              class="text-sm font-medium text-primary underline underline-offset-4 hover:text-foreground"
+            >
+              {currentLanding.priceBlock.offer.label}
+            </a>
+          )}
         </section>
       )
     }

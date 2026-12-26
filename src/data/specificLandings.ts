@@ -37,6 +37,10 @@ export interface SpecificLanding {
     heading: string
     body: string
     note?: string
+    offer?: {
+      href: string
+      label: string
+    }
   }
   /** Caso real con números verificados en el repo. Sin caso, no se publica. */
   caseStudy?: {
@@ -898,6 +902,10 @@ export const specificLandings: SpecificLanding[] = [
       heading: 'Cuánto cuesta un software a medida',
       body: 'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se cierra antes de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye el diagnóstico y el alcance cerrado, la construcción por etapas con demos semanales, la migración de los datos acordados, la formación del equipo y 30 días de soporte tras la puesta en marcha. El código es tuyo al 100 %.',
       note: 'La cifra exacta sale del diagnóstico: sin conocer tu operación no hay presupuesto serio que dar.',
+      offer: {
+        href: '/349',
+        label: 'Ver planes desde 349 €/mes',
+      },
     },
     caseStudy: {
       heading: 'Caso real: Bitácora, facturación sin errores ni cierres de tarde',
