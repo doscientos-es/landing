@@ -1,3 +1,13 @@
+packages:
+  - '.'
+
+# Landing imports only the framework-independent client script and CSS.
+# Its published peer range predates Astro 6/7; verify these entries in build/SEO CI.
+packageExtensions:
+  '@polgubau/astro-reveal@1.0.2':
+    peerDependencies:
+      astro: '^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0'
+
 allowBuilds:
   esbuild: true
   sharp: true
