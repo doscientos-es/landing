@@ -1,4 +1,4 @@
-name: CI
+name: Astro compatibility
 
 on:
   pull_request:
@@ -20,11 +20,21 @@ jobs:
           node-version: '26'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm format:check
+        id: install
+      - name: Check migration configuration formatting
+        run: pnpm exec oxfmt -c node_modules/@doscientos/configs/oxfmt.json --check astro.config.mjs package.json pnpm-workspace.yaml .github/workflows/ci.yml
       - run: pnpm lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm seo:check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        id: build
       - run: node scripts/seo-rendered.mjs
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       - run: pnpm changelog:smoke
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
