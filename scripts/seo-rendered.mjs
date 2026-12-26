@@ -59,8 +59,8 @@ for (const file of files) {
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url)
 const offerHead = readFileSync('dist/349/index.html', 'utf8').split('</head>')[0]
-assert.match(offerHead, /<meta name="robots" content="noindex, follow"/i)
-assert.ok(!urls.includes(origin + '/349'), 'The shareable offer must stay out of the sitemap')
+assert.match(offerHead, /<meta name="robots" content="index, follow"/i)
+assert.ok(urls.includes(origin + '/349'), 'The public offer must be included in the sitemap')
 assert.ok(indexable.size)
 assert.deepEqual(urls.sort(), [...canonicalByRoute.values()].sort())
 for (const [es, ca] of [

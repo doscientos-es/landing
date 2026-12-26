@@ -141,6 +141,12 @@ export const GET: APIRoute = async ({ site }) => {
       changefreq: 'monthly',
     },
     {
+      url: '349',
+      source: 'src/pages/349.astro',
+      priority: '0.9',
+      changefreq: 'monthly',
+    },
+    {
       url: 'contact',
       source: 'src/pages/contact.astro',
       priority: '0.8',
