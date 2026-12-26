@@ -8,7 +8,8 @@ export default defineConfig({
     // Los smoke tests de scripts usan node:test y se ejecutan tras la build.
     exclude: ['**/node_modules/**', 'src/tests/**', 'scripts/**/*.test.mjs'],
     environment: 'node',
-    setupFiles: ['./src/tests/setup.ts'],
+    // Let JSDOM provide browser storage instead of Node 26's native globals.
+    execArgv: ['--no-experimental-webstorage'],
     environmentOptions: { jsdom: { url: 'https://doscientos.test/' } },
   },
   resolve: {
