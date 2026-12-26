@@ -1,0 +1,58 @@
+name: Landing artifact measurements
+
+on:
+  push:
+    branches: [measure/landing-20261226]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MEASURE_RUNS: '0'
+      npm_config_engine_strict: 'false'
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: measurement-runner
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.17.0
+          package_json_file: measurement-runner/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - uses: actions/checkout@v4
+        with:
+          ref: 62c7dcb1ec2f07b9006ed9cd27b0625677dbe532
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 419c5b5cf19d6b79772fb712c2660015a887059e
+          path: branch
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 80d83f7e5fa3e1c18c9831b4afd9fd62b63e1a3f
+          path: post
+          persist-credentials: false
+      - name: Install each immutable ref from its lockfile
+        run: |
+          for variant in baseline branch post; do
+            pnpm --dir "$variant" install --frozen-lockfile --ignore-scripts
+          done
+      - name: Build once per ref and measure emitted artifacts offline
+        run: node measurement-runner/scripts/measurement/measure-landing.mjs "baseline=$GITHUB_WORKSPACE/baseline" "branch=$GITHUB_WORKSPACE/branch" "post=$GITHUB_WORKSPACE/post"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: landing-artifact-measurements
+          path: |
+            measurement-runner/scripts/measurement/landing-*.json
+            measurement-runner/scripts/measurement/landing-*.log
