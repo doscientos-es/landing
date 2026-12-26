@@ -1,0 +1,81 @@
+name: Web app artifact measurements
+on:
+  push:
+    branches: [measure/web-apps-20261226]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      npm_config_engine_strict: 'false'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: anon-test-key-placeholder-1234567890
+      SUPABASE_SERVICE_ROLE_KEY: service-role-test-key-placeholder-1234567890
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: measurement-runner
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: doscientos-es/backoffice
+          ref: 3b5636e2e3c60102385eee0cb7fde8b7872794fc
+          path: backoffice-baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: doscientos-es/backoffice
+          ref: 774cd9819a3e30efdeca6a7ea2c6b87294e2e1d1
+          path: backoffice-branch
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: doscientos-es/backoffice
+          ref: 02f14fb708e5a6c802293117bf6103a15ebc8f6b
+          path: backoffice-post
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.2
+          package_json_file: backoffice-baseline/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Install pinned Backoffice graphs
+        run: for phase in baseline branch post; do pnpm --dir "backoffice-$phase" install --frozen-lockfile; done
+      - name: Measure Backoffice before PR and post once
+        run: node measurement-runner/scripts/measurement/measure-web.mjs next backoffice "baseline=$GITHUB_WORKSPACE/backoffice-baseline" "branch=$GITHUB_WORKSPACE/backoffice-branch" "post=$GITHUB_WORKSPACE/backoffice-post"
+      - uses: actions/checkout@v4
+        with:
+          repository: doscientos-es/crm-electrico
+          ref: 2bc4bc3083e89ee179ad281ac09d1b02669dc570
+          path: crm-baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: doscientos-es/crm-electrico
+          ref: d9978cfb2b43f050afce61d7370d02fdf483af09
+          path: crm-branch
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: doscientos-es/crm-electrico
+          ref: 44e8ebb62828c2537e4b0363037cf87a546bd8c5
+          path: crm-post
+          persist-credentials: false
+      - name: Install pinned CRM graphs without legacy workspace discovery
+        run: for phase in baseline branch post; do pnpm --dir "crm-$phase" install --ignore-workspace --frozen-lockfile; done
+      - name: Measure CRM before PR and post once
+        run: node measurement-runner/scripts/measurement/measure-web.mjs vite crm-electrico "baseline=$GITHUB_WORKSPACE/crm-baseline" "branch=$GITHUB_WORKSPACE/crm-branch" "post=$GITHUB_WORKSPACE/crm-post"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-app-artifact-measurements
+          path: |
+            measurement-runner/scripts/measurement/backoffice-*.json
+            measurement-runner/scripts/measurement/backoffice-*.log
+            measurement-runner/scripts/measurement/crm-electrico-*.json
+            measurement-runner/scripts/measurement/crm-electrico-*.log
