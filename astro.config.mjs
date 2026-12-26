@@ -1,4 +1,4 @@
-import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 // @ts-check
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
@@ -12,6 +12,8 @@ import rehypeExternalLinks from 'rehype-external-links'
 export default defineConfig({
   site: 'https://doscientos.es',
   output: 'static',
+  // Preserve spacing between inline elements through the compiler upgrade.
+  compressHTML: true,
   trailingSlash: 'ignore',
   prefetch: { defaultStrategy: 'hover' },
 
@@ -21,21 +23,22 @@ export default defineConfig({
   },
 
   experimental: {
-    headingIdCompat: true,
     contentIntellisense: true,
   },
 
   integrations: [mdx(), metaTags(), react(), icon({ iconDir: 'src/assets/icons' })],
   markdown: {
-    rehypePlugins: [
-      rehypeHeadingIds,
-      [
-        rehypeExternalLinks,
-        {
-          rel: ['noopener', 'noreferrer'],
-        },
+    processor: unified({
+      rehypePlugins: [
+        rehypeHeadingIds,
+        [
+          rehypeExternalLinks,
+          {
+            rel: ['noopener', 'noreferrer'],
+          },
+        ],
       ],
-    ],
+    }),
   },
   vite: {
     plugins: [tailwindcss()],

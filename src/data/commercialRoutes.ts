@@ -69,6 +69,7 @@ export const footerLinkColumns = [
       { label: 'Packs de webs', href: '/packs' },
       { label: 'Mantenimiento', href: '/precios-mantenimiento' },
       { label: 'Diagnóstico gratis', href: '/diagnostico' },
+      { label: 'Equipo técnico', href: '/349' },
     ],
   },
   {

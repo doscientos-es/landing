@@ -1,5 +1,6 @@
 import { glob } from 'astro/loaders'
-import { type InferEntrySchema, defineCollection, type getCollection, z } from 'astro:content'
+import { z } from 'astro/zod'
+import { type InferEntrySchema, defineCollection, type getCollection } from 'astro:content'
 
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),

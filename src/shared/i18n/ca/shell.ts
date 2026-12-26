@@ -5,7 +5,14 @@ export default {
   nav: ['Automatitza', 'Projectes', 'Qui som', 'Menos Líos'],
   columns: ['Serveis', 'Estudi', 'Explora'],
   links: [
-    ['Automatització', 'Programari a mida', 'Paquets web', 'Manteniment', 'Diagnosi gratuïta'],
+    [
+      'Automatització',
+      'Programari a mida',
+      'Paquets web',
+      'Manteniment',
+      'Diagnosi gratuïta',
+      'Equip tècnic',
+    ],
     ['Projectes', 'Qui som', 'Opinions', 'Treballa amb nosaltres', 'Contacte'],
     ['Recursos', 'Codi obert', 'Menos Líos', 'Menos Líos a ChatGPT', 'Novetats', 'Guia de marca'],
   ],
@@ -49,4 +56,5 @@ export default {
   advertising: 'Google Tag Manager i Meta Pixel per mesurar campanyes de publicitat.',
   store: 'Desa les preferències',
   marketing: 'Màrqueting',
-} satisfies typeof import('../es/shell').default
+} satisfies typeof esShell
+import type esShell from '../es/shell'
