@@ -4,8 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-packageExtensionsChecksum: sha256-xg5/mme3o2RjbYJCuyEFWeBFVzWrhQ/vmPFC3aAHjQ8=
-
 importers:
 
   .:
