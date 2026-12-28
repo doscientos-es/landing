@@ -62,7 +62,7 @@ const offerHead = readFileSync('dist/349/index.html', 'utf8').split('</head>')[0
 assert.match(offerHead, /<meta name="robots" content="index, follow"/i)
 assert.ok(urls.includes(origin + '/349'), 'The public offer must be included in the sitemap')
 assert.ok(indexable.size)
-assert.deepEqual(urls.sort(), [...canonicalByRoute.values()].sort())
+assert.deepEqual(urls.sort((a, b) => a.localeCompare(b)), [...canonicalByRoute.values()].sort((a, b) => a.localeCompare(b)))
 for (const [es, ca] of [
   ['/', '/ca'],
   ['/diagnostico', '/ca/diagnosi'],
@@ -119,4 +119,4 @@ assert.deepEqual(
   [],
   'Unreachable pages',
 )
-console.log('Verified metadata, sitemap and internal navigation for', indexable.size, 'pages')
+process.stdout.write(`Verified metadata, sitemap and internal navigation for ${indexable.size} pages\n`)

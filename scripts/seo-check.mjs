@@ -179,11 +179,11 @@ assert(
 const failed = checks.filter((check) => !check.ok)
 
 if (failed.length > 0) {
-  console.error('SEO check failed:')
+  process.stderr.write('SEO check failed:\n')
   for (const check of failed) {
-    console.error(`- ${check.message}`)
+    process.stderr.write(`- ${check.message}\n`)
   }
   process.exit(1)
 }
 
-console.log(`SEO check passed (${checks.length} checks).`)
+process.stdout.write(`SEO check passed (${checks.length} checks).\n`)
