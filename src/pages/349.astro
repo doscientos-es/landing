@@ -61,6 +61,214 @@ const askAbout = (plan: typeof plans[number]) => {
   return `${contact}&subject=${encodeURIComponent(subject)}#formulario`
 }
 
+const extraGroups = [
+  {
+    "title": "Inteligencia artificial y automatización",
+    "rows": [
+      [
+        "MCP de consulta",
+        "Consulta información de tu empresa desde asistentes compatibles, con permisos.",
+        "Desde 49 €/mes"
+      ],
+      [
+        "MCP con acciones",
+        "Crea o modifica registros desde el asistente, con permisos y confirmación.",
+        "Desde 99 €/mes"
+      ],
+      [
+        "Asistente de IA interno",
+        "Consulta documentos y datos de tu negocio.",
+        "Desde 49 €/mes + consumo"
+      ],
+      [
+        "Agente de IA de procesos",
+        "Automatiza tareas repetitivas con revisión cuando proceda.",
+        "Desde 149 €/mes + consumo"
+      ],
+      [
+        "OCR de facturas y albaranes",
+        "Extrae datos y rellena formularios para revisión.",
+        "Desde 49 €/mes + consumo"
+      ],
+      [
+        "Bolsa OCR adicional",
+        "Hasta 500 páginas adicionales, según el tipo de documento.",
+        "Desde 29 €/mes"
+      ],
+      [
+        "Bolsa de IA adicional",
+        "Amplía el consumo de IA del plan acordado.",
+        "Desde 29 €/mes"
+      ],
+      [
+        "Asistente por WhatsApp",
+        "Consultas y captura de información desde WhatsApp.",
+        "Desde 79 €/mes + consumo"
+      ],
+      [
+        "Agente de voz",
+        "Gestiona llamadas y registra solicitudes.",
+        "Desde 149 €/mes + consumo"
+      ],
+      [
+        "Automatización adicional",
+        "Conecta tareas repetitivas y servicios externos.",
+        "Desde 29 €/mes"
+      ]
+    ]
+  },
+  {
+    "title": "Integraciones y funcionalidades",
+    "rows": [
+      [
+        "Conector CRM o ERP estándar",
+        "Sincroniza datos con un programa existente.",
+        "Desde 49 €/mes"
+      ],
+      [
+        "Integración avanzada o bidireccional",
+        "Intercambio de datos con reglas y flujos más complejos.",
+        "Desde 99 €/mes"
+      ],
+      [
+        "Conexión contable",
+        "Exporta o sincroniza datos con tu programa contable.",
+        "Desde 49 €/mes"
+      ],
+      [
+        "Conciliación bancaria",
+        "Importa movimientos y sugiere coincidencias para revisión.",
+        "Desde 79 €/mes"
+      ],
+      [
+        "WhatsApp Business o SMS",
+        "Canales de comunicación conectados a tu aplicación.",
+        "Desde 29 €/mes + consumo"
+      ],
+      [
+        "Firma electrónica",
+        "Aceptación y firma de documentos.",
+        "Desde 29 €/mes + consumo"
+      ],
+      [
+        "Portal de clientes o proveedores",
+        "Acceso externo a la información que autorices.",
+        "Desde 49 €/mes"
+      ],
+      [
+        "Informes automáticos",
+        "Envía informes periódicos a tu equipo.",
+        "Desde 29 €/mes"
+      ],
+      [
+        "Análisis avanzado",
+        "Cuadros de mando y análisis específico del negocio.",
+        "Desde 79 €/mes"
+      ],
+      [
+        "Mapas, GPS y rutas",
+        "Cálculos, geolocalización y planificación.",
+        "Desde 49 €/mes + consumo"
+      ],
+      [
+        "App móvil nativa",
+        "Publicación y mantenimiento de una aplicación móvil específica.",
+        "Desde 99 €/mes"
+      ]
+    ]
+  },
+  {
+    "title": "Capacidad, alojamiento y soporte",
+    "rows": [
+      [
+        "10 GB adicionales",
+        "Más capacidad para archivos, fotos y documentos.",
+        "9 €/mes"
+      ],
+      [
+        "50 GB adicionales",
+        "Amplía el almacenamiento de tu aplicación.",
+        "29 €/mes"
+      ],
+      [
+        "100 GB adicionales",
+        "Para equipos que gestionan grandes volúmenes de archivos.",
+        "49 €/mes"
+      ],
+      [
+        "10 usuarios adicionales",
+        "Amplía el límite de usuarios acordado.",
+        "19 €/mes"
+      ],
+      [
+        "Sede adicional",
+        "Otra sede dentro del mismo sistema.",
+        "29 €/mes"
+      ],
+      [
+        "Empresa adicional",
+        "Datos separados para otra empresa.",
+        "Desde 99 €/mes"
+      ],
+      [
+        "5.000 emails adicionales",
+        "Amplía el volumen mensual acordado.",
+        "19 €/mes"
+      ],
+      [
+        "Entorno de pruebas",
+        "Entorno independiente del de trabajo.",
+        "49 €/mes"
+      ],
+      [
+        "Copias de seguridad ampliadas",
+        "Mayor retención o capacidad de copias según necesidades.",
+        "19 €/mes"
+      ],
+      [
+        "Soporte prioritario",
+        "Prioridad y tiempos de respuesta acordados.",
+        "Desde 99 €/mes"
+      ]
+    ]
+  },
+  {
+    "title": "Desarrollo y servicios puntuales",
+    "rows": [
+      [
+        "1 hora extra de desarrollo",
+        "Cambios adicionales previamente aprobados.",
+        "75 €"
+      ],
+      [
+        "Bolsa de 5 horas",
+        "Tiempo adicional para evolucionar la aplicación.",
+        "325 €"
+      ],
+      [
+        "Bolsa de 10 horas",
+        "Tiempo adicional para evoluciones de mayor alcance.",
+        "650 €"
+      ],
+      [
+        "Formación adicional (1 h)",
+        "Sesión adicional con tu equipo.",
+        "75 €"
+      ],
+      [
+        "Migración compleja de datos",
+        "Importación, transformación y limpieza de históricos.",
+        "Desde 350 €"
+      ],
+      [
+        "Nuevo módulo, integración a medida, portal o app nativa",
+        "Desarrollo que requiere estimar el alcance.",
+        "Presupuesto a medida"
+      ]
+    ]
+  }
+]
+
 const steps = [
   {
     title: 'Nos enseñas cómo trabajáis',
@@ -249,6 +457,31 @@ const faqs = [
             </details>
           ))}
         </div>
+      </section>
+
+
+      <section id="extras" class="extras" aria-labelledby="extras-title">
+        <header class="extras-heading">
+          <p class="eyebrow">Personaliza tu aplicación</p>
+          <h2 id="extras-title">Añade solo lo que tu empresa necesita</h2>
+          <p>Parte de tu software a medida desde {fromPrice}/mes y amplía sus capacidades con los suplementos opcionales que encajen con tu operativa.</p>
+        </header>
+        {extraGroups.map((group, index) => (
+          <div class="extra-group">
+            <h3 id={`extra-group-${index}`}>{group.title}</h3>
+            <div class="extra-table-wrap" role="region" aria-labelledby={`extra-group-${index}`} tabindex="0">
+              <table class="extra-table" aria-labelledby={`extra-group-${index}`}>
+                <thead><tr><th scope="col">Suplemento</th><th scope="col">Qué aporta</th><th scope="col">Precio sin IVA</th></tr></thead>
+                <tbody>
+                  {group.rows.map(([name, benefit, price]) => (
+                    <tr><th scope="row">{name}</th><td>{benefit}</td><td class="extra-price">{price}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+        <p class="extras-note"><strong>Precios orientativos sin IVA.</strong> Los extras se contratan por separado y solo cuando los apruebes. Los límites de capacidad, consumo y el alcance inicial se acuerdan antes de empezar. Las licencias de terceros y consumos variables no están incluidos salvo acuerdo expreso. Si una integración o funcionalidad requiere desarrollo específico, te presentamos el presupuesto de implantación antes de activarla. No cobramos por corregir errores propios.</p>
       </section>
 
       <section class="closing" aria-labelledby="close-title">
@@ -444,6 +677,28 @@ const faqs = [
   .closing { margin-top: var(--gutter); text-align: center; background: var(--soft); padding: clamp(2.5rem, 5vw, 4.5rem) 1.4rem; border-radius: calc(var(--radius) * 2); }
   .closing h2 { margin-inline: auto; max-width: 20ch; }
   .closing .button { margin-top: 1.75rem; }
+
+  .extras { margin-top: var(--gutter); border-top: 1px solid var(--line); padding-top: var(--gutter); scroll-margin-top: 1.5rem; }
+  .extras-heading { max-width: 46rem; margin-bottom: 2rem; }
+  .extras-heading > p:last-child { color: var(--ink-soft); margin-top: 1rem; font-size: 1.08rem; }
+  .extra-group { margin: 1.65rem 0 0; }
+  .extra-group h3 { margin-bottom: .7rem; }
+  .extra-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.4); background: var(--primary-foreground); }
+  .extra-table-wrap:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+  .extra-table { width: 100%; min-width: 36rem; border-collapse: collapse; text-align: left; font-size: .94rem; }
+  .extra-table :is(th, td) { padding: .8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .extra-table thead th { background: var(--soft); color: var(--primary); font-weight: 650; }
+  .extra-table tbody th { width: 29%; font-weight: 600; }
+  .extra-table tbody td { color: var(--ink-soft); }
+  .extra-table tbody .extra-price { width: 26%; font-weight: 620; color: var(--primary); font-variant-numeric: tabular-nums; }
+  .extra-table tbody tr:last-child > * { border-bottom: 0; }
+  .extras-note { color: var(--ink-soft); font-size: .93rem; margin-top: 1.35rem; max-width: 66rem; }
+  @media (max-width: 43rem) {
+    .extra-table { min-width: 0; font-size: .85rem; }
+    .extra-table :is(th, td) { padding: .65rem .5rem; overflow-wrap: anywhere; }
+    .extra-table tbody th { width: 31%; }
+    .extra-table tbody .extra-price { width: 25%; }
+  }
 
   @media (max-width: 72rem) {
     .plans { gap: .8rem; }
