@@ -66,6 +66,9 @@ export const footerLinkColumns = [
     links: [
       { label: 'Automatización', href: pillarRoute.href },
       { label: 'Software a medida', href: '/software-a-medida-para-empresas' },
+      { label: 'CRM a medida', href: '/crm-a-medida' },
+      { label: 'CRM energético', href: '/crm-asesoria-energetica' },
+      { label: 'Automatización de Excel', href: '/automatizar-excel' },
       { label: 'Packs de webs', href: '/packs' },
       { label: 'Mantenimiento', href: '/precios-mantenimiento' },
       { label: 'Diagnóstico gratis', href: '/diagnostico' },

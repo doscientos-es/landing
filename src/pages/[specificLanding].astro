@@ -94,6 +94,11 @@ const resourcesBySlug: Record<
       description:
         "Clientes, CUPS, contratos, renovaciones e incidencias en una fuente de verdad.",
     },
+    {
+      title: "CRM para empresas de energía: guía de decisión",
+      href: "/recursos/crm-para-empresas-de-energia",
+      description: "Cuándo basta un CRM estándar y cuándo compensa adaptarlo al sector energético.",
+    },
   ],
   "automatizacion-empresas-servicios": [
     {
@@ -213,6 +218,11 @@ const showCostCalculator = currentLanding.slug === "automatizar-excel";
         <a href="#diagnostico">Cómo trabajamos ↓</a>
         {currentLanding.priceBlock && <a href="#precio">Desde 5.000 € ↓</a>}
       </div>
+      {["crm-asesoria-energetica", "crm-a-medida", "automatizar-excel"].includes(currentLanding.slug) && (
+        <p class="text-sm text-muted-foreground max-w-3xl">
+          ¿Prefieres una cuota mensual? <a href="/349" class="font-semibold underline underline-offset-4">Consulta los planes de software a medida desde 349 €/mes</a> (IVA aparte, compromiso inicial de 12 meses y alcance acordado).
+        </p>
+      )}
     </header>
     <WorkflowScene slug={currentLanding.slug} />
     <section class="columns" data-stagger="120">

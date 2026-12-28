@@ -84,6 +84,16 @@ assert(
   'Existing service landings must target CRM energy, Excel automation, and ERP queries.',
 )
 
+// Protect the high-intent service paths and links, without pinning the exact marketing copy.
+for (const path of ['/crm-a-medida', '/crm-asesoria-energetica', '/automatizar-excel']) {
+  assert(read('src/data/commercialRoutes.ts').includes(`href: '${path}'`), `Footer must link to ${path}.`)
+}
+assert(
+  read('src/content/blog/crm-para-empresas-de-energia.mdx').includes('](/crm-asesoria-energetica)') &&
+    read('src/content/blog/crm-a-medida-barcelona.mdx').includes('](/crm-a-medida)'),
+  'Relevant CRM guides must link to their corresponding service landing.',
+)
+
 const energyProject = read('src/content/projects/optinergia.mdx')
 assert(
   /^seoTitle:.*(?:Caso Optinergia|Optinergia.*caso)/im.test(energyProject) &&
@@ -169,11 +179,11 @@ assert(
 const failed = checks.filter((check) => !check.ok)
 
 if (failed.length > 0) {
-  console.error('SEO check failed:')
+  process.stderr.write('SEO check failed:\n')
   for (const check of failed) {
-    console.error(`- ${check.message}`)
+    process.stderr.write(`- ${check.message}\n`)
   }
   process.exit(1)
 }
 
-console.log(`SEO check passed (${checks.length} checks).`)
+process.stdout.write(`SEO check passed (${checks.length} checks).\n`)

@@ -8,6 +8,9 @@ export default {
     [
       'Automatització',
       'Programari a mida',
+      'CRM a mida',
+      'CRM energètic',
+      'Automatització d’Excel',
       'Paquets web',
       'Manteniment',
       'Diagnosi gratuïta',
