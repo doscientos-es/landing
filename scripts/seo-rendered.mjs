@@ -103,6 +103,11 @@ assert.ok(
   !sitemap.includes('/ca/contacte/gracies'),
   'The thank-you page must stay out of the sitemap',
 )
+for (const path of ['/crm-a-medida', '/crm-asesoria-energetica', '/automatizar-excel']) {
+  assert.ok(indexable.get('/')?.includes(path), 'Homepage must link to ' + path)
+  assert.ok(indexable.get('/ca')?.includes(path), 'Catalan homepage must link to ' + path)
+  assert.ok(indexable.get(path)?.includes('/349'), path + ' must link to the monthly offer')
+}
 const reached = new Set(['/'])
 for (const route of reached) {
   for (const link of indexable.get(route) || []) {

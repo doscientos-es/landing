@@ -183,13 +183,13 @@ export const specificLandings: SpecificLanding[] = [
     label: 'Automatizar Excel',
     title: 'Automatización de Excel para Pymes | Doscientos',
     description:
-      'Automatización de Excel para pymes: convertimos hojas críticas en sistemas internos y paneles de control. Deja de copiar datos a mano y pide diagnóstico.',
+      'Automatiza Excel en tu empresa: elimina copias manuales, conecta datos y genera informes. Revisamos tus hojas y proponemos un plan de automatización.',
     eyebrow: 'Excel infinito, menos trabajo manual',
-    heroTitle: 'Automatización de Excel: tu empresa ya no debería',
-    heroHighlight: 'operar desde el Excel bueno',
+    heroTitle: 'Automatización de Excel para empresas:',
+    heroHighlight: 'menos tareas manuales y errores',
     heroDescription:
-      'Si una hoja decide ventas, operaciones, cobros o seguimiento, no necesitas otro parche. Necesitas convertir ese proceso en un sistema fiable, con responsables, avisos y datos claros.',
-    primaryCta: 'Revisar mi Excel',
+      'Automatizamos los Excels que gestionan ventas, presupuestos, cobros o informes. Revisamos tus archivos y fórmulas para decidir si basta con conectar herramientas o necesitas un sistema con permisos, avisos y datos centralizados.',
+    primaryCta: 'Pedir diagnóstico de mi Excel',
     secondaryCta: 'Calcular coste manual',
     subject: 'Automatizar Excel',
     stats: [
@@ -217,7 +217,7 @@ export const specificLandings: SpecificLanding[] = [
           'El negocio depende de fórmulas, pestañas y reglas que no están documentadas en ningún sitio.',
       },
       {
-        title: 'Copiais datos entre herramientas',
+        title: 'Copiáis datos entre herramientas',
         description:
           'Email, Excel, facturación, CRM y WhatsApp se conectan a mano, con errores y retrasos.',
       },
@@ -266,7 +266,18 @@ export const specificLandings: SpecificLanding[] = [
       'Negocios que generan informes manuales recurrentes',
       'Pymes que ya pagan SaaS pero siguen operando fuera',
     ],
+    caseStudy: {
+      heading: 'Caso real: del Excel a una cola de trabajo en Optinergia',
+      body: 'Los contratos y fechas de renovación estaban repartidos entre hojas y correos. El equipo pasó a trabajar con un CRM que conecta clientes, contratos, responsables y tareas. Es un ejemplo de cuándo automatizar una hoja ya no es suficiente y conviene convertir su lógica en un sistema.',
+      link: '/projects/optinergia',
+      linkLabel: 'Ver el caso real del CRM de Optinergia',
+    },
     faqs: [
+      {
+        question: '¿Qué tareas de Excel se pueden automatizar?',
+        answer:
+          'Por ejemplo, importar y validar datos, preparar informes periódicos, generar documentos, avisar de vencimientos y sincronizar registros con el CRM o la facturación. Revisamos primero las reglas y excepciones para decidir qué automatizar.',
+      },
       {
         question: '¿Siempre hay que reemplazar Excel?',
         answer:
@@ -388,7 +399,7 @@ export const specificLandings: SpecificLanding[] = [
       {
         question: '¿Cuánto cuesta un software para administradores de fincas?',
         answer:
-          'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda antes de empezar, con pagos por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Un primer módulo útil —por ejemplo, el panel de incidencias— suele estar listo en unas 6 semanas. La cifra exacta sale del diagnóstico, con el alcance cerrado por escrito.',
+          'Nuestros proyectos de precio fijo van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda antes de empezar, con pagos por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Un primer módulo útil —por ejemplo, el panel de incidencias— suele estar listo en unas 6 semanas. La cifra exacta sale del diagnóstico, con el alcance cerrado por escrito.',
       },
       {
         question: '¿Cuánto tarda en estar funcionando?',
@@ -398,7 +409,7 @@ export const specificLandings: SpecificLanding[] = [
     ],
     priceBlock: {
       heading: 'Cuánto cuesta el software para administradores de fincas',
-      body: 'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se cierra antes de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye el diagnóstico y el alcance cerrado, la construcción por etapas con demos semanales, la migración de los datos acordados, la formación del equipo y 30 días de soporte tras la puesta en marcha. El código es tuyo al 100 %.',
+      body: 'Nuestros proyectos de precio fijo van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se cierra antes de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye el diagnóstico y el alcance cerrado, la construcción por etapas con demos semanales, la migración de los datos acordados, la formación del equipo y 30 días de soporte tras la puesta en marcha. El código es tuyo al 100 %.',
       note: 'La cifra exacta sale del diagnóstico: sin ver cómo gestionáis hoy las incidencias y las comunidades no hay presupuesto serio que dar.',
     },
     caseStudy: null,
@@ -406,15 +417,15 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'crm-asesoria-energetica',
     label: 'CRM asesoría energética',
-    title: 'CRM para el Sector Energético y Asesorías | Doscientos',
+    title: 'CRM para Asesorías y Empresas de Energía | Doscientos',
     description:
-      'CRM a Medida para el Sector Energético y Asesorías Energéticas: clientes, CUPS, contratos, renovaciones, incidencias y seguimiento comercial.',
+      'CRM a medida para asesorías y empresas energéticas: controla clientes, CUPS, contratos, renovaciones e incidencias. Revisa el caso Optinergia.',
     eyebrow: 'Energía, contratos y renovaciones',
-    heroTitle: 'Un CRM para el sector energético y asesorías',
-    heroHighlight: 'que viven entre contratos y vencimientos',
+    heroTitle: 'CRM para asesorías energéticas y empresas de energía:',
+    heroHighlight: 'controla contratos y renovaciones',
     heroDescription:
-      'Centralizamos clientes, contratos, CUPS, renovaciones, incidencias y documentos para que cada comercial sepa qué toca hacer hoy. En Optinergia entregamos seis módulos en dos semanas.',
-    primaryCta: 'Revisar mi CRM actual',
+      'Diseñamos un CRM energético a medida para gestionar la cartera de clientes, CUPS, tarifas, vencimientos y documentos desde un solo lugar. En Optinergia entregamos seis módulos en dos semanas.',
+    primaryCta: 'Pedir diagnóstico de mi CRM energético',
     secondaryCta: 'Diagnosticar renovaciones',
     subject: 'CRM asesoría energética',
     stats: [
@@ -489,7 +500,18 @@ export const specificLandings: SpecificLanding[] = [
       'Empresas que gestionan incidencias y renovaciones',
       'Negocios que necesitan conectar contratos, CUPS y documentos',
     ],
+    caseStudy: {
+      heading: 'Así gestiona Optinergia sus renovaciones energéticas',
+      body: 'Antes, los contratos y conversaciones estaban repartidos entre hojas de cálculo y correos. El CRM reúne la cartera, los vencimientos y el último contacto en una cola de trabajo para cada comercial. Puedes ver las pantallas reales del proyecto y cómo se organizan los contratos, documentos e incidencias.',
+      link: '/projects/optinergia',
+      linkLabel: 'Ver las pantallas del CRM de Optinergia',
+    },
     faqs: [
+      {
+        question: '¿Qué debe incluir un CRM para empresas energéticas?',
+        answer:
+          'Una ficha por cliente con sus contratos y CUPS, comercial responsable, tarifas y documentación; una cola de renovaciones por fecha y urgencia; un historial de contactos e incidencias. Definimos las integraciones y reglas comerciales según tu operativa.',
+      },
       {
         question: '¿Podéis adaptar campos específicos del sector energético?',
         answer:
@@ -616,15 +638,15 @@ export const specificLandings: SpecificLanding[] = [
   {
     slug: 'crm-a-medida',
     label: 'CRM a medida',
-    title: 'CRM a Medida y Personalizado para Empresas | Doscientos',
+    title: 'Desarrollo de CRM a Medida para Empresas | Doscientos',
     description:
-      'CRM a Medida para ordenar clientes, oportunidades, tareas y documentos cuando un CRM estándar ya no encaja con tu forma de trabajar.',
+      'Desarrollamos CRM a medida para empresas: clientes, oportunidades, tareas, documentos e integraciones. Revisa casos reales y solicita un diagnóstico.',
     eyebrow: 'Clientes, operaciones y siguiente acción',
-    heroTitle: 'CRM a medida: un CRM que entiende',
-    heroHighlight: 'cómo trabaja tu empresa',
+    heroTitle: 'Desarrollo de CRM a medida',
+    heroHighlight: 'adaptado a tu proceso comercial',
     heroDescription:
-      'Construimos el espacio de trabajo que falta entre el Excel, el email y las herramientas que el equipo ya utiliza. Con contexto, responsables y una siguiente acción clara.',
-    primaryCta: 'Revisar mi proceso comercial',
+      'Diseñamos un CRM personalizado para centralizar clientes, oportunidades, renovaciones, tareas y documentos. Migramos los datos acordados e integramos las herramientas que ya utiliza tu equipo.',
+    primaryCta: 'Pedir diagnóstico de mi CRM',
     secondaryCta: 'Ver casos reales',
     subject: 'CRM a medida',
     stats: [
@@ -723,7 +745,7 @@ export const specificLandings: SpecificLanding[] = [
       {
         question: '¿Cuánto cuesta un CRM a medida?',
         answer:
-          'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda antes de empezar, con pagos por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Un primer módulo útil suele estar listo en unas 6 semanas. En el diagnóstico cerramos el alcance y te damos una cifra concreta, no una horquilla abierta.',
+          'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se acuerda antes de empezar, con pagos por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Un primer módulo útil suele estar listo en unas 6 semanas. También ofrecemos planes mensuales con alcance acordado y compromiso inicial de 12 meses. En el diagnóstico cerramos el alcance y te damos una cifra concreta, no una horquilla abierta.',
       },
       {
         question: '¿Qué pasa con los datos que ya tenemos en Excel o en otro CRM?',
@@ -737,9 +759,10 @@ export const specificLandings: SpecificLanding[] = [
       },
     ],
     priceBlock: {
-      heading: 'Cuánto cuesta un CRM a medida',
+      heading: 'Cuánto cuesta un CRM a medida por proyecto',
       body: 'Nuestros proyectos van desde 5.000 € para un MVP simple hasta 40.000 € o más para plataformas complejas. El precio es fijo y se cierra antes de empezar; no facturamos por horas abiertas. Se paga por hitos: 30 % al inicio, 40 % a mitad del proyecto y 30 % al entregar. Incluye el diagnóstico y el alcance cerrado, las demos semanales con el equipo, la migración de los datos acordados y 30 días de soporte tras la puesta en marcha. El código es tuyo al 100 %.',
-      note: 'La cifra exacta sale del diagnóstico: sin ver cómo trabajáis hoy no hay presupuesto serio que dar.',
+      note: 'La cifra exacta sale del diagnóstico. Si prefieres una cuota mensual, también tenemos planes de software a medida con alcance acordado y compromiso inicial de 12 meses.',
+      offer: { href: '/349', label: 'Ver planes desde 349 €/mes (IVA aparte)' },
     },
     caseStudy: {
       heading: 'Caso real: Optinergia, de Excel a CRM en dos semanas',

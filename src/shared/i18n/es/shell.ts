@@ -8,6 +8,9 @@ export default {
     [
       'Automatización',
       'Software a medida',
+      'CRM a medida',
+      'CRM energético',
+      'Automatización de Excel',
       'Packs de webs',
       'Mantenimiento',
       'Diagnóstico gratis',
