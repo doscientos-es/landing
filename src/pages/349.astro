@@ -54,7 +54,7 @@ const euros = new Intl.NumberFormat('es-ES', {
 const fromPrice = euros.format(plans[0].price)
 const title = `Software a Medida desde ${fromPrice}/mes | Doscientos`
 const description =
-  `Tu aplicación a medida desde ${fromPrice}/mes sin coste de implantación. Compara los tres planes de desarrollo, alojamiento, soporte y mejoras para tu empresa.`
+  `Tu aplicación a medida desde ${fromPrice}/mes sin coste de implantación. Consulta planes, precios de integraciones, automatización e IA, con alojamiento y soporte.`
 const contact = '/contact?ref=oferta-349'
 const askAbout = (plan: typeof plans[number]) => {
   const subject = `Software a medida · Plan ${plan.name} · ${euros.format(plan.price)}/mes`
@@ -401,7 +401,7 @@ const faqs = [
             </article>
           ))}
         </div>
-        <p class="terms">Precios sin IVA. Te indicamos cuánto tiempo estimamos para cada mejora y tú decides qué priorizar.</p>
+        <p class="terms">Precios sin IVA. Te indicamos cuánto tiempo estimamos para cada mejora y tú decides qué priorizar. <a class="extras-link" href="#extras">Ver todos los suplementos y precios</a>.</p>
         <div class="included">
           <h3>En todos los planes</h3>
           <ul role="list">
@@ -678,6 +678,7 @@ const faqs = [
   .closing h2 { margin-inline: auto; max-width: 20ch; }
   .closing .button { margin-top: 1.75rem; }
 
+  .extras-link { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
   .extras { margin-top: var(--gutter); border-top: 1px solid var(--line); padding-top: var(--gutter); scroll-margin-top: 1.5rem; }
   .extras-heading { max-width: 46rem; margin-bottom: 2rem; }
   .extras-heading > p:last-child { color: var(--ink-soft); margin-top: 1rem; font-size: 1.08rem; }
