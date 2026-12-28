@@ -54,7 +54,7 @@ const euros = new Intl.NumberFormat('es-ES', {
 const fromPrice = euros.format(plans[0].price)
 const title = `Software a Medida desde ${fromPrice}/mes | Doscientos`
 const description =
-  `Tu aplicación a medida desde ${fromPrice}/mes sin coste de implantación. Consulta planes, precios de integraciones, automatización e IA, con alojamiento y soporte.`
+  `Tu aplicación a medida desde ${fromPrice}/mes sin coste de implantación. Consulta planes, precios de integraciones e IA, con alojamiento y soporte.`
 const contact = '/contact?ref=oferta-349'
 const askAbout = (plan: typeof plans[number]) => {
   const subject = `Software a medida · Plan ${plan.name} · ${euros.format(plan.price)}/mes`
