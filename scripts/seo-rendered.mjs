@@ -108,6 +108,18 @@ for (const path of ['/crm-a-medida', '/crm-asesoria-energetica', '/automatizar-e
   assert.ok(indexable.get('/ca')?.includes(path), 'Catalan homepage must link to ' + path)
   assert.ok(indexable.get(path)?.includes('/349'), path + ' must link to the monthly offer')
 }
+const jobsHtml = readFileSync('dist/jobs/index.html', 'utf8')
+const jobsMain = jobsHtml.match(/<main[ >][\s\S]*?<\/main>/)?.[0]
+assert.ok(jobsMain, 'Recruitment page must remain accessible')
+assert.match(jobsMain, /no tenemos procesos de selección abiertos/i)
+assert.doesNotMatch(
+  jobsMain,
+  /mailto:|Enviar candidatura|Perfiles que buscamos|Cómo es el proceso/i,
+)
+assert.ok(indexable.get('/')?.includes('/jobs'), 'Spanish footer must keep the jobs link')
+assert.ok(indexable.get('/ca')?.includes('/jobs'), 'Catalan footer must keep the jobs link')
+assert.ok(indexable.get('/jobs')?.includes('/contact'), 'Commercial contact must remain accessible')
+
 const reached = new Set(['/'])
 for (const route of reached) {
   for (const link of indexable.get(route) || []) {
