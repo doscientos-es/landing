@@ -1,0 +1,19 @@
+<script>
+  import { createWebMCPLifecycle } from '~/features/webmcp/lifecycle'
+
+  const lifecycle = createWebMCPLifecycle({
+    supported: () => {
+      const context = (document as Document & { modelContext?: { registerTool?: unknown } }).modelContext
+      return typeof context?.registerTool === 'function' && document.body.dataset.webmcp === 'true'
+    },
+    load: async (signal) => {
+      const { registerLandingTools } = await import('~/features/webmcp/register')
+      if (!signal.aborted) return registerLandingTools(signal)
+    },
+  })
+  document.addEventListener('astro:page-load', lifecycle.start)
+  document.addEventListener('astro:before-swap', lifecycle.stop)
+  window.addEventListener('pagehide', lifecycle.stop)
+  window.addEventListener('pageshow', lifecycle.start)
+  lifecycle.start()
+</script>
