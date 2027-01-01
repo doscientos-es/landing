@@ -280,3 +280,35 @@ traducido. Evita repetir los datos del proyecto en el encabezado de la traducci�
 
 Para los casos sin traducción, el catálogo sigue enlazando al original con un aviso. No se
 duplican plantillas ni se crean alternates de versiones inexistentes.
+
+## WebMCP (agentes en el navegador)
+
+La landing ofrece siete herramientas de lectura/navegación en las páginas comerciales
+en castellano y catalán. El catálogo, FAQ, enlaces y datos públicos se leen de la misma
+configuración que la web. No hay un endpoint MCP nuevo y no se cambia el formulario ni Cal.com.
+
+- `get_services`, `get_faq`, `get_contact_options`, `get_booking_link` (lectura).
+- `open_service`, `open_projects`, `request_quote` (navegación).
+- `request_quote` dirige al formulario existente con `ref=webmcp`; no crea un lead.
+  El enlace de Cal.com no consulta disponibilidad ni reserva. Sin herramientas de escritura,
+  datos personales, envío automático ni cambios de consentimiento.
+- Solo se registra si el navegador dispone de `document.modelContext.registerTool`; las
+  herramientas se revocan al salir o cambiar de página. No se registran en la página de
+  agradecimiento ni en páginas noindex. El script de entrada carga el runtime de forma diferida.
+- Se reutiliza `@doscientos/webmcp` 0.2.0 desde el tarball privado versionado en `vendor/`
+  (SHA-256 `b7418e0415287ea4066a91be81b09ef226316d4dc6f810d40713096c17015fcc`).
+  [Fuente y guía del paquete](https://github.com/doscientos-es/backoffice/tree/49f6103e5501901bd431d07b444a9c6bf171f118/packages/webmcp).
+  Zod 4.6.7 ya estaba resuelto en el lockfile; ahora se declara como dependencia directa.
+  Cuando esté publicado, sustituir el tarball por la versión fijada del registro.
+
+Verificación local:
+
+```sh
+pnpm exec vitest run src/features/webmcp
+pnpm exec astro build
+CHROMIUM_BIN=/ruta/a/chromium node scripts/webmcp-browser-smoke.mjs
+```
+
+La prueba nativa de Chromium usa las flags de testing WebMCP, bloquea solicitudes externas
+y no envía datos. La compatibilidad con agentes reales depende de su navegador/cliente.
+WebMCP no es un mecanismo de indexación ni promete una mejora SEO.

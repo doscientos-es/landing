@@ -26,6 +26,9 @@ importers:
       '@calcom/embed-react':
         specifier: ^1.5.3
         version: 1.5.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@doscientos/webmcp':
+        specifier: file:vendor/doscientos-webmcp-0.2.0.tgz
+        version: file:vendor/doscientos-webmcp-0.2.0.tgz(react@19.3.1)(zod@4.6.7)
       '@iconify-json/simple-icons':
         specifier: ^1.2.85
         version: 1.2.107
@@ -89,6 +92,9 @@ importers:
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
@@ -511,6 +517,17 @@ packages:
       oxlint-tsgolint:
         optional: true
       vitest:
+        optional: true
+
+  '@doscientos/webmcp@file:vendor/doscientos-webmcp-0.2.0.tgz':
+    resolution: {integrity: sha512-FJu01D7olOqLscNWD5DxOdY4tG2ww/H+HbA1B3ZsbfTvQSoICqlx/cSQQ7u1Ql1f5+Hqufvs+DqitQMAT1Wt+Q==, tarball: file:vendor/doscientos-webmcp-0.2.0.tgz}
+    version: 0.2.0
+    engines: {node: '>=22.18'}
+    peerDependencies:
+      react: '>=18'
+      zod: ^4.0.0
+    peerDependenciesMeta:
+      react:
         optional: true
 
   '@emmetio/abbreviation@2.3.3':
@@ -3893,6 +3910,12 @@ snapshots:
     transitivePeerDependencies:
       - '@typescript-eslint/parser'
       - eslint
+
+  '@doscientos/webmcp@file:vendor/doscientos-webmcp-0.2.0.tgz(react@19.3.1)(zod@4.6.7)':
+    dependencies:
+      zod: 4.6.7
+    optionalDependencies:
+      react: 19.3.1
 
   '@emmetio/abbreviation@2.3.3':
     dependencies:
