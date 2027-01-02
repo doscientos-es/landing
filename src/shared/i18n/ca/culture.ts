@@ -10,25 +10,26 @@ export default {
   pilotLink: 'Veure la proposta de pilot',
   projects: 'Projectes culturals',
   caseLink: 'Veure el projecte',
+  saveContact: 'Desa els contactes de Doscientos',
   arenas: {
     label: 'Arxiu fotogràfic',
     alt: 'Vista de l’explorador amb la xarxa de fotografies del Fons Areñas i la fitxa d’una escena teatral',
     story:
       'Una xarxa per recórrer 564 fotografies del teatre barceloní de 1909 a 1935. Des de cada imatge es pot seguir la pista a un intèrpret, un teatre o una companyia i descobrir quines altres peces comparteixen aquella història.',
-    credit: 'TFM de Sara Gálvez Torres (UAB) · Desenvolupament de Pol Gubau',
+    credit: 'Projecte del màster en Humanitats Digitals de la UAB',
   },
   santes: {
     label: 'Cultura popular',
     alt: 'El web de Les Santes al costat de dues pantalles de l’app amb el programa i el mapa de la festa',
     story:
       'Una app per seguir la festa major de Mataró. El programa funciona sense connexió, el mapa ajuda a situar les cercaviles i els avisos informen dels canvis d’última hora.',
-    credit: 'Projecte personal de Pol Gubau',
+    credit: 'Projecte independent per a la festa major de Mataró',
   },
   pilot: {
     label: 'Proposta de pilot',
     heading: 'Publica una primera col·lecció',
     intro:
-      'Triem amb el vostre equip fins a 25 peces ja digitalitzades i amb permís de publicació. Sara Gálvez Torres treballa el relat i la selecció. Pol Gubau dissenya i desenvolupa l’exposició web.',
+      'Triem amb el vostre equip fins a 25 peces ja digitalitzades i amb permís de publicació. L’equip de Cultura Digital de Doscientos prepara el relat i dissenya i desenvolupa l’exposició web.',
     deliverables: 'Què inclou',
     items: [
       'Una introducció al fons i fitxes amb imatges, context i crèdits.',
