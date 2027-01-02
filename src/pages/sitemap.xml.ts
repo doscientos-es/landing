@@ -198,6 +198,12 @@ export const GET: APIRoute = async ({ site }) => {
       priority: '0.7',
       changefreq: 'monthly',
     },
+    {
+      url: 'cultura',
+      source: 'src/features/culture/copy.ts',
+      priority: '0.8',
+      changefreq: 'monthly',
+    },
     // Páginas SEO locales
     {
       url: 'desarrollo-web-barcelona',
@@ -260,7 +266,11 @@ export const GET: APIRoute = async ({ site }) => {
             url: l.routes[key].slice(1),
             priority: key === 'home' ? '1.0' : '0.9',
             changefreq: 'weekly',
-            lastmod: gitLastmod('src/shared/i18n/' + l.code + '/' + key + '.ts'),
+            lastmod: gitLastmod(
+              key === 'culture'
+                ? 'src/features/culture/copy.ts'
+                : 'src/shared/i18n/' + l.code + '/' + key + '.ts',
+            ),
           })),
       ),
     ...commercialRouteUrls,

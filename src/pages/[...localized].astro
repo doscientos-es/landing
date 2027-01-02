@@ -10,6 +10,7 @@ import Contact from "~/components/pages/Contact.astro";
 import Reviews from "~/components/pages/Reviews.astro";
 import CommercialService from "~/components/pages/CommercialService.astro";
 import OwnedSoftware from "~/components/pages/OwnedSoftware.astro";
+import Culture from "~/components/pages/Culture.astro";
 export function getStaticPaths(){
  return locales.filter(l=>l!==spanish).flatMap(l=>pages.map(page=>({
  params:{localized:l.routes[page].slice(1).replace(/\/$/,"")},props:{page}
@@ -17,6 +18,6 @@ export function getStaticPaths(){
 }
 interface Props {page:Page}
 const { page } = Astro.props;
-const View={home:Home,diagnostic:Diagnostic,thanks:Thanks,projects:Projects,automation:Automation,about:About,contact:Contact,reviews:Reviews,customSoftware:CommercialService,spreadsheetMigration:CommercialService,ownedSoftware:OwnedSoftware}[page];
+const View={home:Home,diagnostic:Diagnostic,thanks:Thanks,projects:Projects,automation:Automation,about:About,contact:Contact,reviews:Reviews,customSoftware:CommercialService,spreadsheetMigration:CommercialService,ownedSoftware:OwnedSoftware,culture:Culture}[page];
 ---
 <View />
