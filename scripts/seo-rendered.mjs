@@ -73,6 +73,7 @@ for (const [es, ca] of [
   ['/migracion-excel-access', '/ca/migracio-excel-access'],
   ['/automatizacion-procesos', '/ca/automatitzacio-processos'],
   ['/sobre-nosotros', '/ca/qui-som'],
+  ['/cultura', '/ca/cultura'],
 ]) {
   for (const route of [es, ca]) {
     const alternates = alternatesByRoute.get(route)

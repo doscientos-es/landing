@@ -198,6 +198,12 @@ export const GET: APIRoute = async ({ site }) => {
       priority: '0.7',
       changefreq: 'monthly',
     },
+    {
+      url: 'cultura',
+      source: 'src/shared/i18n/es/culture.ts',
+      priority: '0.8',
+      changefreq: 'monthly',
+    },
     // Páginas SEO locales
     {
       url: 'desarrollo-web-barcelona',

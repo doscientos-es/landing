@@ -16,7 +16,14 @@ export default {
       'Diagnóstico gratis',
       'Equipo técnico',
     ],
-    ['Proyectos', 'Nosotros', 'Opiniones', 'Trabaja con nosotros', 'Contacto'],
+    [
+      'Proyectos',
+      'Nosotros',
+      'Opiniones',
+      'Trabaja con nosotros',
+      'Contacto',
+      'Doscientos Cultura',
+    ],
     [
       'Recursos',
       'Código abierto',

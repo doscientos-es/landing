@@ -12,6 +12,7 @@ export const pages = [
   'customSoftware',
   'spreadsheetMigration',
   'ownedSoftware',
+  'culture',
 ] as const
 export type Page = (typeof pages)[number]
 type Entry = { code: string; label: string; prefix: string } & (
@@ -37,6 +38,7 @@ export const registry = [
       customSoftware: '/ca/programari-a-mida',
       spreadsheetMigration: '/ca/migracio-excel-access',
       ownedSoftware: '/ca/programari-propi',
+      culture: '/ca/cultura',
     },
   },
   {
@@ -57,6 +59,7 @@ export const registry = [
       customSoftware: '/software-a-medida-para-empresas',
       spreadsheetMigration: '/migracion-excel-access',
       ownedSoftware: '/software-propio',
+      culture: '/cultura',
     },
   },
   { code: 'en', label: 'English', prefix: '/en', status: 'draft' },
@@ -83,7 +86,9 @@ export function published<T extends Entry>(entries: readonly T[]) {
 }
 export const locales = published(registry)
 export type Locale = (typeof locales)[number]
-export const spanish = locales.find((l) => l.code === 'es')!
+const spanishLocale = locales.find((l) => l.code === 'es')
+if (!spanishLocale) throw new Error('Spanish must be a public locale')
+export const spanish = spanishLocale
 export function routePath(pathname: string) {
   const path = pathname.replace(/\/$/, '')
   for (const locale of locales) {

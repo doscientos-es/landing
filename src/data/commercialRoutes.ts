@@ -83,6 +83,7 @@ export const footerLinkColumns = [
       { label: 'Opiniones', href: '/opiniones' },
       { label: 'Trabaja con nosotros', href: '/jobs' },
       { label: 'Contacto', href: '/contact' },
+      { label: 'Doscientos Cultura', href: '/cultura' },
     ],
   },
   {
