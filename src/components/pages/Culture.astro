@@ -51,7 +51,6 @@ const contactHref = `${locale.routes.contact}?${contactQuery}#formulario`
           </div>
           <div>
             <p class="case-story">{t.arenas.story}</p>
-            <p class="case-credit">{t.arenas.credit}</p>
             <a class="culture-link" href={projectPath(locale, 'arenas')} aria-label={t.caseLink + ' · Arenas Explorer'}>
               {t.caseLink}<ArrowRight size={16} aria-hidden="true" />
             </a>
@@ -73,7 +72,6 @@ const contactHref = `${locale.routes.contact}?${contactQuery}#formulario`
           <p class="case-label">{t.santes.label}</p>
           <h2 id="santes-title" class="section-title" translate="no">Les Santes</h2>
           <p class="case-story">{t.santes.story}</p>
-          <p class="case-credit">{t.santes.credit}</p>
           <a class="culture-link" href={projectPath(locale, 'les-santes')} aria-label={t.caseLink + ' · Les Santes'}>
             {t.caseLink}<ArrowRight size={16} aria-hidden="true" />
           </a>
@@ -171,22 +169,14 @@ const contactHref = `${locale.routes.contact}?${contactQuery}#formulario`
     padding-top: clamp(1.25rem, 2.6vw, 2rem);
   }
 
-  .case-label,
-  .case-credit {
+  .case-label {
     color: var(--muted-foreground);
     font-size: 0.875rem;
     line-height: 1.45;
-  }
-
-  .case-label {
     margin-bottom: 0.5rem;
   }
 
-  .case-credit {
-    margin-top: 0.65rem;
-  }
-
-  .case-credit + .culture-link {
+  .case-story + .culture-link {
     margin-top: 0.25rem;
   }
 
