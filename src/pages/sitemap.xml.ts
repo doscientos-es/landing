@@ -200,7 +200,7 @@ export const GET: APIRoute = async ({ site }) => {
     },
     {
       url: 'cultura',
-      source: 'src/features/culture/copy.ts',
+      source: 'src/shared/i18n/es/culture.ts',
       priority: '0.8',
       changefreq: 'monthly',
     },
@@ -266,11 +266,7 @@ export const GET: APIRoute = async ({ site }) => {
             url: l.routes[key].slice(1),
             priority: key === 'home' ? '1.0' : '0.9',
             changefreq: 'weekly',
-            lastmod: gitLastmod(
-              key === 'culture'
-                ? 'src/features/culture/copy.ts'
-                : 'src/shared/i18n/' + l.code + '/' + key + '.ts',
-            ),
+            lastmod: gitLastmod('src/shared/i18n/' + l.code + '/' + key + '.ts'),
           })),
       ),
     ...commercialRouteUrls,
