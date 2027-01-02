@@ -16,14 +16,12 @@ export default {
     alt: 'Vista de l’explorador amb la xarxa de fotografies del Fons Areñas i la fitxa d’una escena teatral',
     story:
       'Una xarxa per recórrer 564 fotografies del teatre barceloní de 1909 a 1935. Des de cada imatge es pot seguir la pista a un intèrpret, un teatre o una companyia i descobrir quines altres peces comparteixen aquella història.',
-    credit: 'Projecte del màster en Humanitats Digitals de la UAB',
   },
   santes: {
     label: 'Cultura popular',
     alt: 'El web de Les Santes al costat de dues pantalles de l’app amb el programa i el mapa de la festa',
     story:
       'Una app per seguir la festa major de Mataró. El programa funciona sense connexió, el mapa ajuda a situar les cercaviles i els avisos informen dels canvis d’última hora.',
-    credit: 'Projecte independent per a la festa major de Mataró',
   },
   pilot: {
     label: 'Proposta de pilot',
